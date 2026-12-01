@@ -1,0 +1,40 @@
+/* Blocks Orbit notebook: editable cells and durable, safely rendered output. */
+#studio-notebook{background:#f3f7f8;color:#17323d;padding:16px;min-width:0;overflow:auto}
+#studio-notebook[hidden],#studio-notebook [hidden]{display:none!important}
+#studio-notebook button,#studio-notebook select{font:inherit;font-size:12px;border:1px solid #cbdcde;border-radius:6px;background:white;color:#23434e;padding:6px 9px;cursor:pointer;white-space:nowrap}
+#studio-notebook button:hover:not(:disabled){background:#e2f5f1;border-color:#14877c}
+#studio-notebook button:disabled{opacity:.45;cursor:default}
+#studio-notebook button:focus-visible,#studio-notebook textarea:focus-visible,#studio-notebook select:focus-visible{outline:2px solid #008a7d;outline-offset:2px}
+#studio-notebook .notebook-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#12313d;color:white;border-radius:10px;position:relative;top:auto;z-index:2}
+#studio-notebook .notebook-bar>div{margin-right:auto;display:grid;gap:4px}
+#studio-notebook .notebook-bar small{font-size:11px;color:#a8d0d1}
+#studio-notebook #notebook-run-all{background:#007f73;border-color:#007f73;color:white}
+#notebook-status{font-size:13px;min-height:20px;margin:12px 2px;overflow-wrap:anywhere}
+#studio-notebook .notebook-cell{border:1px solid #cddddd;border-radius:10px;background:white;margin:0 0 16px;padding:0;overflow:visible;min-width:0}
+#studio-notebook .notebook-cell:focus-within{border-color:#008b7b;box-shadow:0 0 0 1px #008b7b}
+#studio-notebook .notebook-cell.nb-running{border-color:#008b7b;box-shadow:inset 4px 0 #008b7b}
+#studio-notebook .notebook-cell-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid #e1e9eb;background:#f8fbfb;border-radius:10px 10px 0 0}
+.nb-execution{font:600 12px Consolas,monospace;color:#007c70;min-width:65px}.nb-cell-state{font-size:11px;color:#54717a;margin-right:auto}
+#studio-notebook .nb-code-editor{display:flex;margin:10px 0 0;min-width:0;position:relative;background:#fff}
+#studio-notebook .nb-line-numbers{font:14px/23px Consolas,monospace;white-space:pre;margin:0;padding:14px 10px;min-width:46px;text-align:right;color:#789198;background:#f7fafb;overflow:hidden;max-height:420px;box-sizing:border-box;user-select:none}
+.nb-code-area{flex:1;min-width:0;position:relative}
+#studio-notebook .nb-code-highlight,#studio-notebook .nb-code-area textarea{font:14px/23px Consolas,monospace!important;letter-spacing:normal!important;tab-size:4;white-space:pre!important;word-break:normal;overflow-wrap:normal;box-sizing:border-box;margin:0!important;padding:14px!important;border:0!important;border-radius:0!important;width:100%;resize:none;min-height:100px;max-height:420px;overflow:auto}
+#studio-notebook .nb-code-highlight{position:absolute;inset:0;pointer-events:none;color:#263e4b;background:#fff}
+#studio-notebook .nb-code-area textarea{position:relative;display:block;background:transparent!important;color:transparent!important;caret-color:#17323d!important;-webkit-text-fill-color:transparent}
+#studio-notebook .nb-code-area textarea::selection{background:#70d6cc66}
+.nb-code-highlight .syn-keyword{color:#8c3ba3;font-weight:bold}.nb-code-highlight .syn-string{color:#18733b}.nb-code-highlight .syn-comment{color:#6b7a83;font-style:italic}.nb-code-highlight .syn-number{color:#bd5721}.nb-code-highlight .syn-builtin{color:#176eaa}
+.nb-editor-status{display:block;color:#65808a;padding:5px 12px;font-size:10px;min-height:25px;box-sizing:border-box}
+.nb-completions{position:absolute;top:48px;left:12px;z-index:8;max-height:230px;max-width:90%;overflow:auto;background:white;box-shadow:0 5px 20px #12333d33;border:1px solid #9cbfb9;border-radius:8px}
+#studio-notebook .nb-completions button{display:block;text-align:left;width:100%;border:0;border-radius:0;font-family:Consolas,monospace}.nb-completions [aria-selected=true]{background:#d9f4ed!important}
+#studio-notebook .notebook-cell>textarea{display:block;width:calc(100% - 24px);margin:12px;padding:10px;background:#fafcfd;color:#17323d;border:1px solid #d6e2e3;min-height:90px;font:14px/1.6 Consolas,monospace;box-sizing:border-box}
+#studio-notebook .nb-output-controls{display:flex;gap:6px;padding:6px 12px;border-top:1px solid #eef3f3}
+#studio-notebook .nb-output-controls button{font-size:10px;padding:4px 7px}
+#studio-notebook .notebook-output{background:#fff;color:#1d3942;border:0;padding:0 14px 12px;margin:0;max-height:none;overflow:auto;white-space:normal;border-radius:0 0 10px 10px}
+.nb-output-item{margin:8px 0;overflow:auto}.nb-output-item pre{font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.nb-output-item p{margin:8px 0}.nb-error,.nb-stderr{color:#a02b35;background:#fff3f2;padding:10px;border-radius:6px}
+.nb-output-item img{display:block;max-width:100%;height:auto}.nb-output-item a{font-size:12px;color:#087d75}.nb-output-item table{border-collapse:collapse;font-size:13px}.nb-output-item td,.nb-output-item th{padding:8px 12px;border:1px solid #d6e3e4;text-align:left}.nb-output-item th{background:#f1f8f7}
+.nb-chart{min-width:280px;max-width:900px;border:1px solid #d7e4e5;border-radius:8px;padding:12px}.nb-chart>svg{display:block;width:100%;max-height:420px}.nb-chart-controls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.nb-chart-controls [aria-pressed=false]{opacity:.5}.nb-chart-values{font-size:12px;color:#5a727a}
+.nb-add-row{display:flex;gap:10px;padding:6px 0 20px}.notebook-markdown{padding:12px;overflow-wrap:anywhere}.notebook-markdown pre{overflow:auto}.notebook-markdown img{max-width:100%}.notebook-markdown .katex-display{overflow:auto}
+#notebook-stdin{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#e0f5ef;border:1px solid #79baae;border-radius:8px;margin-top:12px;position:sticky;top:0;z-index:9}#notebook-stdin input{padding:8px;border:1px solid #9dbfba;border-radius:5px}
+@media(max-width:700px){#studio-notebook{padding:8px}.nb-cell-state{width:calc(100% - 85px)}#studio-notebook .notebook-bar>div{width:100%}#studio-notebook .notebook-cell-bar{gap:4px;padding:7px}.nb-execution{min-width:60px}}
+
+#studio-notebook .notebook-bar strong{color:#f0fffc}#studio-notebook .notebook-cell-bar strong{color:#007c70;margin-right:0}#studio-notebook #notebook-status{color:#44626c}#notebook-storage{background:#fff1d6;color:#784c13;padding:10px;border:1px solid #dfba78;border-radius:6px}

@@ -1,0 +1,20 @@
+/* Navy and teal identity shared with Blocks Orbit's Blocks workspace. */
+body.orbit-reference-layout>header.orbit-navbar {height:60px;min-height:60px;padding:8px 14px;gap:10px;background:#102332;color:#f1f8f9;border-bottom:1px solid #294250;box-shadow:0 2px 8px #10233214;}
+.orbit-navbar .orbit-python-home img {width:150px;height:34px;}
+.orbit-navbar .orbit-python-label {display:inline-flex;color:#9be1d8;border-left:1px solid #46606c;padding-left:12px;font-size:12px;margin:0 6px 0 0;}
+.orbit-reference-layout .orbit-navbar .nav {gap:2px;display:flex;align-items:center;}
+.orbit-reference-layout .orbit-navbar .menu {padding:8px 10px;border-radius:7px;color:#f1f8f9;font-size:12px;}
+.orbit-reference-layout .orbit-navbar .menu:hover,.orbit-navbar .orbit-menu-open>.menu {background:#254552;}
+.orbit-reference-layout .orbit-navbar .pname {width:190px;min-width:100px;height:34px;margin-left:auto;border:1px solid #46616e;border-radius:8px;background:#203c4a;color:white;font-size:12px;padding:7px 10px;}
+.orbit-reference-layout .orbit-navbar .orbit-nav-save {background:#087f79;border:1px solid #269d93;padding:8px 12px;gap:6px;}
+.orbit-navbar .orbit-nav-save:hover {background:#0b948a!important;}
+.orbit-reference-layout .orbit-navbar .hr {display:none;}
+.orbit-reference-layout .orbit-navbar .orbit-nav-settings {border:1px solid #46616e;background:transparent;color:#f1f8f9;font-size:12px;border-radius:8px;padding:8px 12px;}
+.orbit-navbar .dd {background:#fff;color:#34435a;border:1px solid #b7d4cf;box-shadow:0 8px 24px #10233233;max-height:70vh;overflow-y:auto;}
+.orbit-navbar .dd button {color:#34435a;}
+.orbit-navbar .dd button:hover {background:#dff3ef;color:#066b66;}
+.orbit-navbar .mi.orbit-menu-open>.dd {display:block;}
+.orbit-navbar button:focus-visible,.orbit-navbar input:focus-visible {outline:2px solid #49dfc9;outline-offset:2px;}
+.orbit-reference-layout #pt-repl-form {padding-right:44px;}
+@media(max-width:1100px){body.orbit-reference-layout>header.orbit-navbar{height:auto;min-height:60px;flex-wrap:wrap;gap:6px;}.orbit-navbar .orbit-python-label{display:none;}.orbit-reference-layout .orbit-navbar .pname{width:160px;}.orbit-reference-layout .orbit-navbar .menu{padding:7px 8px;}}
+@media(max-width:600px){.orbit-reference-layout .orbit-navbar .nav{order:4;width:100%;justify-content:space-between;}.orbit-reference-layout .orbit-navbar .pname{width:110px;flex:1;}.orbit-navbar .orbit-python-home img{width:120px;}.orbit-reference-layout .orbit-navbar .orbit-nav-settings{padding:7px;}.orbit-navbar .orbit-nav-save span{display:none;}}

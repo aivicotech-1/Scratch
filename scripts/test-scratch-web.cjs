@@ -5,7 +5,7 @@ const {chromium}=require('../scratch-editor/node_modules/playwright');
 const root=path.resolve(__dirname,'..');
 (async()=>{
 const reportName=process.env.SCRATCH_TEST_REPORT || 'scratch-web';
-const baseUrl=process.env.SCRATCH_TEST_URL || 'http://localhost:8601';
+const baseUrl=process.env.SCRATCH_TEST_URL || 'http://localhost:8601/#blocks';
 process.env.TEMP=path.join(root,'.cache/temp');process.env.TMP=process.env.TEMP;
 const app=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 const context=await app.newContext({viewport:{width:1350,height:900},acceptDownloads:true});

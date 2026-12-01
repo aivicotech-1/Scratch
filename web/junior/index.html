@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blocks Orbit Junior</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="controls.css"><link rel="stylesheet" href="extensions.css"></head><body>
+<header class="orbit-header">
+<button id="home" aria-label="Home"><img src="art/orbit-logo.svg" alt="Blocks Orbit"></button>
+<span class="mode-label">Junior</span>
+<details><summary>Settings</summary><div><button id="menuGrid">Toggle stage grid</button><button id="menuZoom">Reset workspace zoom</button></div></details>
+<details><summary>File</summary><div><button id="new">New project</button><button id="open">Load from your computer</button><button id="menuSave">Save to your computer</button></div></details>
+<details><summary>Edit</summary><div><button id="menuUndo">Undo</button><button id="menuRedo">Redo</button><button id="menuDelete">Delete selected block</button></div></details>
+<button id="board" aria-label="Board" aria-haspopup="dialog">Board ▾</button><button id="connect" aria-label="Connect" aria-haspopup="dialog">Connect</button>
+<input id="name" value="My Project" aria-label="Project name" maxlength="70"><button id="save" aria-label="Save">Save</button><button id="learn">Tutorials</button></header>
+<main><section class="left">
+<div class="paper"><div id="scroll"><div id="scripts" aria-label="Script workspace"></div></div>
+<div id="paperAvatar" aria-hidden="true"></div>
+<div class="tools"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="zoomIn" title="Zoom in">⊕</button><button id="zoomOut" title="Zoom out">⊖</button><button id="zoomReset" title="Reset zoom">＝</button><button id="remove" title="Delete selected block">⌫</button></div>
+<nav id="cats" aria-label="Block categories"></nav></div><div id="palette" aria-label="Block palette"></div></section>
+<aside><div class="stageBox"><div id="yaxis"></div><canvas id="stage" width="800" height="600" aria-label="Junior stage"></canvas><div id="xaxis"></div></div>
+<div class="tray"><button id="addSprite" title="Add character">🐾⁺</button><div id="sprites"></div></div>
+<div class="tray"><button id="addScene" title="Add scene">🎬⁺</button><div id="scenes"></div></div>
+<div class="transport"><button id="run" title="Green flag">⚑</button><button id="stop" title="Stop scripts">■</button><button id="reset" title="Reset stage">⟳</button><button id="snapshot" title="Save stage picture">📷</button><button id="grid" title="Toggle grid">▦</button><button id="full" title="Fullscreen stage">⛶</button></div></aside></main>
+<dialog id="dialog" aria-labelledby="heading"><form method="dialog"><div class="dialog-heading"><button id="dialogBack" type="button" hidden>← Back</button><h2 id="heading"></h2><button id="dialogClose" type="button" aria-label="Close dialog" title="Close">×</button></div><div id="options"></div><button>Done</button></form></dialog>
+<input id="file" type="file" accept=".json,.orbitjr" hidden><script type="module" src="studio.js"></script></body></html>

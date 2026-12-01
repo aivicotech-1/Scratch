@@ -1,0 +1,12 @@
+#orbit-intellisense{position:absolute;z-index:1200;top:10px;right:12px;width:min(430px,90%);max-height:280px;overflow:auto;background:white;box-shadow:0 5px 20px #10233240;border:1px solid #9fcac4;border-radius:6px}#orbit-intellisense[hidden]{display:none}#orbit-intellisense button{display:block;width:100%;border:0;background:white;text-align:left;padding:6px 9px;color:#102332;font:12px monospace;overflow-wrap:anywhere}#orbit-intellisense button[aria-selected=true]{background:#d1f1e9}#orbit-intellisense p{padding:9px;border-top:1px solid #c9dbdf;font:12px/1.5 sans-serif;position:sticky;bottom:0;background:#f1faf7}
+
+.orbit-reference-layout .orbit-tools-panel{max-height:calc(100vh - 155px);overflow-y:auto;overscroll-behavior:contain}.notebook-markdown{white-space:normal}.notebook-markdown pre{white-space:pre-wrap}.orbit-robot-connect header{display:flex;justify-content:space-between;background:none;color:#102332;padding:0}.orbit-robot-connect{max-width:650px;width:92vw}.orbit-robot-connect h2{margin:0}
+
+/* Keep workspace header rules from styling dialog headers as navigation bars. */
+body.python-mode .studio-dialog header{height:auto;min-height:0;background:transparent!important;color:#102332!important;padding:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+body.python-mode .studio-dialog header h2{color:#102332!important;font-size:20px;margin:0}
+.studio-dialog.orbit-serial,.studio-dialog.orbit-waveform,.studio-dialog.orbit-painter{max-width:none;width:min(850px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
+#serial-output{height:clamp(110px,30vh,270px);min-height:110px}
+.orbit-serial button:disabled{opacity:.45;cursor:default}
+.studio-dialog.orbit-robot-connect{width:min(650px,calc(100vw - 32px));max-width:none}
+.notebook-markdown table{border-collapse:collapse}.notebook-markdown td,.notebook-markdown th{padding:6px;border:1px solid #c9dbdf}

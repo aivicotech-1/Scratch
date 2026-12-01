@@ -1,0 +1,269 @@
+/* PictoBlox Junior Mode Styling */
+body.blocks-orbit-junior {
+    --orbit-junior-bg: #f5f3ff;
+}
+
+body.blocks-orbit-junior [class*="menu-bar_menu-bar_"] {
+    background: linear-gradient(135deg, #4c1d95 0%, #6b21a8 50%, #581c87 100%) !important;
+    border-bottom: 2px solid #3b0764 !important;
+    box-shadow: 0 4px 16px rgba(59, 7, 100, 0.25);
+}
+
+body.blocks-orbit-junior [class*="gui_body-wrapper_"] {
+    padding-bottom: 96px !important;
+}
+
+/* Hide advanced text coding & views in Junior mode */
+body.blocks-orbit-junior .orbit-viewbar,
+body.blocks-orbit-junior .orbit-python-pane {
+    display: none !important;
+}
+
+/* Hide non-junior categories */
+body.blocks-orbit-junior .orbit-junior-hidden {
+    display: none !important;
+}
+
+/* Hide variable creation buttons */
+body.blocks-orbit-junior .blocklyFlyoutButton {
+    display: none !important;
+}
+
+/* Big kid-friendly block typography */
+body.blocks-orbit-junior .blocklyText {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+}
+
+body.blocks-orbit-junior .blocklyEditableText text {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+}
+
+body.blocks-orbit-junior .blocklyDropDownText {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+/* Chunky category palette items */
+body.blocks-orbit-junior .orbit-junior-palette-item {
+    min-height: 54px;
+    margin: 5px 6px;
+    border-radius: 16px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.blocks-orbit-junior .orbit-junior-palette-item:hover {
+    transform: translateX(3px);
+}
+
+body.blocks-orbit-junior .blocklyToolboxCategoryLabel {
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.3px;
+}
+
+/* Large Stage Control Buttons (Green Flag & Stop) */
+body.blocks-orbit-junior [class*="stage-header_stage-button_"] {
+    min-width: 42px !important;
+    min-height: 42px !important;
+    border-radius: 50% !important;
+    margin: 0 4px !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease;
+}
+
+body.blocks-orbit-junior [class*="stage-header_stage-button_"]:hover {
+    transform: scale(1.1);
+}
+
+/* Top Menu Bar Junior Nav Additions */
+.orbit-junior-nav-cluster {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 14px;
+}
+
+.orbit-junior-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f59e0b;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 750;
+    font-family: inherit;
+    border: 0;
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.orbit-junior-home-btn:hover {
+    background: #d97706;
+    transform: translateY(-1px);
+}
+
+.orbit-junior-home-btn:active {
+    transform: translateY(1px);
+}
+
+.orbit-junior-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fef08a;
+    font-size: 12px;
+    font-weight: 750;
+    border-radius: 14px;
+    padding: 4px 10px;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(254, 240, 138, 0.3);
+}
+
+.orbit-junior-switch-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 650;
+    font-family: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.orbit-junior-switch-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Floating Bottom Toolbar Dock */
+.orbit-junior-toolbar-wrapper {
+    position: fixed;
+    z-index: 1000;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.orbit-junior-toolbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    border: 2px solid #e2e8f0;
+    border-radius: 46px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.orbit-junior-toolbar-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #475569;
+    margin-right: 4px;
+    user-select: none;
+}
+
+.orbit-junior-tool {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    grid-template-rows: 28px 16px;
+    place-items: center;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    position: relative;
+    user-select: none;
+}
+
+.orbit-junior-tool span {
+    font-size: 24px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+}
+
+.orbit-junior-tool:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+.orbit-junior-tool:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.orbit-junior-tool:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+/* Category Colors matching PictoBlox Junior */
+.orbit-junior-events {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.orbit-junior-motion {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.orbit-junior-looks {
+    background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+}
+
+.orbit-junior-sound {
+    background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+}
+
+.orbit-junior-control {
+    background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+}
+
+.orbit-junior-pen {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+}
+
+/* Active Category Ring */
+.orbit-junior-tool-active {
+    transform: translateY(-4px) scale(1.1) !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    body.blocks-orbit-junior [class*="gui_body-wrapper_"] {
+        padding-bottom: 84px !important;
+    }
+    .orbit-junior-toolbar {
+        gap: 8px;
+        padding: 6px 12px;
+    }
+    .orbit-junior-toolbar-label {
+        display: none;
+    }
+    .orbit-junior-tool {
+        width: 50px;
+        height: 50px;
+        grid-template-rows: 24px 12px;
+        font-size: 8px;
+    }
+    .orbit-junior-tool span {
+        font-size: 18px;
+    }
+}

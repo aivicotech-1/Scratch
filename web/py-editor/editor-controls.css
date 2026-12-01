@@ -1,0 +1,21 @@
+#python-workspace{grid-template-rows:minmax(180px,1fr) var(--terminal-height,220px)}
+#python-workspace.terminal-expanded{grid-template-rows:0 minmax(200px,1fr)}
+#python-workspace.terminal-expanded>.pf,#python-workspace.terminal-expanded>.pe{visibility:hidden}
+#python-workspace.terminal-collapsed{grid-template-rows:minmax(200px,1fr) 67px}
+#python-workspace.terminal-collapsed .pt>pre,#python-workspace.terminal-collapsed #pt-repl-form{display:none}
+.pt{position:relative;padding-top:8px}.pt-toolbar{flex-wrap:wrap;align-items:center}.pt-actions{flex-wrap:wrap;gap:3px;margin-left:auto;padding:4px}.pt-actions button{margin:0;padding:6px 8px}
+#pt-splitter{position:absolute;top:0;left:0;right:0;height:7px;cursor:row-resize;touch-action:none;background:#e0eeec;border-top:1px solid #b9d4d0}
+#pt-splitter:hover,#pt-splitter:focus-visible{background:#087f79;outline:2px solid #087f79}
+.pe-tools{flex-wrap:wrap;justify-content:flex-end}.pe-toolbar{flex-shrink:0;gap:6px;padding-block:4px}#pe-filename{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pe-tools button[aria-pressed=true]{background:#d9eeea;border-radius:4px;color:#07665f!important}
+#pe-search{flex-wrap:wrap;flex-shrink:0}#pe-search input{flex:1 1 120px}#pe-matches{align-self:center}
+#pe-completions{position:absolute;left:12px;bottom:12px;z-index:8;max-height:190px;max-width:calc(100% - 24px);width:260px;overflow:auto;border:1px solid #9bbdb7;border-radius:5px;background:#fff;box-shadow:0 5px 20px #10233233}
+#pe-completions button{display:block;text-align:left;width:100%;border:0;background:#fff;padding:5px 10px;font:13px Consolas,monospace}
+#pe-completions button[aria-selected=true]{background:#d9eeea;color:#075d56}
+.orbit-editor-context{position:fixed;z-index:300;width:235px;max-height:90vh;overflow:auto;background:#fff;border:1px solid #b7cfcc;border-radius:7px;padding:6px;box-shadow:0 8px 30px #10233233}
+.orbit-editor-context button{display:block;text-align:left;width:100%;padding:7px 10px;border:0;background:none;color:#34435a;font:13px Arial}
+.orbit-editor-context button:hover{background:#e3f2ef}.orbit-python-preferences label{display:flex;align-items:center;gap:10px;margin:15px 0}.orbit-python-preferences input{width:auto}
+.python-mode .pf-file.selected{background:#e1f0ed;color:#07685f!important;box-shadow:inset 3px 0 #087f79}
+.python-mode .pt-tabs button.selected,.python-mode .pt-actions #pt-run{color:#087f79!important}
+.python-mode .stage .sprite img{object-fit:contain;width:auto!important;height:96px!important;max-width:128px}
+@media(max-width:800px){#python-workspace.terminal-collapsed{grid-template-rows:minmax(200px,1fr) 105px}.pt-tabs button{padding:8px}.pe-tools button{min-width:25px}.pe-status{overflow:auto}.pt-actions button{padding:5px}.python-mode .side{display:flex!important}.python-mode .side .stage{width:100%;max-width:480px;align-self:center}}

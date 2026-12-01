@@ -1,6 +1,10 @@
 import '!style-loader!css-loader!./orbit.css';
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import React, {useEffect, useState} from 'react';
+import ReactDOM from 'react-dom';
+import ReactDOMClient from 'react-dom/client';
+import WelcomeScreen from './welcome-screen.js';
+import JuniorMode from './junior-shell.js';
+import PythonEditor from './python-shell.js';
 import AppStateHOC from '../scratch-editor/packages/scratch-gui/src/lib/app-state-hoc.jsx';
 import HashParserHOC from '../scratch-editor/packages/scratch-gui/src/lib/hash-parser-hoc.jsx';
 import GUI from '../scratch-editor/packages/scratch-gui/src/containers/gui.jsx';
@@ -12,22 +16,148 @@ const createConfig = () => {
         window.location.origin + '/internalapi/asset/' + id + '.' + format + '/get/';
     return {storage};
 };
+
 const Editor = AppStateHOC(HashParserHOC(GUI), false, createConfig);
+
+const editorProps = {
+    canEditTitle: true,
+    canCreateNew: false,
+    canSave: false,
+    canShare: false,
+    canUseCloud: false,
+    enableCommunity: false,
+    backpackVisible: false,
+    showComingSoon: false,
+    username: '',
+    assetHost: window.location.origin,
+    projectHost: window.location.origin + '/projects'
+};
+
+const BlocksWorkspaceWrapper = ({EditorComponent, props, onOpenHome, onOpenJunior}) => {
+    const [menuTarget, setMenuTarget] = useState(null);
+
+    useEffect(() => {
+        const observer = new MutationObserver(() => {
+            const menu = document.querySelector('[class*="menu-bar_main-menu_"]') ||
+                document.querySelector('[class*="menu-bar_menu-bar_"]');
+            if (menu && menu !== menuTarget) {
+                setMenuTarget(menu);
+            }
+        });
+        observer.observe(document.body, {childList: true, subtree: true});
+        return () => observer.disconnect();
+    }, [menuTarget]);
+
+    const nav = menuTarget ? ReactDOM.createPortal(
+        React.createElement('div', {
+            style: {display: 'inline-flex', alignItems: 'center', gap: '8px', marginLeft: '12px'}
+        },
+        React.createElement('button', {
+            type: 'button',
+            onClick: onOpenHome,
+            title: 'Go to Welcome Screen',
+            style: {
+                background: 'rgba(255, 255, 255, 0.16)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
+                borderRadius: '16px',
+                padding: '4px 12px',
+                fontSize: '12px',
+                fontWeight: '650',
+                cursor: 'pointer',
+                fontFamily: 'inherit'
+            }
+        }, '⌂ Home'),
+        React.createElement('button', {
+            type: 'button',
+            onClick: onOpenJunior,
+            title: 'Open PictoBlox Junior Blocks mode',
+            style: {
+                background: '#9B5DE5',
+                color: '#ffffff',
+                border: '0',
+                borderRadius: '16px',
+                padding: '4px 12px',
+                fontSize: '12px',
+                fontWeight: '750',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                boxShadow: '0 2px 8px rgba(155, 93, 229, 0.35)'
+            }
+        }, '★ Junior Blocks')
+        ),
+        menuTarget
+    ) : null;
+
+    return React.createElement(React.Fragment, null, nav, React.createElement(EditorComponent, props));
+};
+
+const Application = () => {
+    const getInitialWorkspace = () => {
+        const hash = (window.location.hash || '').toLowerCase();
+        const search = new URLSearchParams(window.location.search);
+        const mode = search.get('mode') || '';
+        if (mode === 'python' || mode === 'py-editor' || hash === '#python' || hash === '#py-editor') return 'python';
+        if (mode === 'notebook' || hash === '#notebook') return 'notebook';
+        if (mode === 'junior' || hash === '#junior') return 'junior';
+        if (mode === 'blocks' || hash === '#blocks') return 'blocks';
+        if (mode === 'welcome' || hash === '#welcome') return 'welcome';
+        return 'welcome';
+    };
+
+    const [workspace, setWorkspace] = useState(getInitialWorkspace);
+
+    useEffect(() => {
+        const onHashChange = () => {
+            const hash = (window.location.hash || '').toLowerCase();
+            if (hash === '#python' || hash === '#py-editor') setWorkspace('python');
+            else if (hash === '#notebook') setWorkspace('notebook');
+            else if (hash === '#junior') setWorkspace('junior');
+            else if (hash === '#blocks') setWorkspace('blocks');
+            else if (hash === '#welcome') setWorkspace('welcome');
+        };
+        window.addEventListener('hashchange', onHashChange);
+        return () => window.removeEventListener('hashchange', onHashChange);
+    }, []);
+
+    const openWorkspace = workspaceName => {
+        GUI.setAppElement(document.getElementById('app'));
+        window.location.hash = '#' + workspaceName;
+        setWorkspace(workspaceName);
+    };
+
+    if (workspace === 'notebook') return React.createElement(PythonEditor, {notebook: true, onOpenHome: () => openWorkspace('welcome')});
+    if (workspace === 'python') return React.createElement(PythonEditor, {onOpenHome: () => openWorkspace('welcome')});
+
+    if (workspace === 'junior') {
+        return React.createElement(JuniorMode, {
+            Editor,
+            editorProps,
+            onOpenHome: () => openWorkspace('welcome'),
+            onOpenBlocks: () => openWorkspace('blocks')
+        });
+    }
+
+    if (workspace === 'blocks') {
+        return React.createElement(BlocksWorkspaceWrapper, {
+            EditorComponent: Editor,
+            props: editorProps,
+            onOpenHome: () => openWorkspace('welcome'),
+            onOpenJunior: () => openWorkspace('junior')
+        });
+    }
+
+    return React.createElement(WelcomeScreen, {
+        onOpenPython: () => openWorkspace('python'),
+        onOpenNotebook: () => openWorkspace('notebook'),
+        onOpenBlocks: () => openWorkspace('blocks'),
+        onOpenJunior: () => openWorkspace('junior')
+    });
+};
+
 export default function renderEditor(target) {
     document.body.classList.add('blocks-orbit');
     document.title = 'Blocks Orbit';
-    GUI.setAppElement(target);
-    ReactDOM.createRoot(target).render(React.createElement(Editor, {
-        canEditTitle: true,
-        canCreateNew: false,
-        canSave: false,
-        canShare: false,
-        canUseCloud: false,
-        enableCommunity: false,
-        backpackVisible: false,
-        showComingSoon: false,
-        username: '',
-        assetHost: window.location.origin,
-        projectHost: window.location.origin + '/projects'
-    }));
+    target.id = 'app';
+    ReactDOMClient.createRoot(target).render(React.createElement(Application));
 }

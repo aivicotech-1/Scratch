@@ -1,0 +1,13 @@
+const path=require('node:path'),root=path.resolve(__dirname,'..');
+process.env.NODE_ENV='development';process.env.CI='1';
+const webpack=require(path.join(root,'scratch-editor/node_modules/webpack'));
+process.chdir(path.join(root,'scratch-editor/packages/scratch-gui'));
+const config=require(path.join(process.cwd(),'webpack.config.js'));
+config.entry={'junior-paint':path.join(root,'web/junior-paint.jsx')};
+config.output.path=path.join(root,'web/dist');config.output.clean=false;
+config.resolveLoader={...config.resolveLoader,modules:['node_modules',path.join(root,'scratch-editor/node_modules')]};
+config.resolve.modules=[...(config.resolve.modules||['node_modules']),path.join(root,'scratch-editor/node_modules')];
+config.plugins=config.plugins.filter(p=>!['HtmlWebpackPlugin','CopyPlugin'].includes(p.constructor.name));
+const HtmlWebpackPlugin=require(path.join(root,'scratch-editor/node_modules/html-webpack-plugin'));
+config.plugins.push(new HtmlWebpackPlugin({filename:'junior-paint.html',chunks:['junior-paint'],templateContent:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocks Orbit Paint</title></head><body><div id="paint-root"></div></body></html>'}));
+webpack(config,(error,stats)=>{if(error){console.error(error);process.exitCode=1;return;}console.log(stats.toString({all:false,errors:true,warnings:true,timings:true}));if(stats.hasErrors())process.exitCode=1;});

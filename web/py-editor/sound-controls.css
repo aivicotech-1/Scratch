@@ -1,0 +1,78 @@
+/* Reserve a stable bottom row for the sprite and backdrop launchers. */
+.orbit-reference-layout .zc,.orbit-reference-layout .bpbar,
+.orbit-reference-layout .side #said,.orbit-reference-layout .side #ai,
+.orbit-reference-layout .side #bpr,.orbit-reference-layout .side #bpr+.row,
+.orbit-reference-layout .side #exts,.orbit-reference-layout .side .hw {display:none;}
+.orbit-reference-layout .side .stage {margin:0;max-height:calc(100% - 224px);}
+.orbit-reference-layout .side .info {min-height:216px;grid-template-rows:100px minmax(116px,1fr);}
+.orbit-reference-layout .orbit-stage-panel {min-height:216px;gap:6px;padding:10px 6px;box-sizing:border-box;}
+.orbit-reference-layout .orbit-stage-panel>div:first-child,
+.orbit-reference-layout .orbit-stage-panel h4 {flex:none;line-height:14px;text-align:center;}
+.orbit-reference-layout .orbit-stage-panel #bkr {flex:0 0 50px;min-height:50px;max-height:50px;margin:0;}
+.orbit-reference-layout .orbit-stage-panel #bkr button {flex-shrink:0;}
+.orbit-reference-layout .orbit-stage-panel .fabrow {flex:none;min-height:43px;}
+.orbit-reference-layout .orbit-stage-panel .orbit-backdrop-edit {flex:none;min-height:24px;margin:0 auto;}
+.orbit-reference-layout #sprl {padding:8px 70px 8px 8px;}
+@media(max-width:900px){.orbit-reference-layout .side .stage {max-height:none;}}
+.orbit-reference-layout .info>.fabrow {right:96px;bottom:12px;}
+.orbit-reference-layout .orbit-stage-panel .fabrow {margin-top:auto;margin-bottom:4px;}
+.orbit-reference-layout:not(.python-mode) .orbit-editor-strip {visibility:hidden;}
+.orbit-reference-layout>.tabs>#tP:not([aria-selected=true]) {height:35px;background:#e8e8e8;color:#85858c;border-bottom-color:#c7c7c7;}
+.orbit-reference-layout>.tabs>button[aria-selected=true] {height:40px;background:white;color:#652080;border-bottom-color:white;}
+.orbit-sounds {padding:20px;max-width:900px;margin:auto;}
+.orbit-sounds h2 {margin:0 0 16px;color:#652080;}
+.orbit-sound-toolbar {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.orbit-sounds button,.orbit-sound-library button {padding:8px 12px;background:#f1e8f6;color:#652080;border:1px solid #d7c3e2;border-radius:6px;cursor:pointer;font:13px Arial,sans-serif;}
+.orbit-sound-list {border:1px solid #ded5e3;border-radius:8px;overflow:hidden;}
+.orbit-sound-row {display:flex;align-items:center;gap:8px;padding:12px;background:white;border-bottom:1px solid #eee;}
+.orbit-sound-row:last-child {border-bottom:0;}
+.orbit-sound-row strong {flex:1;min-width:0;overflow-wrap:anywhere;}
+.orbit-sound-settings {display:flex;flex-wrap:wrap;gap:20px;margin:20px 0;}
+.orbit-sound-settings label {display:flex;align-items:center;gap:8px;}
+.orbit-sound-settings input {width:120px;accent-color:#652080;}
+.orbit-sound-settings output {min-width:40px;}
+.orbit-sounds #sm {line-height:1.5;}
+.studio-dialog.orbit-sound-library {width:min(760px,94vw);max-width:760px;max-height:85vh;overflow:auto;}
+.orbit-sound-library-head {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px;}
+.orbit-sound-library-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px;max-height:55vh;overflow:auto;}
+.orbit-sound-library-grid>div {border:1px solid #ded5e3;border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.orbit-sound-library-grid strong {overflow-wrap:anywhere;min-width:0;font-size:12px;}
+/* Shared Blocks Orbit styling for the real-recording chooser. */
+.studio-dialog.orbit-sound-library {
+  box-sizing:border-box;width:min(1000px,calc(100vw - 32px));max-width:none;
+  max-height:calc(100dvh - 32px);padding:20px;border:1px solid #cfdddd;border-radius:16px;color:#183342;
+}
+.orbit-sound-library::backdrop {background:#10233288}
+.orbit-reference-layout .orbit-sound-library header {flex-wrap:wrap}
+.orbit-sound-library-head h2 {flex:1;text-align:center}
+.orbit-sound-library button {background:#e6f4f2;color:#075f5b;border:1px solid #c8dfdc}
+.orbit-sound-library button:focus-visible {outline:2px solid #087f79;outline-offset:2px}
+.orbit-sound-library button:disabled {opacity:.6;cursor:wait}
+.orbit-sound-filters {display:flex;align-items:end;gap:12px}
+.orbit-sound-filters label {display:flex;flex-direction:column;gap:6px;font-size:13px}
+.orbit-sound-filters label:first-child {flex:1;min-width:0}
+.orbit-sound-filters input,.orbit-sound-filters select {box-sizing:border-box;min-width:0;width:100%;padding:10px;border:1px solid #bccdcc;border-radius:8px;background:white;color:#183342}
+.orbit-sound-library [role=status] {font-size:13px;line-height:1.5;margin:12px 0;color:#526573}
+.orbit-sound-library-grid {max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.orbit-sound-library-grid>div {flex-direction:column;text-align:center;border-color:#d2dede;background:#f7fbfa}
+.orbit-sound-library-grid strong {font-size:13px;min-height:32px;display:flex;align-items:center}
+.orbit-sound-library .orbit-sound-icon {width:48px;height:48px;color:#087f79}
+.orbit-sound-card-actions {display:flex;gap:8px;justify-content:center}
+.orbit-sound-card-actions button {padding:7px 10px}
+.orbit-sound-card-actions button[aria-pressed=true] {background:#087f79;color:white}
+@media(max-width:480px){
+ .studio-dialog.orbit-sound-library {width:calc(100vw - 16px);padding:12px}
+ .orbit-reference-layout .orbit-sound-library header h2 {font-size:16px}
+ .orbit-sound-filters {flex-wrap:wrap;align-items:stretch}
+ .orbit-sound-filters label:first-child {flex-basis:100%}
+ .orbit-sound-filters label:nth-child(2) {flex:1}
+ .orbit-sound-filters>button {align-self:end}
+ .orbit-sound-library-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .orbit-sound-library-grid>div {padding:10px 6px}
+ .orbit-sound-card-actions {gap:5px}
+ .orbit-sound-card-actions button {padding:7px}
+}
+
+.orbit-reference-layout .orbit-sound-library header {height:auto;min-height:0;background:transparent!important;color:#102332!important;padding:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.orbit-reference-layout .orbit-sound-library header h2 {color:#102332!important;font-size:20px;margin:0}
+@media(max-width:480px){.orbit-reference-layout .orbit-sound-library header h2{font-size:16px}}

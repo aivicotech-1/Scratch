@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),path=require('node:path');const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..');const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'));
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const page=await browser.newPage({viewport:{width:1365,height:760}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://localhost:8601/#junior');
+ const frame=page.frameLocator('iframe[title="Blocks Orbit Junior"]'),b=name=>frame.getByRole('button',{name,exact:true});await b('Motion').waitFor();
+ assert.equal(await frame.locator('header img[alt="Blocks Orbit"]').count(),1);assert.deepEqual(await frame.locator('#cats button[aria-pressed]').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label'))),['Motion','Looks','Events','Control','Sound','Pen']);
+ for(const name of ['Motion','Looks','Events','Control','Sound','Pen']){await b(name).click();assert.equal(await b(name).getAttribute('aria-pressed'),'true');assert(await frame.locator('#palette .piece').count()>0);}
+ await b('Events').click();await b('When green flag').click();const saved=await page.evaluate(()=>localStorage.getItem('orbit.junior.project.v1'));await b('Home').click();await page.getByRole('button',{name:/open junior/i}).waitFor();assert(page.url().includes('#welcome'));
+ await page.getByRole('button',{name:/open junior/i}).click();await b('Motion').waitFor();assert.equal(await frame.locator('#scripts .piece').count(),1);assert.equal(await page.evaluate(()=>localStorage.getItem('orbit.junior.project.v1')),saved);
+ await page.reload();await b('Motion').waitFor();assert.equal(await frame.locator('#scripts .piece').count(),1);assert.deepEqual(errors,[]);console.log('PASS: direct Junior route, Blocks Orbit branding, six categories, Home/welcome/re-entry, saved scripts and reload.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

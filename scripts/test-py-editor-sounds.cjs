@@ -1,0 +1,27 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');process.env.TEMP=process.env.TMP=path.join(root,'.cache/temp');
+const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'));
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const page=await browser.newPage({viewport:{width:1354,height:649},acceptDownloads:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://localhost:8601/#python');const f=page.frameLocator('iframe[title="Blocks Orbit Python Editor"]');await f.locator('#pe-input').waitFor();let frame=page.frames().find(x=>x.url().includes('/py-editor/index.html'));
+ assert.deepEqual(await frame.evaluate(()=>SND.map(s=>s.n)),['Grunt']);
+ await f.locator('#tS').click();assert.equal(await f.locator('#tS').getAttribute('aria-selected'),'true');assert.equal(await f.locator('#tP').getAttribute('aria-selected'),'false');
+ await f.getByRole('button',{name:'Play Grunt',exact:true}).click();await f.locator('#sm').filter({hasText:'Playing Grunt'}).waitFor();
+ const sample=await frame.evaluate(async()=>{const b=await OrbitSounds.buffer(SND[0]);return {seconds:b.duration,energy:b.getChannelData(0).reduce((s,x)=>s+x*x,0),rate:b.sampleRate};});assert(sample.seconds>0&&sample.energy>0);console.log('Grunt decoded:',sample);
+ await f.locator('#orbit-choose-sound').click();await f.getByLabel('Search sounds',{exact:true}).fill('Meow');await f.getByRole('button',{name:'Add Meow',exact:true}).click();await f.getByRole('button',{name:'Play Meow',exact:true}).waitFor();await f.getByRole('button',{name:'Play Meow',exact:true}).click();await f.locator('#sm').filter({hasText:'Playing Meow'}).waitFor();
+ await f.locator('.orbit-sounds').getByRole('button',{name:'Stop all',exact:true}).click();assert.equal(await frame.evaluate(()=>OrbitSounds.playing),0);
+ const decode=await frame.evaluate(async()=>{const {library}=await import('../junior/library-catalog.js');const result=[];for(const name of ['Pop','Chirp','Drum','Laser1']){const entry=library.sounds.find(s=>s.name===name);const b=await OrbitSounds.buffer({url:'../library-assets/'+entry.asset});result.push([name,b.duration,b.getChannelData(0).some(x=>Math.abs(x)>0.0001)]);}return result;});assert(decode.every(s=>s[1]>0&&s[2]));console.log('PASS: actual Grunt, Meow, Pop, Chirp, Drum and Laser recordings decode; playback and Stop work');
+ const chooser=page.waitForEvent('filechooser');await f.locator('#orbit-upload-sound').click();await(await chooser).setFiles({name:'My Recording.wav',mimeType:'audio/wav',buffer:fs.readFileSync(path.join(root,'web/dist/library-assets/caa0a1685ef7a5334413834c6c818c5a.wav'))});await f.getByRole('button',{name:'Play My Recording',exact:true}).waitFor();
+ await f.getByRole('button',{name:'Delete My Recording',exact:true}).click();assert.equal(await frame.evaluate(()=>SND.some(s=>s.n==='My Recording')),false);
+ await frame.evaluate(()=>sUndo());await f.getByRole('button',{name:'Play My Recording',exact:true}).waitFor();
+ await f.locator('#svol').fill('35');await f.locator('#spit').fill('120');assert.equal(await frame.evaluate(()=>vol),.35);assert.equal(await frame.evaluate(()=>pitch),1.2);
+ await page.screenshot({path:path.join(root,'.cache/py-sounds-fixed.png')});
+ const geometry=await frame.evaluate(()=>{const side=document.querySelector('.side').getBoundingClientRect();return ['fwS','fwB'].map(id=>{const r=document.querySelector('#'+id+'>.fab').getBoundingClientRect();return {id,bottom:r.bottom,sideBottom:side.bottom,x:r.x,right:r.right,sideRight:side.right};});});console.log('Buttons:',geometry);assert(geometry.every(g=>g.bottom<=g.sideBottom+1&&g.right<=g.sideRight+1));
+ assert(await f.locator('.orbit-editor-strip').evaluate(el=>getComputedStyle(el).visibility==='hidden'));
+ await f.locator('#tP').click();assert(await f.locator('.orbit-editor-strip').evaluate(el=>getComputedStyle(el).visibility==='visible'));
+ const data=await frame.evaluate(()=>StudioPython.getProject());assert(data.scene.sounds.every(s=>s.url.startsWith('data:audio/')));
+ await page.reload();await f.locator('#pe-input').waitFor();frame=page.frames().find(x=>x.url().includes('/py-editor/index.html'));await f.locator('#tS').click();await f.getByRole('button',{name:'Play Meow',exact:true}).waitFor();
+ const preserved=await frame.evaluate(()=>{const custom=[{n:'Custom tone',f:[440],d:1,w:'sine'}];return JSON.stringify(OrbitSoundMigration(custom))===JSON.stringify(custom);});assert(preserved);
+ await page.setViewportSize({width:731,height:580});assert(await f.locator('.orbit-sound-toolbar').evaluate(el=>el.scrollWidth<=el.clientWidth));assert.deepEqual(errors,[]);
+ console.log('PASS: library names, upload/delete/undo, volume/pitch, tab state, button bounds, reload and custom sounds preserved; no browser errors');
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

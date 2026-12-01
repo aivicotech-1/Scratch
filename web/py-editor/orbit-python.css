@@ -1,0 +1,14 @@
+:root{--accent:#087f79;--p:#087f79;--p2:#066b66}
+body header,body.python-mode header{background:#102332;color:#f1f8f9;gap:7px;min-height:60px}
+.orbit-python-home{display:flex;align-items:center;background:transparent;border:0;cursor:pointer;padding:3px 0;flex-shrink:0}
+.orbit-python-home img{width:158px;height:35px}
+.orbit-python-label{color:#a7e7de;font-size:12px;white-space:nowrap;margin-right:7px}
+header .pname{background:#203c4a;border:1px solid #456372;border-radius:8px;color:white}
+#python-workspace{--accent:#087f79}
+.python-mode .tabs>button[aria-selected=true]{color:#087f79}
+.python-mode .scard.on{background:#087f79;border-color:#087f79}
+.pf .python-round,.pf .library-round{background:#087f79}
+body [hidden]{display:none!important}
+header button:focus-visible,.orbit-python-home:focus-visible{outline:2px solid #46e1cf;outline-offset:2px}
+@media(max-width:900px){body header{flex-wrap:wrap;height:auto;padding:8px}.orbit-python-home img{width:137px}header .run{margin-left:auto}.python-mode .pname{width:140px}}
+@media(max-width:600px){.python-mode main{display:flex;flex-direction:column;padding:0;overflow:auto}#python-workspace{flex-shrink:0;min-height:620px;grid-template-columns:135px minmax(0,1fr);grid-template-rows:350px 230px}.python-mode .side{width:100%;flex:none}.pt-actions{flex-wrap:wrap}.python-mode .tabs>button{min-width:0;padding:8px 12px}.orbit-python-label{display:none}}

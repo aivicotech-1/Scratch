@@ -1,0 +1,11 @@
+body.orbit-reference-layout .fab.orbit-asset-active {background:#e40046;box-shadow:0 0 0 4px #e1d8e6;}
+.orbit-asset-menu.fabm {position:fixed;bottom:auto;right:auto;display:flex;flex-direction:column;gap:0;width:40px;padding:9px 0 6px;border-radius:22px 22px 0 0;background:#69288a;z-index:90;box-sizing:border-box;}
+.orbit-asset-menu.fabm[hidden] {display:none;}
+.orbit-asset-menu.fabm button {display:flex;align-items:center;justify-content:center;width:40px;height:36px;min-height:36px;border-radius:0;color:#fff!important;background:transparent;}
+.orbit-asset-menu.fabm button svg {width:19px;height:19px;pointer-events:none;}
+.orbit-asset-menu.fabm button:hover,.orbit-asset-menu.fabm button:focus-visible {background:#ffffff25;outline:none;}
+.orbit-asset-menu.fabm button:focus-visible {box-shadow:inset 0 0 0 2px white;}
+.orbit-asset-menu.fabm button:hover::after,.orbit-asset-menu.fabm button:focus-visible::after {content:attr(data-l);position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:4px;background:#e40046;color:white;font:600 12px Arial,sans-serif;white-space:nowrap;pointer-events:none;}
+.orbit-asset-menu.fabm:has(button:focus-visible) button:hover:not(:focus-visible)::after {display:none;}
+
+#fwS>.fab{position:relative}#fwS>.fab .orbit-tobi-picker{display:block;width:28px;height:34px;object-fit:contain;pointer-events:none}#fwS>.fab .orbit-tobi-picker-plus{position:absolute;right:3px;top:0;font:bold 17px Arial;color:#fff;text-shadow:0 1px 2px #17313b;pointer-events:none}

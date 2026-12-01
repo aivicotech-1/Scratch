@@ -1,0 +1,33 @@
+const path=require('path'),root=path.resolve(__dirname,'..');
+const assert=require('assert/strict');process.env.TEMP=process.env.TMP=path.join(root,'.cache/temp');
+const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'));
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+const p=await b.newPage({viewport:{width:1354,height:800}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.addInitScript(()=>{
+ const serial=new EventTarget();window.sent=[];window.opened=[];window.serialCloseCount=0;
+ serial.requestPort=async()=>({open:async options=>{opened.push(options)},close:async()=>{serialCloseCount++},readable:new ReadableStream({start(c){window.serialIncoming=c}}),writable:new WritableStream({write(bytes){sent.push([...bytes])}})});
+ Object.defineProperty(navigator,'serial',{value:serial,configurable:true});
+});
+await p.goto('http://localhost:8601/py-editor/index.html?editor=python');await p.waitForFunction(()=>window.OrbitDebugger);
+await p.evaluate(()=>OrbitSerial.open());await p.locator('#serial-baud').selectOption('115200');await p.locator('#serial-connect').click();await p.waitForFunction(()=>OrbitSerial.state().connected);
+await p.evaluate(()=>{serialIncoming.enqueue(new TextEncoder().encode('Sensor: 42\n'));});await p.locator('#serial-output').getByText('Sensor: 42',{exact:false}).waitFor();
+await p.locator('#serial-text').fill('PING');await p.locator('#serial-ending').selectOption('crlf');await p.locator('#serial-send-button').click();
+assert.equal(await p.evaluate(()=>new TextDecoder().decode(new Uint8Array(sent[0]))),'PING\r\n');
+await p.getByRole('button',{name:'Close serial monitor',exact:true}).click();assert(await p.evaluate(()=>OrbitSerial.state().connected));
+await p.evaluate(()=>{StudioPython.writeFile('serial-test.py',"import serial_monitor\nprint('connected:', await serial_monitor.is_connected())\nprint(await serial_monitor.read())\nawait serial_monitor.write('PYTHON', '')");document.getElementById('pt-run').click()});
+await p.waitForFunction(()=>!StudioPython.isBusy(),null,{timeout:90000});
+assert.match(await p.locator('#pt-output').innerText(),/connected: True/);assert.equal(await p.evaluate(()=>new TextDecoder().decode(new Uint8Array(sent[1]))),'PYTHON');
+await p.evaluate(()=>OrbitSerial.disconnect());assert.equal(await p.evaluate(()=>serialCloseCount),1);assert.equal(await p.evaluate(()=>OrbitSerial.state().connected),false);
+console.log('PASS serial: baud, receive, CRLF, Python bridge, close keeps connection, disconnect releases port');
+await p.evaluate(()=>{StudioPython.writeFile('debug-test.py','value = 3\ndef twice(n):\n    result = n * 2\n    return result\nanswer = twice(value)\nprint(answer)\n');OrbitDebugger.setBreakpoints({'debug-test.py':[5]});OrbitDebugger.start();});
+await p.waitForFunction(()=>document.getElementById('debug-location').textContent.includes('debug-test.py:1'),null,{timeout:60000});
+await p.locator('#debug-continue').click();await p.waitForFunction(()=>document.getElementById('debug-location').textContent.includes('debug-test.py:5'));assert.match(await p.locator('#debug-inspector').innerText(),/value = 3/);
+await p.locator('#debug-into').click();await p.waitForFunction(()=>document.getElementById('debug-location').textContent.includes('debug-test.py:3'));assert.match(await p.locator('#debug-inspector').innerText(),/n = 3/);
+await p.locator('#debug-over').click();await p.waitForFunction(()=>document.getElementById('debug-location').textContent.includes('debug-test.py:4'));assert.match(await p.locator('#debug-inspector').innerText(),/result = 6/);
+await p.locator('#debug-out').click();await p.waitForFunction(()=>document.getElementById('debug-location').textContent.includes('debug-test.py:6'));assert.match(await p.locator('#debug-inspector').innerText(),/answer = 6/);
+await p.screenshot({path:path.join(root,'.cache/python-debugger.png')});
+await p.locator('#debug-continue').click();await p.waitForFunction(()=>!StudioPython.isBusy());assert.match(await p.locator('#pt-output').innerText(),/\n6\n/);
+console.log('PASS debugger: pause, breakpoint, step into/over/out, stack locals, resume');
+await p.evaluate(()=>OrbitDebugger.start());await p.waitForFunction(()=>document.getElementById('debug-location').textContent.includes('Paused'));await p.locator('#debug-stop').click();assert.equal(await p.evaluate(()=>StudioPython.isBusy()),false);
+assert.deepEqual(errors,[]);console.log('PASS Stop while paused, no page errors');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

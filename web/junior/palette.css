@@ -1,0 +1,28 @@
+/* Junior picture blocks share the same faces in the palette and the workspace. */
+nav {gap:14px;padding:9px 8px;height:64px;bottom:-32px}
+nav .cat-art {width:43px;height:43px;flex:none;color:transparent;background-position:center;background-repeat:no-repeat;background-size:26px;background-color:var(--hue)}
+nav .cat-art[aria-pressed=true] {outline:none;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--hue),black 20%)}
+nav .extension {height:64px;width:74px;margin-right:-9px;color:transparent;border-radius:0 32px 32px 0;background:#60247d url('./art/extension.png') center / 35px no-repeat}
+#palette {gap:19px;padding-top:44px;min-height:110px;align-items:flex-start}
+.picture-piece {width:var(--piece-width);flex:0 0 var(--piece-width);margin:0;min-height:55px;display:flex;align-items:center;flex-direction:column}
+.picture-piece .glyph {display:block;flex:none;width:100%;height:40px;background:transparent var(--art) center / 100% 100% no-repeat;clip-path:none;border-radius:0;color:transparent;font-size:0}
+.picture-piece[data-op=wait] .glyph {color:white;background:#ffab19;font-size:22px;clip-path:polygon(0 0,85% 0,85% 23%,100% 37%,100% 62%,85% 75%,85% 100%,0 100%,0 70%,8% 60%,8% 40%,0 30%)}
+.picture-piece .param {box-sizing:border-box;height:20px;line-height:16px;margin-top:-3px;padding:0 5px;background:#fff;color:#465571;font:10px/16px "Segoe UI",sans-serif;border:1px solid var(--hue);border-radius:12px}
+.picture-piece:is([data-op=speed],[data-op=goto],[data-op=random],[data-op=bump],[data-op=send],[data-op=receive],[data-op=instrument],[data-op=width],[data-op=key],[data-op=ifkey]) .param {background:var(--hue);color:#fff;font-weight:bold}
+.picture-piece.has-inline .param {position:absolute;inset:10px 12px auto 29px;width:calc(100% - 41px);max-width:none;height:20px;margin:0;background:var(--hue);color:white;text-align:left;border:0;border-radius:9px}
+.picture-piece:is([data-op=say],[data-op=speak]) .param {background:white;color:#404558}
+.picture-piece[data-op=ink] .param {min-width:28px}
+.chain .picture-piece {margin-right:-2px}
+.chain {padding-inline-end:25px}
+.bear-thumb {width:30px;height:32px;object-fit:contain}
+.key-picker {position:fixed;inset:auto;margin:0;z-index:50;padding:6px;grid-template-columns:repeat(3,32px);gap:4px;border:1px solid #ce8909;border-radius:5px;background:#ffad23;box-shadow:0 2px 8px #48341566}
+.key-picker:popover-open {display:grid}
+.key-picker button {border-radius:4px;border:1px solid #d58c0b;background:#ffb42c;color:white;font-weight:bold;padding:0;height:32px}
+.key-picker button:last-child {grid-column:2}
+.key-picker button[aria-pressed=true],.key-picker button:hover {background:#bd7a06}
+#palette>button {background:#efefef;border:1px solid #ccc;color:#777;font-weight:bold}
+#palette>.sound-tool {flex:0 0 40px;width:40px;height:40px;padding:5px;border-radius:10px;color:#999}
+#palette>.sound-tool:hover {background:#e1e1e1;color:#666}
+.sound-tool svg {display:block;width:100%;height:100%;fill:currentColor}
+@media(max-width:760px){nav {gap:8px}nav .cat-art{height:35px;width:35px}nav .extension{width:50px}#palette{min-height:106px}}
+

@@ -1,0 +1,12 @@
+.orbit-files-dialog {width:min(680px,90vw);max-width:680px;max-height:85vh;overflow:auto;padding:20px;box-sizing:border-box;}
+body.python-mode .orbit-files-dialog>header {display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;color:inherit;height:auto;min-height:0;padding:0;}
+.orbit-files-dialog h2 {font-size:19px;margin:0;overflow-wrap:anywhere;}
+.orbit-files-dialog p {line-height:1.5;margin:12px 0;}
+.orbit-files-dialog button {padding:8px 12px;border:1px solid #d7c6e2;background:#f3ecf7;color:#602580;border-radius:6px;cursor:pointer;white-space:normal;}
+.orbit-files-dialog button:focus-visible {outline:2px solid #8339ad;outline-offset:2px;}
+.orbit-files-dialog button:disabled {opacity:.5;cursor:wait;}
+.orbit-file-actions {display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+.orbit-asset-row {display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #ddd;flex-wrap:wrap;}
+.orbit-asset-row span {flex:1;min-width:160px;overflow-wrap:anywhere;}
+.orbit-asset-preview {display:block;max-width:100%;max-height:50vh;margin:16px auto;}
+.orbit-files-dialog>button {display:block;text-align:left;width:100%;margin:8px 0;}

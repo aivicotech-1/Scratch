@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..');const load=name=>import(pathToFileURL(path.join(root,'web/junior',name)).href);
+(async()=>{const {robotMenus,robotGroups}=await load('robot-blocks.js'),{layout}=await load('palette.js'),{faceOptions}=await load('face-ui.js'),{bodyOptions}=await load('body-ui.js');
+ // Independent expectations transcribed from the inspected public Junior menu definitions.
+ // This is an enum/order compatibility check, not a physical-device or pixel-parity test.
+ const expected={direction:['3','1','4','2'],wizdirection:['4','1','3','2'],speed:['1','2','3'],wizspeed:['2','3'],qbutton:['1','2'],touch:['15','13','12','14','27'],button:['1','2','3','5','4','8','6'],motor:['1','2'],arc:['1','3','5','7','4','2','8','6'],ir:['inactive-active','active-inactive','inactive-inactive','active-active'],color:['#0000ff','#ffffff','#ffc800','#ff0000','#ff00ff','#00ffff','#00ff00','#ffa500','#00c735'],emotion:['1','9','13','2','6','4'],animation:['1','2','3','4','6','11'],pattern:['1','2','5','6','7','3','4'],sound:['QuarkyIntro','turningLeft','turningRight','goStraight','UTurnDetected','QuarkyBootUp'],tone:['65','73','82','87','98','110']};
+ for(const [name,values]of Object.entries(expected))assert.deepEqual(robotMenus[name].map(o=>o.value),values,name+' reference menu order/values');
+ assert.deepEqual(robotGroups.map(g=>g[3].length),[10,7,11,12,4]);assert.equal(new Set(robotGroups.flatMap(g=>g[3].map(b=>b[0]))).size,42);
+ assert.deepEqual(layout.map(row=>row.length),[11,9,6,6,5,6]);assert.deepEqual(faceOptions.follow.map(o=>o[0]),['leftEye','rightEye','mouth','nose','face']);assert.equal(bodyOptions.bodyfollow.length,6);assert.equal(bodyOptions.ifhandsign.length,12);
+ console.log('PASS: reference-derived robot enum/order fixtures (16 menus), five robot palettes, six core palette counts, face tracking options and hand menu counts.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

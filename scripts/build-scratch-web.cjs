@@ -5,7 +5,7 @@ process.env.CI = '1';
 const webpack = require(path.join(root, 'scratch-editor/node_modules/webpack'));
 process.chdir(path.join(root, 'scratch-editor/packages/scratch-gui'));
 const config = require(path.join(process.cwd(), 'webpack.config.js'));
-config.entry = {gui: config.entry.gui};
+config.entry = {gui: config.entry.gui, 'junior-paint':path.join(root,'web/junior-paint.jsx')};
 config.resolveLoader = {...config.resolveLoader, modules: ['node_modules', path.join(root, 'scratch-editor/node_modules')]};
 config.output.path = path.join(root, 'web/dist');
 config.output.clean = true;
@@ -23,8 +23,23 @@ config.plugins.push(new webpack.NormalModuleReplacementPlugin(
         }
     }
 ));
+config.plugins.push(new webpack.NormalModuleReplacementPlugin(
+    /(?:^|[\\/])make-toolbox-xml(?:\.js)?$/, resource => {
+        if (!resource.context.includes(path.join(root, 'web')) && resource.request.includes('make-toolbox-xml')) {
+            resource.request = path.join(root, 'web/toolbox-xml.js');
+        }
+    }
+));
 const fs = require('node:fs');
+const CopyPlugin = require(path.join(root, 'scratch-editor/node_modules/copy-webpack-plugin'));
+config.plugins.push(new CopyPlugin({
+    patterns: [{from: path.join(root, 'web/junior'), to: 'junior'}, {from: path.join(root, 'web/py-editor'), to: 'py-editor'}]
+}));
 const HtmlWebpackPlugin = require(path.join(root, 'scratch-editor/node_modules/html-webpack-plugin'));
+config.plugins.push(new HtmlWebpackPlugin({
+    filename:'junior-paint.html',chunks:['junior-paint'],
+    templateContent:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocks Orbit Paint</title></head><body><div id="paint-root"></div></body></html>'
+}));
 config.module.rules.push({
     test: /(?:menu-bar|stage-header|titled-hoc)\.jsx$/,
     include: path.join(root, 'scratch-editor/packages/scratch-gui/src'),

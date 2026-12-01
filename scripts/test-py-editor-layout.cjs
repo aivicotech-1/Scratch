@@ -1,0 +1,22 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');process.env.TEMP=process.env.TMP=path.join(root,'.cache/temp');
+const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'));
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const page=await browser.newPage({viewport:{width:1354,height:649},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://localhost:8601/#python');const f=page.frameLocator('iframe[title="Blocks Orbit Python Editor"]');await f.locator('#pe-input').waitFor();
+ const frame=page.frames().find(x=>x.url().includes('/py-editor/index.html'));await f.locator('#pe-input').fill("sprite = Sprite('Tobi')\n");await f.locator('#pt-clear').click();
+ await page.screenshot({path:path.join(root,'.cache/py-reference-layout.png')});
+ const geometry=await frame.evaluate(()=>Object.fromEntries(['header','.tabs','#python-workspace','.pf','.pe','.pt','.stage','.sprp','.orbit-stage-panel'].map(sel=>{const r=document.querySelector(sel).getBoundingClientRect();return [sel,{x:r.x,y:r.y,width:r.width,height:r.height}];})));console.log(JSON.stringify(geometry));
+ assert.equal(Math.round(geometry.header.height),60);assert.equal(Math.round(geometry['.pf'].width),136);assert(geometry['.stage'].width>450&&geometry['.stage'].width<510);assert(geometry['.pt'].y>450&&geometry['.pt'].y<510);
+ await f.locator('#pe-input').fill("sprite = Sprite('Tobi')\nsprite.move(20)\nprint('layout-run')");await f.locator('#pt-run').click();await f.locator('#pt-output').getByText('layout-run',{exact:true}).waitFor({timeout:90000});await frame.waitForFunction(()=>!StudioPython.isBusy());assert.equal(await f.locator('#px').inputValue(),'20');
+ await f.locator('#orbit-tools-toggle').click();await f.locator('#pf-packages').click();await f.locator('#studio-manager').waitFor();await f.locator('#tools-close').click();
+ await f.locator('#orbit-tools-toggle').click();const download=page.waitForEvent('download');await f.locator('#pt-save').click();const d=await download;assert.match(fs.readFileSync(await d.path(),'utf8'),/layout-run/);
+ await f.locator('#pf-add').click();await f.getByRole('textbox',{name:'New Python file',exact:true}).fill('layout.py');await f.getByRole('button',{name:'Create',exact:true}).click();await f.locator('#pe-input').fill('print(42)');
+ await f.locator('#pe-find').click();await f.locator('#pe-query').fill('42');await f.locator('#pe-next').click();await f.locator('#pe-close-find').click();
+ await f.locator('#tC').click();await f.locator('#cs').waitFor();await f.locator('#tP').click();await f.locator('#pe-input').waitFor();
+ await f.locator('#pt-expand').click();assert.match(await f.locator('#python-workspace').getAttribute('class'),/terminal-expanded/);await f.locator('#pt-expand').click();
+ await page.setViewportSize({width:731,height:580});await page.screenshot({path:path.join(root,'.cache/py-reference-layout-narrow.png')});
+ assert(await frame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.setViewportSize({width:1440,height:900});await page.screenshot({path:path.join(root,'.cache/py-reference-layout-large.png')});
+ assert.deepEqual(errors,[]);console.log('PASS: reference geometry, Python execution, moved library/export/new-file/search controls, costume tabs, terminal expansion and narrow layout.');
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

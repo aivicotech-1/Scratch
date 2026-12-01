@@ -1,0 +1,29 @@
+.orbit-costume-editor{height:100%;min-height:520px;display:flex;flex-direction:column;gap:8px;background:#f4f8f8;padding:8px;color:#183342}
+.orbit-costume-actions{display:flex;flex-wrap:wrap;gap:6px}
+.orbit-costume-actions button{border:1px solid #bdd8d4;background:#e6f4f2;color:#075f5b;border-radius:6px;padding:7px 9px;cursor:pointer}
+.orbit-costume-actions button:disabled{opacity:.45;cursor:default}
+.orbit-costume-layout{display:grid;grid-template-columns:116px minmax(0,1fr);flex:1;min-height:410px;overflow:hidden}
+.orbit-costume-layout #cl{overflow:auto;padding:4px;display:flex;flex-direction:column;gap:8px}
+.orbit-costume-card{background:white;border:1px solid #cbdedb;border-radius:8px;padding:6px;cursor:pointer;flex:none;color:#183342}
+.orbit-costume-card.on{border:2px solid #087f79}
+.orbit-costume-card img{width:80px;height:70px;object-fit:contain;display:block;margin:auto}
+.orbit-costume-card span{font-size:11px;display:block;overflow-wrap:anywhere}
+#orbit-costume-host{overflow:auto;min-width:0;background:white;border:1px solid #d1dfdf;border-radius:8px}
+#orbit-costume-host iframe{display:block;width:100%;min-width:720px;height:100%;min-height:410px;border:0}
+#orbit-costume-status{margin:0;font-size:12px;padding:4px}
+.orbit-costume-editor.expanded{position:fixed;inset:60px 0 0;z-index:1100;min-height:0}
+.orbit-reference-layout .orbit-costume-library header,.orbit-reference-layout .orbit-costume-camera header{height:auto;min-height:0;background:transparent!important;color:#102332!important;padding:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.orbit-reference-layout .orbit-costume-library header h2,.orbit-reference-layout .orbit-costume-camera header h2{font-size:20px;color:#102332!important;margin:0}
+.studio-dialog.orbit-costume-library{width:min(1000px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}
+.orbit-costume-library input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #bccdcc;border-radius:8px}
+.orbit-costume-library .orbit-backdrop-card img{object-fit:contain;height:110px;padding:10px;box-sizing:border-box}
+.orbit-costume-camera video{width:100%;max-height:55vh}
+@media(max-width:700px){.orbit-costume-layout{grid-template-columns:94px minmax(0,1fr)}.orbit-costume-card img{width:65px}.orbit-costume-editor{min-height:560px}}
+.orbit-costume-layout .orbit-costume-card{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;width:100%}.orbit-costume-card span{width:100%;text-align:center}
+.orbit-costume-editor.expanded{overflow:auto}
+
+.studio-dialog.orbit-full-painter{width:min(1200px,calc(100vw - 24px));max-width:none;height:min(790px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;padding:12px;overflow:auto;border-color:#087f79}
+.orbit-full-painter header{display:flex;justify-content:space-between;align-items:center;background:#102a39!important;color:white!important;height:auto!important;padding:8px!important;min-height:0!important}
+.orbit-full-painter h2{font-size:18px;margin:0}.orbit-full-painter label{display:block;margin:8px 0}.orbit-backdrop-paint-host{height:calc(100% - 160px);min-height:420px;overflow:auto}.orbit-backdrop-paint-host iframe{width:100%;min-width:780px;height:100%;min-height:420px;border:0}.orbit-full-painter footer{display:flex;gap:8px}.orbit-full-painter footer button{background:#087f79;color:white;padding:8px 14px;border-radius:6px}
+
+.orbit-full-painter header{position:sticky;top:0;z-index:3}.orbit-stage-panel .orbit-backdrop-edit{margin:4px auto;padding:4px 8px;color:#087f79;background:#e6f4f2;border:1px solid #bdd8d4}

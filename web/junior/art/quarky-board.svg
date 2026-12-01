@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 140">
+<rect x="38" y="5" width="74" height="127" rx="10" fill="#252929" stroke="#111" stroke-width="2"/>
+<text x="75" y="22" text-anchor="middle" font-family="sans-serif" font-size="10" fill="white">Quarky</text>
+<g fill="#33484b"><rect x="49" y="31" width="52" height="44" rx="3"/></g>
+<g fill="#32cee5"><path d="M52 35h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h3v5h-3zM52 44h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5z"/></g>
+<g fill="#c768d7"><path d="M52 53h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zM52 62h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5zm9 0h5v5h-5z"/></g>
+<circle cx="49" cy="91" r="7" fill="#101515" stroke="#a1acac"/><circle cx="101" cy="91" r="7" fill="#101515" stroke="#a1acac"/>
+<rect x="66" y="83" width="18" height="18" rx="3" fill="#131b1e" stroke="#87999b"/>
+<path d="M44 109h62" stroke="#819d9d"/>
+<g fill="#e5c76d"><path d="M45 122h7v12h-7zm13 0h7v12h-7zm13 0h7v12h-7zm13 0h7v12h-7zm13 0h7v12h-7z"/></g>
+</svg>

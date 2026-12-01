@@ -7,6 +7,7 @@ const assets = path.join(root, 'web/library-assets');
 const port = Number(process.env.PORT || 8601);
 const mime = {
  '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
+ '.mjs':'text/javascript; charset=utf-8', '.py':'text/plain; charset=utf-8',
  '.css':'text/css; charset=utf-8', '.json':'application/json', '.map':'application/json',
  '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg',
  '.gif':'image/gif', '.wav':'audio/wav', '.mp3':'audio/mpeg', '.ogg':'audio/ogg',

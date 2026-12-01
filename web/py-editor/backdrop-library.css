@@ -1,0 +1,31 @@
+body.python-mode .studio-dialog.orbit-backdrop-library {
+  box-sizing: border-box; width: min(1000px, calc(100vw - 32px));
+  max-width: none; max-height: calc(100dvh - 32px); padding: 20px;
+  overflow: auto; border: 1px solid #cfdddd; border-radius: 16px; color: #183342;
+}
+.orbit-backdrop-library::backdrop { background: #10233288; }
+body.python-mode .orbit-backdrop-library header { flex-wrap: wrap; }
+.orbit-backdrop-library header button { border: 0; background: #e6f4f2; color: #075f5b; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.orbit-backdrop-library header h2 { flex: 1; text-align: center; }
+.orbit-backdrop-filters { display: flex; gap: 16px; }
+.orbit-backdrop-filters label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.orbit-backdrop-filters label:first-child { flex: 1; min-width: 0; }
+.orbit-backdrop-filters input, .orbit-backdrop-filters select { box-sizing: border-box; width: 100%; min-width: 0; padding: 10px; border: 1px solid #bccdcc; border-radius: 8px; background: white; color: #183342; }
+.orbit-backdrop-status { margin: 12px 0; font-size: 13px; color: #526573; }
+.orbit-backdrop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+.orbit-backdrop-library .orbit-backdrop-card { display: flex; flex-direction: column; padding: 0; border: 1px solid #d2dede; border-radius: 10px; overflow: hidden; background: white; color: #183342; cursor: pointer; min-width: 0; }
+.orbit-backdrop-library .orbit-backdrop-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f2f7f7; }
+.orbit-backdrop-library .orbit-backdrop-card span { padding: 10px 6px; font-size: 13px; }
+.orbit-backdrop-library .orbit-backdrop-card:hover, .orbit-backdrop-library .orbit-backdrop-card:focus-visible { outline: 2px solid #07877f; outline-offset: 1px; }
+.orbit-backdrop-library .orbit-backdrop-card:disabled { cursor: wait; opacity: .6; }
+.orbit-reference-layout #bkr .orbit-backdrop-thumb { position: relative; padding: 0; }
+.orbit-backdrop-preview { display: block; width: 100%; height: 100%; }
+.orbit-backdrop-name { position: absolute; bottom: 0; left: 0; right: 0; padding: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #ffffffdd; }
+.orbit-reference-layout #bkr .orbit-backdrop-thumb.on { border: 2px solid #087f79; }
+.orbit-reference-layout #bkr .orbit-backdrop-add { min-height: 27px; height: 27px; }
+@media (max-width: 480px) {
+  body.python-mode .studio-dialog.orbit-backdrop-library { width: calc(100vw - 16px); padding: 12px; }
+  body.python-mode .orbit-backdrop-library header h2 { font-size: 16px; }
+  .orbit-backdrop-filters { flex-direction: column; gap: 8px; }
+  .orbit-backdrop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}

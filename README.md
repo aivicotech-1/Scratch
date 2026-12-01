@@ -45,6 +45,19 @@ The translator covers common motion, looks, sound, events, control, sensing, ope
 
 Implementation stays outside the pinned upstream source: `web/python-workspace.js` supplies the view controls and VM subscriptions, `web/python-generator.cjs` translates the serialized block graph, and `web/python-workspace.css` handles the layout. The build substitutes the GUI's block-container import with this wrapper; the wrapper retains the original block editor.
 
+### Junior robot controls
+
+Open **Junior Blocks**, then select **Board → Quarky** or **Board → Wizbot**.
+For Wizbot, choose **Wizbot Maxx** or **Wizbot** in the model window. The selected model is remembered and shown in the Board and Connect controls.
+The selected board adds its robot palettes: movement, LEDs, buttons/touch,
+advanced Wizbot motion, and line following. Connect through USB or Bluetooth
+in a supported browser with compatible live-mode firmware.
+
+See [Junior robot setup and testing](docs/junior-robots.md) for all 42 distinct
+blocks, menus, firmware requirements, developer details, and test commands.
+Automated tests use simulated devices; physical-board compatibility has not
+been verified.
+
 ## Quick start
 
 ### Requirements
@@ -199,6 +212,9 @@ After Vercel reports **Ready**, test its HTTPS URL in a signed-out/private brows
 
 ## Testing
 
+For Junior Blocks, start the local server and run `npm run test:junior-all`. This runs the 25-suite browser/runtime/reference audit and writes results to `.cache/junior-audit/`. See the [Junior audit report](docs/JUNIOR-AUDIT-2026-11-18.md) and [behavior/vector editing update](docs/JUNIOR-PARITY-UPGRADE.md) for coverage and remaining differences from PictoBlox. Junior's **Paint → Vector editor** uses the bundled Scratch paint tools and preserves SVG drawings in saved projects.
+
+
 After building, start `npm run dev` in one terminal. In another terminal at the repository root:
 
 ~~~sh
@@ -249,8 +265,21 @@ The local server reads `PORT` from the process environment and defaults to `8601
 
 The local health endpoint is `http://127.0.0.1:8601/healthz`; it should return `app: scratch-local-web`. It is not part of the static Vercel website.
 
+## Python Editor
+
+Choose **Python Editor** on the welcome screen, or open `http://localhost:8601/#python`. The workspace runs real Python in a browser worker, with editable files, Run/Run All/Stop, a console, input prompts, project import/export, sprite/stage tools, packages and extensions. Core Python is bundled; optional packages require internet. No local Python installation or separate Python server is needed. See [Python Editor](docs/PYTHON-EDITOR.md) for usage and limitations. Run `npm run test:py-editor` with localhost running to check the integration. The read-only Python translation inside Blocks remains a separate learning feature.
+
+The Python workspace now includes breakpoint debugging, static signature completion, automatic output-file collection, Python .sb3 import/export, a serial monitor, local vision libraries, Junior robot command wrappers, per-sprite sounds with waveform effects, and a backdrop painter. Python Notebook is available from the welcome screen. Physical-board testing and full PictoBlox compatibility remain pending. See [the Python comparison](docs/PYTHON-PARITY.md) for tested behavior and remaining differences.
+
 ## Licensing and attribution
 
 Read [LICENSE](LICENSE), [TRADEMARK](TRADEMARK), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The source uses **AGPL-3.0-only**; Scratch branding and media have separate considerations.
 
 Preserve upstream notices and source availability when distributing changes. This project is not endorsed by the Scratch Foundation. Asset/dependency redistribution review and an independent public product identity remain outstanding.
+
+Py Notebook includes multiple notebook files per project, Python-controlled widgets,
+supported IPython magic commands, interactive Plotly charts, and code completion
+with signatures. It also supports math, tables and `.ipynb` import/export with
+metadata and output preservation. Switching notebook files starts a fresh Python
+kernel. Open `/#notebook`.
+See the [notebook guide](docs/PYTHON-EDITOR.md#notebook) for examples and limits.
