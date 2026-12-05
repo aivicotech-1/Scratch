@@ -41,6 +41,27 @@
     "test:py-notebook-ui": "node scripts/test-py-notebook-ui.cjs",
     "test:py-notebook-layout": "node scripts/test-py-notebook-layout.cjs",
     "test:py-notebook-upgrades": "node scripts/test-py-notebook-upgrades.cjs",
-    "test:py-notebook-files-magic": "node scripts/test-py-notebook-files-magic.cjs"
+    "test:py-notebook-files-magic": "node scripts/test-py-notebook-files-magic.cjs",
+    "test:creative": "node --test web/creative/tests/*.test.cjs",
+    "test:creative-browser": "node scripts/test-creative-browser.cjs",
+    "test:creative-ml-ui": "node scripts/test-creative-ml-ui.cjs",
+    "test:creative-ml-media": "node scripts/test-creative-ml-media.cjs",
+    "test:creative-xr": "node scripts/test-creative-xr.cjs",
+    "test:paint": "node scripts/test-creative-paint.cjs",
+    "test:paint-vector": "node scripts/test-paint-vector.cjs",
+    "test:paint-subcontrols": "node scripts/test-paint-subcontrols.cjs",
+    "test:xr-tools": "node scripts/test-xr-tools.cjs",
+    "test:xr-workflows": "node scripts/test-xr-workflows.cjs",
+    "test:xr-unit": "node --test web/creative/tests/xr-model.test.cjs web/creative/tests/xr-history.test.cjs web/creative/tests/xr-navigation.test.cjs web/creative/tests/xr-motion.test.cjs web/creative/tests/xr-rigid.test.cjs web/creative/tests/xr-appearance.test.cjs web/creative/tests/xr-block-program.test.cjs web/creative/tests/xr-content.test.cjs web/creative/tests/xr-quiz.test.cjs web/creative/tests/xr-widgets.test.cjs web/creative/tests/xr-content-style.test.cjs web/creative/tests/xr-paragraph.test.cjs web/creative/tests/xr-input.test.cjs web/creative/tests/xr-logic.test.cjs web/creative/tests/xr-sensing.test.cjs",
+    "test:xr-controls": "node scripts/test-xr-controls.cjs",
+    "test:xr-blocks": "node scripts/test-xr-blocks.cjs",
+    "test:xr-content": "node scripts/test-xr-content.cjs",
+    "test:xr-quiz": "node scripts/test-xr-quiz.cjs",
+    "test:xr-widgets": "node scripts/test-xr-widgets.cjs",
+    "test:xr-content-style": "node scripts/test-xr-content-style.cjs",
+    "test:xr-paragraph": "node scripts/test-xr-paragraph.cjs",
+    "test:xr-input": "node scripts/test-xr-input.cjs",
+    "test:xr-logic": "node scripts/test-xr-logic.cjs",
+    "test:xr-ui": "node scripts/test-xr-ui.cjs"
   }
 }

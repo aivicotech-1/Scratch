@@ -332,7 +332,7 @@ HTML is sanitized: arbitrary scripts, iframes and remote images do not run.
 
 Tests: `npm run test:py-notebook`, `npm run test:py-notebook-ui`,
 `npm run test:py-notebook-layout`, `npm run test:py-notebook-upgrades`.
-ML training integration remains deferred until the ML workspace is built.
+The standalone [ML workspace](CREATIVE-WORKSPACES.md) now trains models and exports them to Blocks. Using its saved models directly from Python Editor/Notebook remains pending.
 
 References: [nbformat 4](https://nbformat.readthedocs.io/en/latest/format_description.html),
 [IPython magics](https://ipython.readthedocs.io/en/stable/interactive/magics.html),

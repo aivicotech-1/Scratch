@@ -33,7 +33,7 @@ config.plugins.push(new webpack.NormalModuleReplacementPlugin(
 const fs = require('node:fs');
 const CopyPlugin = require(path.join(root, 'scratch-editor/node_modules/copy-webpack-plugin'));
 config.plugins.push(new CopyPlugin({
-    patterns: [{from: path.join(root, 'web/junior'), to: 'junior'}, {from: path.join(root, 'web/py-editor'), to: 'py-editor'}]
+    patterns: [{from: path.join(root, 'web/junior'), to: 'junior'}, {from: path.join(root, 'web/py-editor'), to: 'py-editor'}, {from: path.join(root,'web/creative'), to:'creative',globOptions:{ignore:['**/tests/**']}}]
 }));
 const HtmlWebpackPlugin = require(path.join(root, 'scratch-editor/node_modules/html-webpack-plugin'));
 config.plugins.push(new HtmlWebpackPlugin({

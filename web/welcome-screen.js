@@ -10,7 +10,7 @@ const Card = ({age, description, icon, onOpen, title}) => h('button', {
 h('span', {className: `orbit-welcome-icon orbit-welcome-icon-${icon}`, 'aria-hidden': true}, icons[icon]),
 h('span', {className: 'orbit-welcome-card-content'}, h('strong', null, title), h('span', {className: 'orbit-welcome-description'}, description)),
 onOpen ? h('span', {className: 'orbit-welcome-open'}, `Open ${title}`) : h('span', {className: 'orbit-welcome-soon'}, 'Coming later'));
-export default function WelcomeScreen({onOpenBlocks, onOpenJunior, onOpenPython, onOpenNotebook}) {
+export default function WelcomeScreen({onOpenBlocks, onOpenJunior, onOpenPython, onOpenNotebook, onOpenPaint, onOpenXR, onOpenML}) {
     return h('main', {className: 'orbit-welcome', 'aria-labelledby': 'orbit-welcome-title'},
         h('section', {className: 'orbit-welcome-shell'},
             h('header', {className: 'orbit-welcome-header'}, h('img', {src: logo, alt: 'Blocks Orbit'}),
@@ -24,11 +24,11 @@ export default function WelcomeScreen({onOpenBlocks, onOpenJunior, onOpenPython,
                 h('div', {className: 'orbit-welcome-grid'},
                     h(Card, {age: 'Ages 12+', icon: 'python', title: 'Python Editor', onOpen: onOpenPython, description: 'Write and run text-based Python programs.'}),
                     h(Card, {age: 'Ages 12+', icon: 'notebook', title: 'Python Notebook', onOpen: onOpenNotebook, description: 'Explore Python in a notebook workspace.'}))),
-            h('section', {className: 'orbit-welcome-section'}, h('h2', null, 'Coming to Blocks Orbit'),
+            h('section', {className: 'orbit-welcome-section'}, h('h2', null, 'Explore and create'),
                 h('div', {className: 'orbit-welcome-grid'},
-                    h(Card, {age: 'Ages 12+', icon: 'ml', title: 'Machine Learning', description: 'Collect examples, train models, and use them in projects.'}),
-                    h(Card, {age: 'Ages 12+', icon: 'studio', title: '3D and XR Studio', description: 'Create interactive 3D, augmented-reality, and VR scenes.'}))),
+                    h(Card, {age: 'Ages 12+', icon: 'ml', title: 'Machine Learning', onOpen: onOpenML, description: 'Collect examples, train models, and use them in projects.'}),
+                    h(Card, {age: 'Ages 12+', icon: 'studio', title: '3D and XR Studio', onOpen: onOpenXR, description: 'Create interactive 3D, augmented-reality, and VR scenes.'}))),
             h('section', {className: 'orbit-welcome-tools'}, h('h2', null, 'More tools'),
-                h(Card, {icon: 'paint', title: 'Paint', description: 'Draw costumes and backdrops in Blocks.'})),
-            h('p', {className: 'orbit-welcome-footer'}, 'Blocks, Junior Blocks, Python Editor, and Python Notebook are ready. More workspaces are coming.')));
+                h(Card, {icon: 'paint', title: 'Paint', onOpen: onOpenPaint, description: 'Draw, edit, and export artwork for your projects.'})),
+            h('p', {className: 'orbit-welcome-footer'}, 'Create with blocks, Python, drawing, 3D scenes, and machine learning.')));
 }

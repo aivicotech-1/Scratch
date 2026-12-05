@@ -5,6 +5,7 @@ import ReactDOMClient from 'react-dom/client';
 import WelcomeScreen from './welcome-screen.js';
 import JuniorMode from './junior-shell.js';
 import PythonEditor from './python-shell.js';
+import CreativeWorkspace from './creative-shell.js';
 import AppStateHOC from '../scratch-editor/packages/scratch-gui/src/lib/app-state-hoc.jsx';
 import HashParserHOC from '../scratch-editor/packages/scratch-gui/src/lib/hash-parser-hoc.jsx';
 import GUI from '../scratch-editor/packages/scratch-gui/src/containers/gui.jsx';
@@ -97,6 +98,7 @@ const Application = () => {
         const hash = (window.location.hash || '').toLowerCase();
         const search = new URLSearchParams(window.location.search);
         const mode = search.get('mode') || '';
+        for (const creative of ['paint','xr','ml']) if (mode === creative || hash === '#' + creative) return creative;
         if (mode === 'python' || mode === 'py-editor' || hash === '#python' || hash === '#py-editor') return 'python';
         if (mode === 'notebook' || hash === '#notebook') return 'notebook';
         if (mode === 'junior' || hash === '#junior') return 'junior';
@@ -106,10 +108,13 @@ const Application = () => {
     };
 
     const [workspace, setWorkspace] = useState(getInitialWorkspace);
+    const [blocksOpened, setBlocksOpened] = useState(workspace === 'blocks');
+    useEffect(() => { if (workspace === 'blocks') setBlocksOpened(true); }, [workspace]);
 
     useEffect(() => {
         const onHashChange = () => {
             const hash = (window.location.hash || '').toLowerCase();
+            if (['#paint','#xr','#ml'].includes(hash)) {setWorkspace(hash.slice(1));return;}
             if (hash === '#python' || hash === '#py-editor') setWorkspace('python');
             else if (hash === '#notebook') setWorkspace('notebook');
             else if (hash === '#junior') setWorkspace('junior');
@@ -126,6 +131,8 @@ const Application = () => {
         setWorkspace(workspaceName);
     };
 
+    const renderWorkspace = () => {
+    if (['paint','xr','ml'].includes(workspace)) return React.createElement(CreativeWorkspace, {workspace,onNavigate:openWorkspace});
     if (workspace === 'notebook') return React.createElement(PythonEditor, {notebook: true, onOpenHome: () => openWorkspace('welcome')});
     if (workspace === 'python') return React.createElement(PythonEditor, {onOpenHome: () => openWorkspace('welcome')});
 
@@ -139,20 +146,24 @@ const Application = () => {
     }
 
     if (workspace === 'blocks') {
-        return React.createElement(BlocksWorkspaceWrapper, {
-            EditorComponent: Editor,
-            props: editorProps,
-            onOpenHome: () => openWorkspace('welcome'),
-            onOpenJunior: () => openWorkspace('junior')
-        });
+        return null;
     }
 
     return React.createElement(WelcomeScreen, {
+        onOpenPaint: () => openWorkspace('paint'),
+        onOpenXR: () => openWorkspace('xr'),
+        onOpenML: () => openWorkspace('ml'),
         onOpenPython: () => openWorkspace('python'),
         onOpenNotebook: () => openWorkspace('notebook'),
         onOpenBlocks: () => openWorkspace('blocks'),
         onOpenJunior: () => openWorkspace('junior')
     });
+    };
+    return React.createElement(React.Fragment, null,
+        blocksOpened && React.createElement('section', {style:{display:workspace === 'blocks'?'contents':'none'},'aria-hidden':workspace !== 'blocks'},
+            React.createElement(BlocksWorkspaceWrapper, {EditorComponent:Editor,props:editorProps,
+                onOpenHome:()=>openWorkspace('welcome'),onOpenJunior:()=>openWorkspace('junior')})),
+        renderWorkspace());
 };
 
 export default function renderEditor(target) {
