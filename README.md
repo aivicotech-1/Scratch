@@ -271,6 +271,16 @@ Choose **Python Editor** on the welcome screen, or open `http://localhost:8601/#
 
 The Python workspace now includes breakpoint debugging, static signature completion, automatic output-file collection, Python .sb3 import/export, a serial monitor, local vision libraries, Junior robot command wrappers, per-sprite sounds with waveform effects, and a backdrop painter. Python Notebook is available from the welcome screen. Physical-board testing and full PictoBlox compatibility remain pending. See [the Python comparison](docs/PYTHON-PARITY.md) for tested behavior and remaining differences.
 
+## Paint, 3D/XR and Machine Learning
+
+The welcome screen now opens standalone Paint, 3D and XR Studio, and Machine
+Learning workspaces adapted from the supplied Block-Studio repository. Paint
+transfers artwork into Blocks or Python projects. ML supports image, object,
+pose, hand, audio, text and numeric workflows, with JavaScript or browser Python
+training and model prediction blocks. XR includes scene editing, physics,
+modeling and Python scene scripts. See [the workspace guide](docs/CREATIVE-WORKSPACES.md)
+for workflows, data storage, verification and hardware/source limitations.
+
 ## Licensing and attribution
 
 Read [LICENSE](LICENSE), [TRADEMARK](TRADEMARK), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The source uses **AGPL-3.0-only**; Scratch branding and media have separate considerations.

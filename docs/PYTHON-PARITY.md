@@ -18,7 +18,7 @@ claim of identical rendering, model predictions or hardware behavior.
 | Vision | Faces/expressions, objects, pose, hands; local models | Different models; full AI catalogue/identity/training absent |
 | Robotics | Quarky/Wizbot/Maxx connection and Junior wrappers | Physical verification; full robot catalogue |
 | Serial | Receive/send, baud/endings, copy/export/clear/disconnect | Text only, no plotter |
-| Notebook | Multiple named files, Jedi/live-type completion, Orbit Python widgets, supported IPython magics, Plotly heatmaps/3D and chart controls, rich output recovery, metadata-preserving .ipynb and project exports | OS shell/native kernels, Jupyter server/comm protocol, arbitrary ipywidgets plugins, unsupported magics/map resources; ML workspace integration deferred |
+| Notebook | Multiple named files, Jedi/live-type completion, Orbit Python widgets, supported IPython magics, Plotly heatmaps/3D and chart controls, rich output recovery, metadata-preserving .ipynb and project exports | OS shell/native kernels, Jupyter server/comm protocol, arbitrary ipywidgets plugins, unsupported magics/map resources; direct Python access to models trained in the standalone ML workspace remains pending |
 | Accounts/cloud/translations | Excluded by request | Not implemented |
 | Firmware/Upload mode | Excluded by request | Not implemented |
 

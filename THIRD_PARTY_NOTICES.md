@@ -73,6 +73,45 @@ Their license texts are in `web/py-editor/vendor/notebook/KATEX-LICENSE` and
 `DOMPURIFY-LICENSE`; KaTeX fonts are distributed with its bundled release.
 IPython (BSD-3-Clause) is loaded through Pyodide for Python rich display.
 
+## Creative workspace integration
+
+Paint, 3D/XR and Machine Learning modules were adapted from the user-provided
+Block-Studio repository, commit d22376f9c6a0d28ec47cf2f024936c89383eff71. See
+web/creative/PROVENANCE.md. No repository-level license was supplied; this does
+not assign the Scratch license to unrelated source or media.
+
+Bundled TensorFlow.js, COCO-SSD, Universal Sentence Encoder, Speech Commands,
+MediaPipe runtimes/models and their download/integrity records are retained in
+web/creative/vendor/ml with their upstream Apache notices. Three.js, cannon-es
+and CSG libraries retain their MIT licenses in web/creative/vendor/xr. The
+NumPy 2.4.6 Pyodide wheel includes its upstream license and was verified against
+the existing Pyodide package lock SHA-256. Python training reuses the existing
+MPL-2.0 Pyodide runtime and the source's NumPy trainer in a browser worker.
+
 ## Notebook charts and completion
 
 Plotly.js 4.3.0 (`plotly.js-dist-min`, MIT) is bundled in `web/py-editor/vendor/plotly/`; its LICENSE is included. Jedi 0.19.2 (MIT) and Parso are loaded through Pyodide for notebook completion. IPython supplies the supported magic commands; Blocks Orbit widgets use an independent `orbit_notebook` API rather than the ipywidgets comm protocol.
+
+## Standalone Paint fonts and artwork libraries
+
+The six Paint font families are reused from the pinned `scratch-render-fonts`
+dependency: Noto Sans Medium, Source Serif Pro, Handlee, Knewave, Griffy and
+Grand9K Pixel. Their supplied LICENSE.txt and OFL.txt are retained in
+`web/creative/vendor/fonts`. Sprite and backdrop pickers reuse the existing local
+Scratch asset catalog and the previously documented Tobi artwork; their media
+terms remain unchanged. Emoji art is rendered from the user's platform emoji font.
+
+## Standalone Paint vector editing
+
+@scratch/paper 0.11.20221201200345 (Paper.js, MIT) is reused from the pinned
+Scratch dependency tree for SVG parsing and curve conversion. The unmodified
+browser bundle and original license are in web/creative/vendor/paper/.
+Copyright 2011–2020 Jürg Lehni and Jonathan Puckey.
+
+## 3D/XR block editor
+
+Blockly 12.5.1 (Apache-2.0), copyright Google LLC and Blockly contributors, is
+vendored from the installed dependency tree in `web/creative/vendor/blockly`.
+The bundle notices, provenance and official Apache-2.0 license text are included.
+Blocks Orbit defines its own 3D blocks and bounded interpreter; no JavaScript
+code generator or arbitrary project code execution is used for these blocks.
