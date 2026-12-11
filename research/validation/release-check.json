@@ -1,0 +1,900 @@
+{
+  "date": "2026-12-11",
+  "status": "passed-with-manual-validation-limitations",
+  "sections": [
+    "Blocks",
+    "Junior Blocks",
+    "Python Editor",
+    "Python Notebook",
+    "Paint",
+    "3D/XR Studio",
+    "Machine Learning"
+  ],
+  "unitTests": {
+    "passed": 179,
+    "failed": 0,
+    "command": "node --test web/creative/tests/*.test.cjs"
+  },
+  "releaseSuites": {
+    "passed": 62,
+    "failed": 0,
+    "suites": [
+      {
+        "name": "test-junior-connections",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 10,
+        "summary": [
+          "PASS: face-to-face snap, visible preview, reconnect stacks, Undo/Redo, forgiving Forever edges, nested click insertion, Human Body conditions, zoom, detach child, cancellation and outside drops"
+        ]
+      },
+      {
+        "name": "test-junior-studio",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 15,
+        "summary": [
+          "PASS: welcome, horizontal drag-and-snap, flag, movement, pen, reset, undo/redo, scenes, characters, project download/import, persistence"
+        ]
+      },
+      {
+        "name": "test-junior-behavior",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 14,
+        "summary": [
+          "PASS: reference motion timing, heading-independent speed, hop, negative steps, Looks delays, broadcast restart, Stop bubbles, responsive empty forever, execution highlights, costume alpha/scale/rotation/mirror collision and picking."
+        ]
+      },
+      {
+        "name": "test-junior-scenes",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 6,
+        "summary": [
+          "PASS: single-scene prompt, Add scene flow, other-scene menu, chosen label/value, actual switching, destination flag, same-scene no-op"
+        ]
+      },
+      {
+        "name": "test-junior-editing",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 11,
+        "summary": [
+          "PASS: library backdrop editing/color replacement, scene and character duplicate/rename/delete, all seven paint tools, undo/redo/flip/clear, stage PNG, project round-trip."
+        ]
+      },
+      {
+        "name": "test-junior-pen",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 7,
+        "summary": [
+          "PASS: rainbow picker and saved swatch, continuous multicolor pixels, pen-up gap, solid color switching, frame-independent hue, erase."
+        ]
+      },
+      {
+        "name": "test-junior-vector",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 11,
+        "summary": [
+          "PASS: local vector editor, nine tools and edit controls, full-width layout, drawing and flip, SVG save/reopen/import, bitmap conversion, vector conversion, cancel without changes, no external requests."
+        ]
+      },
+      {
+        "name": "test-junior-wizbot-audit",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 38,
+        "summary": [
+          "PASS Wizbot: Grid/Draw commands, four directions with whole/fractional/zero values, all 7 button choices/events, 9 LED colors/off and timing, all 6 complete melodies, Stop cancellation, offline mode/reconnect, menus/number inputs, narrow layout.",
+          "PASS Wizbot Maxx: Grid/Draw commands, four directions with whole/fractional/zero values, all 7 button choices/events, 9 LED colors/off and timing, all 6 complete melodies, Stop cancellation, offline mode/reconnect, menus/number inputs, narrow layout."
+        ]
+      },
+      {
+        "name": "test-py-editor",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 40,
+        "summary": [
+          "PASS: welcome entry/reload/Home, real bundled Python, print/stdlib, sprite bridge, REPL, input, filename tracebacks, infinite-loop Stop/restart, files/imports, Pen extension, project export/recovery, separate storage, narrow view."
+        ]
+      },
+      {
+        "name": "test-py-editor-controls",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 48,
+        "summary": [
+          "PASS: real offline formatter, string preservation, invalid syntax unchanged, undo/redo",
+          "PASS: completion/disable, multiline indentation, comment, replacement, clipboard and font reset",
+          "PASS: terminal layout/copy, multi-file CSV import and execution, non-Python Run disabled, duplicate/export, preferences/recovery",
+          "PASS: Orbit costumes, Run All skips data files, automatic NumPy import installation",
+          "PASS: no browser errors"
+        ]
+      },
+      {
+        "name": "test-py-editor-files",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 18,
+        "summary": [
+          "PASS: image import/preview and folder hierarchy import",
+          "PASS: syntax checker does not execute, jumps to error, rechecks corrected source",
+          "PASS: Python reads binary and nested text/module files; generated CSV/image collected",
+          "PASS: export/import/reload preserve assets and generated files; unsafe paths rejected; no browser errors"
+        ]
+      },
+      {
+        "name": "test-py-editor-menus",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 15,
+        "summary": [
+          "PASS: unclipped five/four action menus, vector icons, Escape and library selection",
+          "PASS: Surprise, Backpack, sprite paint, backdrop painter, sprite/backdrop uploads",
+          "PASS: keyboard navigation, click-away dismissal and narrow layout; no browser errors"
+        ]
+      },
+      {
+        "name": "test-py-editor-transitions",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 23,
+        "summary": [
+          "PASS: REPL retains state after an exception",
+          "PASS: desktop, tablet and mobile navbar bounds",
+          "PASS: New and Import from Sounds show the loaded Python project; no browser errors"
+        ]
+      },
+      {
+        "name": "test-py-editor-sprite-behavior",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 20,
+        "summary": [
+          "PASS: all seven effects change pixels; change/clear restores original artwork",
+          "CLONE PASS",
+          "PASS: independent clone state, clone-start context, delete ends clone callback",
+          "PASS: broadcast/wait, key, click, backdrop and flag callbacks; cross-file listeners; Stop enabled",
+          "PASS: transparent padding ignored, opaque collision detected, hidden sprites excluded, ghost sensing retained",
+          "PASS: sprite effects, rotation and layer scene roundtrip; no browser exceptions"
+        ]
+      },
+      {
+        "name": "test-py-editor-backdrop-tools",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 23,
+        "summary": [
+          "PASS: vector shapes/brush/text, selection/grouping/clipboard/delete, undo/redo, flips, all gradients, SVG export and save",
+          "PASS: saved SVG survives reload and reopens; bitmap conversion, brush/line/shapes/eraser/fill/zoom and save",
+          "PASS: Cancel, close/Escape, duplicate name validation, CSS gradient opening, narrow layout; no browser errors"
+        ]
+      },
+      {
+        "name": "test-py-editor-costume-tools",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 19,
+        "summary": [
+          "PASS: forward/backward/front/back layer order",
+          "PASS: reshape points, Curved and Pointed",
+          "PASS: selection move and resize",
+          "PASS: stroke width, gradient stops/swap, transparency and eyedropper interaction",
+          "PASS: text font selection, brush/eraser size and fill interaction"
+        ]
+      },
+      {
+        "name": "test-py-editor-backpack",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 15,
+        "summary": [
+          "PASS: empty chooser exposes save action; saved costume creates matching sprite",
+          "PASS: visible Costumes save button, autosave/reload, editable SVG and center retained on reuse",
+          "PASS: narrow layout save control; no browser errors"
+        ]
+      },
+      {
+        "name": "test-py-notebook",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 50,
+        "summary": [
+          "PASS model roundtrip, migration and validation",
+          "PASS shared runtime, expression results, execution counts",
+          "PASS HTML tables, sorting, math, Markdown, PNG and interactive chart",
+          "PASS rich outputs survive reload",
+          "PASS typed errors and Run All stops at failure",
+          "PASS notebook input form"
+        ]
+      },
+      {
+        "name": "test-py-notebook-layout",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 30,
+        "summary": [
+          "PASS sidebar, insertion, deletion, undo/redo, cell type and search",
+          "PASS Run All Above/Below and shared state",
+          "PASS restart/run and restart/clear",
+          "PASS file menu and library chooser",
+          "PASS responsive layout and Python/Notebook switching"
+        ]
+      },
+      {
+        "name": "test-py-notebook-files-magic",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 39,
+        "summary": [
+          "PASS duplicate, rename, delete and restore notebook files",
+          "PASS duplicate name validation and full-project collection normalization",
+          "PASS writefile/run/capture/html magics and safe output",
+          "PASS Jedi infers class methods from preceding unexecuted cells"
+        ]
+      },
+      {
+        "name": "test-py-notebook-ui",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 133,
+        "summary": [
+          "PASS highlighting, indentation, comments, undo, formatting and completion",
+          "PASS cell management and safe Markdown math",
+          "PASS imported saved output, attachments, raw cells, metadata and exact cell export roundtrip",
+          "PASS Matplotlib auto-package and durable PNG output",
+          "PASS stop terminates running kernel"
+        ]
+      },
+      {
+        "name": "test-py-notebook-upgrades",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 67,
+        "summary": [
+          "PASS multiple notebook creation, switching, source and reload recovery",
+          "PASS time/timeit/cell magics and browser package installation",
+          "PASS unsupported shell commands explain browser limitation",
+          "PASS slider, dropdown, checkbox and button call Python and move Orbit",
+          "PASS widget snapshots persist and are inert after reload",
+          "PASS heatmap and 3D Plotly outputs",
+          "PASS runtime-aware completion with method arguments",
+          "PASS full project metadata preserves all notebook files"
+        ]
+      },
+      {
+        "name": "test-paint-subcontrols",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 23,
+        "summary": [
+          "PASS Fill replaces SVG gradients and undo restores the gradient",
+          "PASS Fill affects only the clicked part of grouped artwork",
+          "PASS Selecting artwork restores its colors, outline width and text size",
+          "PASS Every palette swatch and width preset changes selected artwork",
+          "PASS Reshape point limits and tool switching preserve artwork",
+          "PASS Trash deletes only selected artwork; undo and group delete work"
+        ]
+      },
+      {
+        "name": "test-paint-vector",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 40,
+        "summary": [
+          "PASS Reshape adds, smooths and deletes curve nodes with undo",
+          "PASS SVG paths and gradients remain editable and roundtrip as SVG",
+          "PASS SVG uploads reject active/external content and invalid transforms",
+          "PASS Library Orbit imports as editable grouped paths",
+          "PASS Group rotation, resizing and flips preserve relative artwork",
+          "PASS Curved shapes expose draggable Bezier handles and undo",
+          "PASS SVG upload and export produce a real rendered vector file",
+          "PASS Rotation and multi-selection stay usable at phone width"
+        ]
+      },
+      {
+        "name": "test-paint-bridge",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 30,
+        "summary": [
+          "PASS: Junior legacy Apply drawing bridge remains compatible"
+        ]
+      },
+      {
+        "name": "test-xr-tools",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 111,
+        "summary": [
+          "PASS Sketch validation, extrusion, paths and following",
+          "PASS All Boolean operations and modeling undo",
+          "PASS Axis alignment, fixed/hinge joints and removal",
+          "PASS Scene settings, camera selection, grid, lights and validation",
+          "PASS Scene creation, switching, removal and undo",
+          "PASS Behaviors, physics play/stop and edit-state restoration",
+          "PASS OBJ upload, project export and snapshot",
+          "PASS Viewport navigation, isolate, keyboard tools and responsive panels"
+        ]
+      },
+      {
+        "name": "test-xr-controls",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 37,
+        "summary": [
+          "PASS Material and shadow controls update all model parts, undo and reset correctly",
+          "PASS Material/shadow overrides persist through save, reload and export/import",
+          "PASS Orthographic projection, zoom, clipping, resize, preview, reset and undo work on real cameras",
+          "PASS Scene camera settings apply validated clipping and zoom; reset is undoable",
+          "PASS Controls remain accessible on narrow layouts and unsupported material fields are disabled"
+        ]
+      },
+      {
+        "name": "test-xr-blocks",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 52,
+        "summary": [
+          "PASS Editor loads real connecting blocks and a draggable palette",
+          "PASS Example connects repeat/move/wait/rotate blocks and moves the actual scene",
+          "PASS Motion, size, color, visibility and wait execute in order and Stop restores the saved pose",
+          "PASS Blocks save/reload/export and run without reopening the block editor",
+          "PASS Camera and saved animation blocks control the rendered scene",
+          "PASS Missing targets show an error before running and scene switching preserves separate programs",
+          "PASS Workspace undo/redo and text color execution preserve object data",
+          "PASS Small-screen block workspace remains usable without horizontal overflow"
+        ]
+      },
+      {
+        "name": "test-xr-content",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 53,
+        "summary": [
+          "PASS Add, edit, drag, duplicate, delete and undo content without moving the camera",
+          "PASS Literal text, field validation and hidden edit state",
+          "PASS Click blocks update text, show content and move a mesh; Stop cancels waits and restores edits",
+          "PASS Linked buttons navigate, run destination blocks, return, and Stop restores the first scene",
+          "PASS Scene blocks cancel the previous stack and navigation loops stop safely",
+          "PASS Content blocks appear with correct dropdowns; click-only programs run and keyboard clicks work",
+          "PASS Save, reload, export and import retain content and separate scene programs",
+          "PASS Small-screen content stays within stage and authoring controls remain reachable"
+        ]
+      },
+      {
+        "name": "test-xr-quiz",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 54,
+        "summary": [
+          "PASS Author single/multiple questions, images, styling, ordering and validation; undo and duplicate are independent",
+          "PASS Single and exact-set multiple scoring, feedback, final accuracy, restart and Stop restoration",
+          "PASS Quiz event blocks, result reporters and selected-answer conditions control the real scene",
+          "PASS Start/reset blocks, click debouncing and Stop abort delayed answer handlers",
+          "PASS Real Blockly quiz palette, reporter connections and persistence",
+          "PASS Export/import carries questions and images but never playback answers",
+          "PASS Hidden score setting, literal question text and missing targets are handled",
+          "PASS Quiz keyboard controls and narrow layout remain readable and scrollable"
+        ]
+      },
+      {
+        "name": "test-xr-widgets",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 53,
+        "summary": [
+          "PASS Author validated sliders, fractional status bars and ordered navigation menus with undo",
+          "PASS Real slider dragging stays connected while coalesced blocks update size, text and a status bar",
+          "PASS Script-set values clamp without firing change events; keyboard sliders and spin work",
+          "PASS Menus run item events, report selected labels, focus objects and navigate scenes; Stop restores them",
+          "PASS Menu toggle, horizontal layout and keyboard activation work",
+          "PASS Slider refreshes preserve unsubmitted quiz answers; scene changes cancel pending widget actions",
+          "PASS Blockly control palette has real reporter connections and stable menu item references",
+          "PASS Export/import, missing references and small-screen controls"
+        ]
+      },
+      {
+        "name": "test-xr-input",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 50,
+        "summary": [
+          "PASS Click and touch events reach visible 3D objects and update Content; editing clicks do not run scripts",
+          "PASS Camera orbit drags, canceled pointers, right clicks and Content buttons never fire object-click hats",
+          "PASS Picking respects nearest visible geometry, hidden parents and the camera preview",
+          "PASS Specific and any-key hats run independently, while repeated input never overlaps a busy handler",
+          "PASS Letters, uppercase, digits, arrows and space work; typing, dialogs, Blockly and shortcuts are excluded",
+          "PASS Input events run during startup waits; Stop and scene changes cancel every pending handler",
+          "PASS Multiple object handlers are concurrent and keyboard handlers survive name changes, save and export/import",
+          "PASS Missing object targets fail before Play and new hats remain usable on narrow screens"
+        ]
+      },
+      {
+        "name": "test-xr-content-style",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 95,
+        "summary": [
+          "PASS All seven font choices load real local glyphs; bold, italic and underline apply with live draft preview",
+          "PASS Every theme styles all content types and nested controls; changing colors marks Custom",
+          "PASS Opacity 0, 40 and 100 affects backgrounds only, including quiz/menu actions; validation and background toggle work",
+          "PASS Drafts do not alter the project; reset, duplicate, undo and redo keep independent styles",
+          "PASS Styles persist through save/reload, scene switches, export/import and legacy projects",
+          "PASS Block-driven text changes preserve styles, quiz scoring and menu actions remain interactive",
+          "PASS Narrow-screen style fields and keyboard opacity controls remain usable; branding is unchanged"
+        ]
+      },
+      {
+        "name": "test-creative-ml-ui",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 47,
+        "summary": [
+          "PASS numeric model collection, training and prediction through UI",
+          "PASS browser Python selected and trained through UI",
+          "PASS saved model exported into real Scratch blocks and predicts through VM",
+          "PASS open Blocks project retained across workspace navigation",
+          "PASS Paint backdrop transferred into preserved Blocks project"
+        ]
+      },
+      {
+        "name": "test-py-editor-ml",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 87,
+        "summary": [
+          "PASS real numeric training and serialized artifacts",
+          "PASS Python model listing, classification, confidence, scores and sprite response",
+          "PASS regression, missing model, duplicate names and invalid dimensions/types",
+          "PASS Python picker creates example file without replacing existing code",
+          "PASS Notebook picker, real cell execution, output and retained model variable",
+          "PASS restart and saved model reload",
+          "PASS Stop during prediction loop and fresh execution afterward",
+          "PASS retrained saved artifact replaces cached model"
+        ]
+      },
+      {
+        "name": "test-board-workspaces",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 123,
+        "summary": [
+          "PASS notebook real Python commands reach serial transport and return readings",
+          "PASS notebook switches to micro:bit, closes USB and writes LED text",
+          "PASS Junior shows selected Arduino blocks and runs pin write",
+          "PASS Junior reload starts without a selected board",
+          "PASS Main Blocks shows only the selected board category for all six choices",
+          "PASS Main Blocks green flag executes Arduino write through the real VM",
+          "PASS Board scripts survive SB3 reload without automatically selecting or connecting hardware",
+          "PASS Board panel fits narrow viewport"
+        ]
+      },
+      {
+        "name": "test-board-upgrades",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 99,
+        "summary": [
+          "PASS Panel I²C/SPI controls, firmware pin details and narrow layout",
+          "PASS python real Python worker peripheral byte lists",
+          "PASS python micro:bit USB live commands and readings",
+          "PASS notebook real Python worker peripheral byte lists",
+          "PASS notebook micro:bit USB live commands and readings",
+          "PASS Main Blocks registered VM reporters execute bus transactions"
+        ]
+      },
+      {
+        "name": "test-board-wireless-xr",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 42,
+        "summary": [
+          "PASS XR real Python Wi-Fi GPIO/ADC/SPI and Bluetooth compass/PWM/UART/events"
+        ]
+      },
+      {
+        "name": "test-board-wireless-browser",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 116,
+        "summary": [
+          "PASS ESP32 Wi-Fi panel connects, runs GPIO, disconnects/reconnects and fits narrow screen",
+          "PASS Bluetooth panel compass, calibration notification, UART receive and PWM controls",
+          "PASS python real Python GPIO, ADC, I²C and SPI through Wi-Fi bridge",
+          "PASS python real Python extended Bluetooth controls, UART and event queues",
+          "PASS notebook real Python GPIO, ADC, I²C and SPI through Wi-Fi bridge",
+          "PASS notebook real Python extended Bluetooth controls, UART and event queues",
+          "PASS Main Blocks VM executes Wi-Fi ADC and Bluetooth compass/event reporters",
+          "PASS Chrome HTTPS origin with granted local-app permission reaches the authenticated loopback bridge"
+        ]
+      },
+      {
+        "name": "test-natural-sounds",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 71,
+        "summary": [
+          "PASS: notebook: all 28 real recordings preview and stop through the visible sound library",
+          "PASS: notebook: add, project export/import, save/reopen and sound names/data preserved",
+          "PASS: Junior/shared HTML audio previews start and stop for all 28 recordings",
+          "PASS: Junior selection, Back, Escape, outside close, stopped audio and mobile dialog bounds",
+          "PASS: Junior executes real sound blocks in sequence and restores named sounds after reopen",
+          "PASS: paint: branded library, real playback, named WAV download and close cleanup",
+          "PASS: ml: branded library, real playback, named WAV download and close cleanup",
+          "PASS: All new sound credits shown; no removed-audio requests, camera, microphone or ML recordings used"
+        ]
+      },
+      {
+        "name": "test-natural-sounds-blocks-xr",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 50,
+        "summary": [
+          "PASS: Blocks: all 28 named sound-library previews play; categories and empty-library message are correct",
+          "PASS: Blocks: library selection, actual sound block execution and SB3 save/reopen preserve real audio",
+          "PASS: XR: add recording to scene, play/stop, save/reopen and export preserve the exact WAV",
+          "PASS: XR: closing during a delayed sound download does not add an unwanted scene object"
+        ]
+      },
+      {
+        "name": "test-vercel-ignore",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 2,
+        "summary": [
+          "PASS: all six paint tools and 2636 tracked upstream source files are retained; private/local files remain excluded"
+        ]
+      },
+      {
+        "name": "test-audio-removal",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 2,
+        "summary": [
+          "PASS: all 357 removed files remain excluded; the new collection uses separate sources."
+        ]
+      },
+      {
+        "name": "test-ml-licenses",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 7,
+        "summary": []
+      },
+      {
+        "name": "test-natural-sounds-storage",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 76,
+        "summary": [
+          "PASS: All 28 library recordings save/reopen within browser storage limits",
+          "PASS: Full collection exports to portable JSON/SB3, imports and restores exact names without duplicate audio",
+          "PASS: Edited audio stays embedded; arbitrary remote and unsafe sound paths remain rejected",
+          "PASS: python: real Python Sprite.playsounduntildone executes and waits for natural audio completion",
+          "PASS: notebook: real Python Sprite.playsounduntildone executes and waits for natural audio completion",
+          "PASS: A failed sound download adds no broken entry and can be retried successfully",
+          "PASS: Mobile sound-library title fits within its header"
+        ]
+      },
+      {
+        "name": "test-junior-media-compatibility",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 8,
+        "summary": [
+          "PASS: legacy image alternatives and missing-sound handling, notice, saved references and embedded media preservation"
+        ]
+      },
+      {
+        "name": "test-junior-runtime",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 32,
+        "summary": [
+          "PASS: movement axes/heading/turn/hop/wrap/home/random positions, looks/size/costumes, nested and zero loops, wait/stop, broadcast/key/held-key/tap/collisions, pen operations, instrument selection and unavailable-note message, malformed project trees."
+        ]
+      },
+      {
+        "name": "test-xr-workflows",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 50,
+        "summary": [
+          "PASS Keyboard transform shortcuts, snap and unsupported XR messaging",
+          "PASS Legacy backups restore an editable scene and Undo recovers the current version",
+          "PASS Project export/import round trip preserves animation and multiple scenes",
+          "PASS Project search, category filters, paging, list view, rename and deletion cancellation",
+          "PASS Playable car keyboard controls move and stop without changing saved transforms",
+          "PASS Ellipse dimensions and point counts create editable closed paths",
+          "PASS Copy/paste shortcuts preserve transforms, support Undo and avoid duplicate names",
+          "PASS Perspective camera fields, preview, animated states and return to editor"
+        ]
+      },
+      {
+        "name": "test-xr-logic",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 36,
+        "summary": [
+          "PASS Real palettes and nested reporter connections execute both If/Else branches with keyboard events",
+          "PASS Every operator and all 14 math sub-options evaluate in the browser, including nested text and numeric coercion",
+          "PASS Click-to-score decisions navigate scenes while retaining variables and Stop restores the original values",
+          "PASS Variable values drive real object properties and Content; show/hide blocks and numeric-text variables work",
+          "PASS Nested programs, variable definitions and shadow values survive save/reload/export/import without saving runtime scores",
+          "PASS Rename keeps references stable; delete removes variable blocks across scenes and Undo restores them",
+          "PASS Stop cancels delayed branches, concurrent changes do not lose increments and expression failures restore saved values",
+          "PASS Variables, operators and dialogs fit narrow screens, retain branding and keep keyboard typing separate"
+        ]
+      },
+      {
+        "name": "test-xr-ui",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 18,
+        "summary": [
+          "PASS Project chooser creates a project and opens a focused, branded scene workspace",
+          "PASS All tools remain reachable; add, edit, undo, redo and save preserve object data",
+          "PASS Content layout comes before media; pinned Apply saves text and appearance",
+          "PASS Desktop, tablet and phone reserve space for the canvas and keep navigation outside it",
+          "PASS Compact header keeps Sounds, Credits and Board controls available in More",
+          "PASS Compact panels support keyboard navigation, Escape, backdrop close and selection retention",
+          "PASS Compact content editing, scene settings, playback and code transitions remain usable",
+          "PASS Menus close with Escape and switching projects never copies stale hidden blocks"
+        ]
+      },
+      {
+        "name": "test-python-generator",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 1,
+        "summary": [
+          "PASS: Nested control, events, typed inputs, variable scopes, lists, custom blocks, escaping, unknown blocks, cycles, empty targets, and immutability."
+        ]
+      },
+      {
+        "name": "test-scratch-web",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 62,
+        "summary": [
+          "PASS: Costume paint editor loads",
+          "PASS: Sound editor loads",
+          "PASS: Real Scratch VM executes events, repeat, variables, lists and motion",
+          "PASS: SB3 archive saves and reopens with working scripts and assets",
+          "PASS: File menu saves a native SB3 project to disk",
+          "PASS: File menu reopens the saved SB3 project",
+          "PASS: File menu creates a fresh local project without a server account",
+          "  \"pageErrors\": []"
+        ]
+      },
+      {
+        "name": "test-blocks-ml-discovery",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 41,
+        "summary": [
+          "PASS trained, saved model appears without Export Model; My ML models opens its palette",
+          "PASS actual green-flag prediction feeds a Scratch variable",
+          "PASS saved SB3 reopens with working ML blocks and preserves the Blocks route",
+          "PASS Export Model opens the ML category with the exported model selected and scripts preserved",
+          "PASS refresh discovers another saved model without reloading Blocks",
+          "PASS deleted models leave no stale menu options"
+        ]
+      },
+      {
+        "name": "test-scratch-web-server",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 5,
+        "summary": [
+          "PASS: index, HEAD, local assets, method restrictions and workspace isolation"
+        ]
+      },
+      {
+        "name": "test-py-editor-tools",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 59,
+        "summary": [
+          "PASS: NumPy installation through package manager and public CDN",
+          "PASS: installed NumPy executes in the bundled kernel",
+          "PASS: extension chooser and notebook cells sharing Python state"
+        ]
+      },
+      {
+        "name": "test-release-ml-projects",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 20,
+        "summary": [
+          "PASS image: create, settings, one Close button, save/reopen, export/import without samples",
+          "PASS obj: create, settings, one Close button, save/reopen, export/import without samples",
+          "PASS pose: create, settings, one Close button, save/reopen, export/import without samples",
+          "PASS hand: create, settings, one Close button, save/reopen, export/import without samples",
+          "PASS audio: create, settings, one Close button, save/reopen, export/import without samples",
+          "PASS text: create, settings, one Close button, save/reopen, export/import without samples",
+          "PASS num: create, settings, one Close button, save/reopen, export/import without samples",
+          "PASS All seven project types survive reload; duplicate/archive/restore/delete and cancellation work"
+        ]
+      },
+      {
+        "name": "test-creative-paint",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 96,
+        "summary": [
+          "PASS Text creation, size changes and dialog cancellation",
+          "PASS Clear/new confirmations and keyboard undo/redo restore artwork",
+          "PASS Zoom, fit, grid, help and drawing details",
+          "PASS PNG and editable export, project name and reload persistence",
+          "PASS Image/project upload, import cancellation and corrupt input rejection",
+          "PASS Camera capture, Cancel and Escape release the test video stream",
+          "PASS Paint sends costume/backdrop artwork to all three target workspaces",
+          "PASS Logo returns to the Blocks Orbit welcome screen"
+        ]
+      },
+      {
+        "name": "test-release-layout",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 5,
+        "summary": []
+      },
+      {
+        "name": "test-orbit-ui",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 24,
+        "summary": [
+          "  \"pageErrors\": []"
+        ]
+      },
+      {
+        "name": "test-python-view",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 42,
+        "summary": [
+          "PASS: Python-only view replaces blocks and shows an empty-state explanation",
+          "PASS: Dragging a real Motion block produces Python in Both view",
+          "PASS: Changing a block input updates Python live",
+          "PASS: Deleting and undoing blocks updates the preview",
+          "PASS: Nested scripts, clipboard copy, and mode switching preserve the project",
+          "PASS: Both view is side by side on desktop and stacked on smaller screens",
+          "PASS: Selected sprite and stage each show their own scripts",
+          "PASS: Costume tabs remain separate and green flag still executes blocks in Python view"
+        ]
+      },
+      {
+        "name": "test-release-distribution",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 8,
+        "summary": [
+          "PASS distribution: 884 files match; media and ML license integrity verified"
+        ]
+      },
+      {
+        "name": "test-release-navigation",
+        "code": 0,
+        "timedOut": false,
+        "seconds": 40,
+        "summary": [
+          "PASS Junior Blocks: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+          "PASS Python Editor: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+          "PASS Python Notebook: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+          "PASS Paint: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+          "PASS 3D and XR Studio: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+          "PASS Machine Learning: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+          "PASS Blocks logo Home button returns to the workspace chooser",
+          "PASS XR Home protects unsaved edits: Cancel stays, Save and leave persists the scene"
+        ]
+      }
+    ]
+  },
+  "fixes": [
+    "Blocks logo Home now opens the workspace chooser",
+    "Blocks compact header wraps shared navigation and board buttons without horizontal overflow in the Both view",
+    "XR Home protects unsaved scene edits with Cancel / Save and leave / Leave without saving",
+    "XR compact toolbar moves shared controls into More instead of overflowing; controls keep their existing actions",
+    "XR sensing reporters are listed in Sensing without duplicates in Operators",
+    "Paint toolbar accommodates Home, Board, Connect, Sounds and Credits without shrinking the project name or overlapping",
+    "Junior navigation tooltip uses Blocks Orbit branding",
+    "Production builds preserve copied ML runtime files and standalone workspaces instead of re-minifying them and breaking audited hashes"
+  ],
+  "testMaintenance": [
+    "Updated tests referencing replaced media to approved current assets",
+    "Updated tests to expect removed legacy audio to remain unavailable",
+    "Waited for the current Python Tools layout before opening its menu",
+    "Video playback test waits for metadata before explicitly pressing Play"
+  ],
+  "privacy": {
+    "userMLRecordingsUsed": false,
+    "persistentBrowserProfilesUsed": false,
+    "devices": "Fresh headless sessions use generated streams; library sound tests use the approved CC0 catalog only",
+    "savedUserProjectsAccessed": false
+  },
+  "build": {
+    "editorProductionCompilation": "passed",
+    "mediaPackaging": "passed",
+    "localNode": "v26.1.0",
+    "deploymentNodeRequirement": "24.x",
+    "hostedVercelBuildRun": false,
+    "warnings": [
+      "Existing large bundle/asset size warnings remain"
+    ]
+  },
+  "details": {
+    "navigation": {
+      "date": "2026-12-11",
+      "checks": [
+        "Blocks: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "Junior Blocks: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "Python Editor: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "Python Notebook: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "Paint: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "3D and XR Studio: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "Machine Learning: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "Blocks logo Home button returns to the workspace chooser",
+        "XR Home protects unsaved edits: Cancel stays, Save and leave persists the scene"
+      ],
+      "errors": [],
+      "personalDataUsed": false,
+      "pass": true
+    },
+    "ml-projects": {
+      "date": "2026-12-11",
+      "checks": [
+        "image: create, settings, one Close button, save/reopen, export/import without samples",
+        "obj: create, settings, one Close button, save/reopen, export/import without samples",
+        "pose: create, settings, one Close button, save/reopen, export/import without samples",
+        "hand: create, settings, one Close button, save/reopen, export/import without samples",
+        "audio: create, settings, one Close button, save/reopen, export/import without samples",
+        "text: create, settings, one Close button, save/reopen, export/import without samples",
+        "num: create, settings, one Close button, save/reopen, export/import without samples",
+        "All seven project types survive reload; duplicate/archive/restore/delete and cancellation work"
+      ],
+      "errors": [],
+      "deviceRequests": 0,
+      "userRecordingsUsed": false,
+      "pass": true
+    },
+    "layout": {
+      "pass": true,
+      "checks": [
+        "Paint header controls fit without overlap at 1440px",
+        "Paint header controls fit without overlap at 1024px",
+        "Paint header controls fit without overlap at 768px",
+        "Paint header controls fit without overlap at 487px",
+        "Paint header controls fit without overlap at 390px"
+      ]
+    },
+    "distribution": {
+      "date": "2026-12-11",
+      "pass": true,
+      "filesMatched": 884,
+      "checks": [
+        "Packaged workspace files match checked source",
+        "Verified library media, sound hashes and model licenses",
+        "No test or cache directories in release"
+      ],
+      "userRecordingsUsed": false
+    }
+  },
+  "limitations": [
+    "Physical USB/Bluetooth/Wi-Fi boards were simulated; no physical hardware claim",
+    "Live full-body pose and wider hand/image/audio accuracy under different lighting, angles and microphones are not established by these tests",
+    "The UI/project checks for all seven ML types use empty or synthetic projects, not the user’s saved trained models",
+    "Removed instrument/music assets remain unavailable intentionally; approved natural/everyday sounds are tested",
+    "Dependency/media integrity checks are not legal clearance for previously documented source-code permission questions",
+    "The local optimized editor build uses the installed Node version; the pinned Node 24 deployment wrapper and a hosted Vercel deployment were not rerun"
+  ],
+  "github": {
+    "committed": false,
+    "pushed": false
+  }
+}

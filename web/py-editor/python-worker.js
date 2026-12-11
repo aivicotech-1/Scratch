@@ -221,6 +221,7 @@ _studio_scope = {'__name__':'__main__', 'Sprite':Sprite}
       const spriteResponse=await fetch(new URL('sprite-api.py',import.meta.url));if(!spriteResponse.ok)throw Error('Sprite API could not load.');
       await py.runPythonAsync(await spriteResponse.text());
       await py.runPythonAsync(extensionHelpers);
+      const mlResponse=await fetch(new URL('ml-api.py',import.meta.url));if(!mlResponse.ok)throw Error('ML API could not load.');await py.runPythonAsync(await mlResponse.text());
       const eventsResponse=await fetch(new URL('sprite-events.py',import.meta.url));if(!eventsResponse.ok)throw Error('Sprite events could not load.');await py.runPythonAsync(await eventsResponse.text());
       if(data.extensions?.some(id=>['face','body','objects'].includes(id))){const response=await fetch(new URL('vision-api.py',import.meta.url));if(!response.ok)throw Error('Vision API could not load.');await py.runPythonAsync(await response.text());}
       if(data.extensions?.includes('robots')){const response=await fetch(new URL('robot-api.py',import.meta.url));if(!response.ok)throw Error('Robot API could not load.');await py.runPythonAsync(await response.text());}

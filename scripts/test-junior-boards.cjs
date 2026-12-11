@@ -39,9 +39,9 @@ const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..');const {chro
  assert.equal(await b('Grid mode').getAttribute('aria-pressed'),'true');
  
  // Saved nested robot scripts run against telemetry and preserve text color/delay.
- await page.evaluate(()=>{localStorage.setItem('orbit.junior.project.v1',JSON.stringify({format:'blocks-orbit-junior',version:1,name:'Robot test',scenes:[{name:'Scene 1',color:'#ffffff',sprites:[{name:'Tobi',icon:'🐻',x:10,y:8,scripts:[{x:60,y:80,blocks:[{op:'flag'},{op:'w_button',v:'1'},{op:'w_color',v:'#ff0000'},{op:'end'},{op:'w_stop'}]}]}]}]}));});await page.reload();
+ await page.evaluate(()=>{localStorage.setItem('orbit.junior.project.v1',JSON.stringify({format:'blocks-orbit-junior',version:1,name:'Robot test',scenes:[{name:'Scene 1',color:'#ffffff',sprites:[{name:'Orbit',icon:'🐻',x:10,y:8,scripts:[{x:60,y:80,blocks:[{op:'flag'},{op:'w_button',v:'1'},{op:'w_color',v:'#ff0000'},{op:'end'},{op:'w_stop'}]}]}]}]}));});await page.reload();
  await b('Board').click();await page.getByRole('dialog').getByRole('button',{name:'Wizbot',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Wizbot',exact:true}).click();
- await page.locator('#sprites').getByRole('button',{name:'Tobi',exact:true}).click();
+ await page.locator('#sprites').getByRole('button',{name:'Orbit',exact:true}).click();
  await b('Connect').click();await page.evaluate(()=>window.boardId='11');await b('Choose serial port').click();await page.waitForFunction(()=>document.querySelector('#connect').dataset.connected==='true');await b('Close Connect to Port').click();
  await page.evaluate(()=>window.emit([255,85,0,8,0,1,...Array(11).fill(0),1,13,10]));await page.waitForTimeout(50);
  assert.equal(await page.locator('.group-body [data-op=w_color]').count(),1);await page.locator('#run').click();await page.waitForFunction(()=>window.commands.some(p=>p[5]===136));

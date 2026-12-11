@@ -1,0 +1,10 @@
+module.exports=function bluetoothFixture(){
+ const state={writes:[],chars:new Map(),missing:new Set(),delay:null};
+ const values=new Map();
+ const uuid=s=>`e95d${s}-251d-470a-a062-fa1922dfa9a8`;
+ values.set(uuid('5899'),[8,0,0,0]);values.set(uuid('b9fe'),[8,0,0,0]);values.set(uuid('8d00'),[0,200,1,1]);
+ values.set(uuid('fb11'),[156,255,200,0,212,254]);values.set(uuid('9715'),[14,1]);values.set(uuid('ca4b'),[0,252,0,0,232,3]);values.set(uuid('9250'),[26]);values.set(uuid('da90'),[1]);values.set(uuid('da91'),[0]);
+ values.set(uuid('b84c'),[232,3,1,0]);values.set('model_number_string',[...new TextEncoder().encode('BBC micro:bit V2')]);values.set('firmware_revision_string',[...new TextEncoder().encode('test-live')]);values.set('manufacturer_name_string',[...new TextEncoder().encode('BBC')]);
+ const device={name:'BBC micro:bit',addEventListener(){},removeEventListener(){},gatt:{connected:false,async connect(){this.connected=true;return {async getPrimaryService(service){if(state.missing.has(service))throw new DOMException('Absent','NotFoundError');return {async getCharacteristic(id){if(state.missing.has(id))throw new DOMException('Absent','NotFoundError');if(state.chars.has(id))return state.chars.get(id);const listeners=new Set(),c={id,listeners,async readValue(){const bytes=Uint8Array.from(values.get(id)||[0,0,0,0]);return new DataView(bytes.buffer);},async writeValueWithResponse(bytes){state.writes.push({id,bytes:[...bytes]});values.set(id,[...bytes]);if(state.delay)await state.delay(id);},addEventListener(type,fn){listeners.add(fn);},removeEventListener(type,fn){listeners.delete(fn);},async startNotifications(){c.started=true;return c;},emit(bytes){const d=new DataView(Uint8Array.from(bytes).buffer);for(const fn of listeners)fn({target:{value:d}});}};state.chars.set(id,c);return c;}};}};},disconnect(){this.connected=false;}}};
+ state.device=device;state.platform={bluetooth:{requestDevice:async options=>{state.request=options;return device;}}};state.emit=(id,bytes)=>state.chars.get(id)?.emit(bytes);return state;
+};

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "pass": true,
+  "filesMatched": 884,
+  "checks": [
+    "Packaged workspace files match checked source",
+    "Verified library media, sound hashes and model licenses",
+    "No test or cache directories in release"
+  ],
+  "userRecordingsUsed": false
+}

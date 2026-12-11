@@ -12,7 +12,7 @@ const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'
   let serial=0;const b=(op,v)=>v===undefined?{op}:{op,v};
   const state=()=>page.evaluate(()=>window.audit());
   async function load(blocks,others=[]){
-   const p={format:'blocks-orbit-junior',version:1,name:'Behavior '+(++serial),scenes:[{name:'Scene 1',color:'#ffffff',sprites:[{name:'Tobi',icon:'🐻',x:10,y:8,scripts:[{x:40,y:70,blocks:[b('flag'),...blocks]},...others]}]}]};
+   const p={format:'blocks-orbit-junior',version:1,name:'Behavior '+(++serial),scenes:[{name:'Scene 1',color:'#ffffff',sprites:[{name:'Orbit',icon:'🐻',x:10,y:8,scripts:[{x:40,y:70,blocks:[b('flag'),...blocks]},...others]}]}]};
    await page.locator('#file').setInputFiles({name:'behavior.orbitjr',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(p))});
    await page.waitForFunction(name=>window.audit().project.name===name,p.name);
   }

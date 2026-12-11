@@ -1,3 +1,4 @@
+import {legacyAssets,legacySounds} from './media-compatibility.js';
 import {robotGroups,robotConditions,isRobot,robotSpecs,robotMenus,robotValue} from './robot-blocks.js';
 import {RobotRuntime} from './robot-runtime.js';
 import {robotPicker} from './robot-ui.js';
@@ -28,9 +29,9 @@ let wizbotMode="grid";
 const paletteExtras=new Map();
 const paletteValues=new Map();
 const bearUrl=tobiImage('standing');
-const soundLibrary={Grunt:'caa0a1685ef7a5334413834c6c818c5a',Bark:'cd8fa8390b0efdd281882533fbfcfcfb',Boing:'53a3c2e27d1fb5fdb14aaf0cb41e7889',Chirp:'3b8236bbb288019d93ae38362e865972',Meow:'83c36d806dc92327b9e7049a565c6bff',Pop:'83a9787d4cb6f3b7632b4ddfebf74367'};
-for(const item of library.sounds)soundLibrary[item.name]=item.asset.replace(/\.\w+$/,'');
-const assetUrl=asset=>asset?'/internalapi/asset/'+asset+'/get/':null;
+const soundLibrary={};
+for(const item of library.sounds)soundLibrary[item.name]=item.asset;
+const assetUrl=asset=>asset?'/internalapi/asset/'+(legacyAssets[asset]||asset)+'/get/':null;
 const costumeUrl=a=>a.image||assetUrl(a.asset)||tobiImage(a.builtin)||(a.icon==='🐻'?bearUrl:null);
 
 const $ = id => document.getElementById(id);
@@ -41,7 +42,14 @@ const pen = drawing.getContext('2d');
 const draftKey = 'orbit.junior.project.v1';
 let project = freshProject(), sceneIndex = 0, spriteIndex = 0;
 try { const saved = JSON.parse(localStorage.getItem(draftKey)); if (validProject(saved)) project = saved; } catch {}
-function normalizeProject(){for(const s of project.scenes)for(const a of s.sprites)for(const script of a.scripts){
+let legacyMediaNoticeShown=false;
+function noteLegacyMedia(){
+ const linked=item=>item&&!item.image&&Object.hasOwn(legacyAssets,item.asset);
+ const oldImage=project.scenes.some(s=>linked(s)||s.sprites.some(a=>linked(a)||(a.costumes||[]).some(linked)));
+ const oldSound=project.scenes.some(s=>s.sprites.some(a=>a.scripts.some(t=>t.blocks.some(b=>b.op==='play'&&legacySounds[b.v]&&!soundLibrary[b.v]))));
+ if((oldImage||oldSound)&&!legacyMediaNoticeShown){legacyMediaNoticeShown=true;setTimeout(()=>dialog('Updated library media',document.createTextNode('This project refers to the former media library. Reviewed alternatives are displayed and played. Please check its characters, backdrops and sounds. Your saved file and uploaded media are unchanged.')),0);}
+}
+function normalizeProject(){noteLegacyMedia();for(const s of project.scenes)for(const a of s.sprites)for(const script of a.scripts){
  script.blocks=balanceGroups(script.blocks);
  if(script.blocks.some(b=>definitions.get(b.op)?.category==='Face detection')&&!groups.includes(faceGroup))groups.push(faceGroup);
  if(script.blocks.some(b=>definitions.get(b.op)?.category==='Human Body')&&!groups.includes(bodyGroup))groups.push(bodyGroup);
@@ -199,15 +207,17 @@ function soundPicker(anchor,current,set){
  search.oninput=render;box.append(heading,search,list,button('Record','Record a new sound',()=>{dismiss();recordSound();}));render();open();
 }
 function openLibrary(kind,apply){
+ if(kind==='sounds'){stopSound();return window.OrbitSoundLibrary.open({onChoose:item=>apply({name:item.name,asset:item.md5ext}),label:'Choose'});}
  const items=library[kind];
+ if(kind==='sounds'&&!items.length)return dialog('Sound library',document.createTextNode('Bundled sounds are unavailable for now. Use Record to add your own sound.'));
  dialog(kind==='sounds'?'Sound library':kind==='sprites'?'Character library':'Backdrop library',libraryView(items,item=>{apply(item);$('dialog').close();},{image:kind==='sounds'?null:item=>assetUrl(item.asset||item.costumes[0].asset),preview:kind==='sounds'?item=>previewSound(item.name):null}));
 }
 function audioError(error){dialog('Could not play audio',document.createTextNode(error.message||'Please try the sound again.'));}
 function previewSound(value){stopSound();playSound(value).catch(audioError);}
 async function playSound(value){
  const recording=project.recordings?.find(r=>r.id===value);
- const url=recording?.data||(value==='recording'?project.recording:Object.hasOwn(soundLibrary,value)?assetUrl(soundLibrary[value]+'.wav'):null);
- if(!url){if(['bell','chirp','pop'].includes(value)){sound(({bell:84,chirp:92,pop:60})[value]);return;}throw Error('Sound not found. Choose a sound from the library.');}
+ const url=recording?.data||(value==='recording'?project.recording:Object.hasOwn(soundLibrary,value)?assetUrl(soundLibrary[value]):legacySounds[value]?assetUrl(legacySounds[value].asset):null);
+ if(!url)throw Error('This sound is unavailable. Choose a recording from the sound library or record your own sound.');
  await playClip(url);
 }
 function choose(title,values,fn) {
@@ -215,7 +225,7 @@ function choose(title,values,fn) {
 }
 function valueFor(block,anchor,source) {
  const d=definitions.get(block.op),input=document.createElement('input');
- const choices={speed:['slow','normal','fast'],costume:costumes,instrument:['sine','square','triangle','sawtooth'],play:['pop','bell','chirp'],send:['red','blue','green','yellow'],receive:['red','blue','green','yellow']};
+ const choices={speed:['slow','normal','fast'],costume:costumes,instrument:['sine','square','triangle','sawtooth'],play:Object.keys(soundLibrary),send:['red','blue','green','yellow'],receive:['red','blue','green','yellow']};
  const set=v=>{if(source)edit(()=>{block.v=v;});else{paletteValues.set(block.op,v);render();}};
  const hue=colors[layout.findIndex(row=>row.includes(block.op))]||d.color;
  if(isRobot(block.op))return robotPicker(anchor,d,block,set);
@@ -238,7 +248,7 @@ function valueFor(block,anchor,source) {
  if(block.op==='play')return soundPicker(anchor,block.v,set);
  if(block.op==='instrument')return optionsPicker(anchor,'Instrument',hue,instruments.map((item,i)=>({value:i+1,title:item.name,symbol:item.name})),block.v,set,'instrument');
  if(block.op==='goto'&&block.v==='home')input.placeholder='10,8';
- choices.play=[...Object.keys(soundLibrary),'pop','bell','chirp'];
+ choices.play=Object.keys(soundLibrary);
  choices.width=[1,2,3,4,5,6];
  choices.bump=['top edge','left edge','any edge','right edge','bottom edge',...scene().sprites.filter(a=>a!==sprite()).map(a=>a.name)];
  choices.send=choices.receive=['blue','red','purple','green','magenta','orange'];
@@ -253,7 +263,7 @@ function valueFor(block,anchor,source) {
      if(block.op==='bump'){const other=scene().sprites.find(a=>a.name===value);Object.assign(item,{image:other?costumeUrl(other):bearUrl,symbol:other?.name||({'top edge':'▔','left edge':'▏','any edge':'□','right edge':'▕','bottom edge':'▁'})[value]});}
      if(block.op==='speed'){item.image=bearUrl;item.symbol=({slow:'–',normal:'═',fast:'≡'})[value];}
      if(block.op==='random')item.symbol=({'top edge':'⤒','left edge':'⇤',stage:'⚲','right edge':'⇥','bottom edge':'⤓'})[value];
-     if(block.op==='costume'&&value==='🐻')Object.assign(item,{image:bearUrl,title:'Tobi',symbol:''});
+     if(block.op==='costume'&&value==='🐻')Object.assign(item,{image:bearUrl,title:'Orbit',symbol:''});
      if(block.op==='instrument')item.symbol=({sine:'🪈',square:'🎹',triangle:'🎶',sawtooth:'🎻'})[value];
      if(block.op==='width')item.symbol='●';
      if(block.op==='width')item.title=value+' pixels';
@@ -403,7 +413,7 @@ function render() {
  const add=button('🧩','Add extension',()=>{stop();draw();showExtensions(id=>{
  const group=id==='body'?bodyGroup:faceGroup;
  if(!groups.includes(group))groups.push(group);category=groups.indexOf(group);render();},{face:groups.includes(faceGroup),body:groups.includes(bodyGroup)});});add.className='extension';$('cats').append(add);
- [...$('cats').children].slice(0,6).forEach((b,i)=>{b.style.setProperty('--hue',colors[i]);b.style.backgroundImage='url(./art/cat'+i+'.png)';b.classList.add('cat-art');});
+ [...$('cats').children].slice(0,6).forEach((b,i)=>{b.style.setProperty('--hue',colors[i]);b.style.backgroundImage='url(./art/cat'+i+'.svg)';b.classList.add('cat-art');});
  const order=layout[category]||groups[category][3].map(([op])=>op).filter(op=>!['w_grid','w_draw'].includes(op));
  $('palette').replaceChildren(...order.map(op=>tile({op,v:paletteValues.get(op)??definitions.get(op).value,...paletteExtras.get(op)})));
  if(groups[category][0]==='Wizbot'){
@@ -516,6 +526,7 @@ async function start(i,j,restart=false){
  if(op!=='end'){executing.set(id,k);highlightExecution();}
  if(isRobot(op)){
  const result=await robots.execute(op,v,ops[k]);if(!running())return;
+ if(['h_read','h_analog','h_button','h_accel','h_temperature'].includes(op))a.bubble=String(result);
  if(op==='w_grid'||op==='w_draw'){wizbotMode=op==='w_grid'?'grid':'draw';render();}
  if(robotConditions.has(op)){const end=groupEnd(ops,k);if(!result)k=end;else loops.push({start:k,end,count:1});}
  }
@@ -529,7 +540,7 @@ async function start(i,j,restart=false){
  if(op==='follow'&&faces.length){const p=camera.point(faces[0],v??'nose');if(p)move(a,p.x*20,(1-p.y)*15);}break;}
  case 'bodyanalyze':case 'bodyfollow':case 'bodysign':{
  const hands=await camera.analyzeHands(op==='bodyanalyze'?(v??'show'):undefined);if(!running())return;
- if(op==='bodysign')a.bubble=hands[0]?.sign||'No hand detected';
+ if(op==='bodysign')a.bubble=hands[0]?.sign||(hands.length?'Sign not recognized':'No hand detected');
  if(op==='bodyfollow'){const p=camera.handPoint(hands[0],v??'thumb');if(p)move(a,p.x*20,(1-p.y)*15);}break;}
  case 'right':case 'left':case 'up':case 'down':{
  const angle=a.angle*Math.PI/180,dx=op==='right'?n:op==='left'?-n:0,dy=op==='up'?n:op==='down'?-n:0;
@@ -685,7 +696,7 @@ const boardConnection=installBoardControls($('board'),$('connect'));
  const boardId=state.board?.id??null;
  if(boardId!==lastBoard){
   robots.speed=100;lastBoard=boardId;
-  const selected=groups[category],prefix=boardId==='quarky'?'Quarky':boardId==='wizbot'?'Wizbot':null;
+  const selected=groups[category],prefix=boardId==='quarky'?'Quarky':boardId==='wizbot'?'Wizbot':boardId==='arduino'?'Arduino':boardId==='esp32'?'ESP32':boardId==='microbit'?'micro:bit':null;
   const visible=prefix?robotGroups.filter(g=>prefix==='Wizbot'?g[0]==='Wizbot':g[0].startsWith(prefix)):[];
   groups.splice(0,groups.length,...groups.filter(g=>!robotGroups.includes(g)),...visible);
   category=Math.max(0,groups.indexOf(visible[0]||selected));

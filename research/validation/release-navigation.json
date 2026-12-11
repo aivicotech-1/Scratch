@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "Blocks: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+    "Junior Blocks: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+    "Python Editor: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+    "Python Notebook: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+    "Paint: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+    "3D and XR Studio: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+    "Machine Learning: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+    "Blocks logo Home button returns to the workspace chooser",
+    "XR Home protects unsaved edits: Cancel stays, Save and leave persists the scene"
+  ],
+  "errors": [],
+  "personalDataUsed": false,
+  "pass": true
+}

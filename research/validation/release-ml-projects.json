@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "image: create, settings, one Close button, save/reopen, export/import without samples",
+    "obj: create, settings, one Close button, save/reopen, export/import without samples",
+    "pose: create, settings, one Close button, save/reopen, export/import without samples",
+    "hand: create, settings, one Close button, save/reopen, export/import without samples",
+    "audio: create, settings, one Close button, save/reopen, export/import without samples",
+    "text: create, settings, one Close button, save/reopen, export/import without samples",
+    "num: create, settings, one Close button, save/reopen, export/import without samples",
+    "All seven project types survive reload; duplicate/archive/restore/delete and cancellation work"
+  ],
+  "errors": [],
+  "deviceRequests": 0,
+  "userRecordingsUsed": false,
+  "pass": true
+}

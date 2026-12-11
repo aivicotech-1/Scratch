@@ -1,0 +1,12 @@
+# Preserve audited upstream file bytes and license notices across checkouts.
+/web/creative/vendor/ml/** -text
+/web/junior/vendor/hands/** -text
+/web/junior/vendor/face-api/** -text
+/web/py-editor/vendor/vision-models/** -text
+/web/creative/vendor/python/** -text
+/web/ml-licenses/licenses/** -text
+/web/py-editor/vendor/pyodide/pyodide.mjs -text
+/web/py-editor/vendor/pyodide/pyodide.asm.mjs -text
+/web/py-editor/vendor/pyodide/pyodide.asm.wasm -text
+/web/py-editor/vendor/pyodide/python_stdlib.zip -text
+/web/py-editor/vendor/pyodide/pyodide-lock.json -text

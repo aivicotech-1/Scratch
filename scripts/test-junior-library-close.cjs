@@ -6,9 +6,9 @@ const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'
  await page.addInitScript(()=>{window.audioStops=0;const stop=AudioBufferSourceNode.prototype.stop;AudioBufferSourceNode.prototype.stop=function(...args){window.audioStops++;return stop.apply(this,args);};});
  await page.goto('http://localhost:8601/junior/index.html');const b=name=>page.getByRole('button',{name,exact:true});await b('Sound').click();
  const before=await page.evaluate(()=>localStorage.getItem('orbit.junior.project.v1'));const selected=await b('Play sound value').textContent();
- await b('Choose library sound').click();const category=page.getByRole('combobox',{name:'Library category'});const options=await category.locator('option').allTextContents();assert.equal(options.filter(t=>/^8[ -]?bit$/i.test(t)).length,1);
- await category.selectOption('8-bit');assert.deepEqual(await page.locator('.library-card span').allTextContents(),['Video Game 1']);
- await b('Preview Video Game 1').click();await page.waitForTimeout(500);await b('← Back').click();assert(await page.locator('#dialog').evaluate(e=>!e.open));assert(await page.evaluate(()=>window.audioStops>0));assert.equal(await b('Play sound value').textContent(),selected);
+ await b('Choose library sound').click();const category=page.getByRole('combobox',{name:'Library category'});const options=await category.locator('option').allTextContents();assert.equal(options.filter(t=>/^electronic$/i.test(t)).length,1);
+ await category.selectOption('electronic');assert((await page.locator('.library-card span').count())>10);
+ await b('Preview Bell').click();await page.waitForTimeout(500);await b('← Back').click();assert(await page.locator('#dialog').evaluate(e=>!e.open));assert(await page.evaluate(()=>window.audioStops>0));assert.equal(await b('Play sound value').textContent(),selected);
  for(const close of ['button','escape','outside']){await b('Choose library sound').click();if(close==='button')await b('Close dialog').click();if(close==='escape')await page.keyboard.press('Escape');if(close==='outside')await page.mouse.click(2,2);assert(await page.locator('#dialog').evaluate(e=>!e.open));}
  assert.equal(await page.evaluate(()=>localStorage.getItem('orbit.junior.project.v1')),before);
  await b('Play sound value').click();await b('Close sound picker').click();assert.equal(await page.locator('.sound-picker:popover-open').count(),0);

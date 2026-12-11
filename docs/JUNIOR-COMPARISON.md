@@ -70,7 +70,7 @@ Board connection UI follows the [official Junior workflow](https://ai.thestemped
 This comparison does not establish complete PictoBlox parity. The following are still distinct or unimplemented.
 
 - PictoBlox accounts, cloud projects, firmware uploading, and private device services; direct Junior USB/Bluetooth control is implemented separately.
-- Its complete proprietary character/background collections. Blocks Orbit includes the six reference Tobi poses (with provenance in `web/junior/art/tobi/PROVENANCE.md`) and the bundled Scratch libraries.
+- Its complete proprietary character/background collections. Blocks Orbit includes six original Orbit robot poses (with provenance in `web/junior/art/tobi/PROVENANCE.md`) and the bundled Scratch libraries. The historical path remains for project compatibility.
 - The full vector paint toolset is now available through **Paint → Vector editor**; its entry flow and layout still differ from the reference.
 - Motion timing and costume-pixel collision handling have been aligned with the inspected reference, but frame scheduling, rendering, speech voices, and every submenu's pixel layout are not certified identical.
 - PictoBlox project-format interoperability and a full catalog of its Junior extensions.
@@ -126,7 +126,7 @@ category implements the five blocks in PictoBlox's Junior `posenet` palette:
 | Guess finger sign | Say the first hand's estimated sign, or “No hand detected”. |
 | When sign detected | Run nested blocks for 1–5, Up, Down, Left, Right, Ok, U, or L. |
 
-Menus preserve the reference order and icon tiles. Camera permission is requested
+Menus preserve the functional order and use original Blocks Orbit icon tiles. Camera permission is requested
 only when a relevant block runs. Sign, movement, and conditional blocks analyze
 a fresh frame; use Forever for continuous updates. Stop clears overlays,
 releases the camera, and discards any pending inference result. Tracking matches
@@ -134,12 +134,11 @@ the mirrored preview. Imports restore the category when a project uses its block
 
 Junior's reference category is hand-focused; the full editor's 17-body-point
 PoseNet blocks are not part of this Junior palette. `body-model.js` loads a local
-MediaPipe Hand Landmarker and the reference 12-class sign model, using normalized
-landmarks converted to the model's 480 × 360 frame. The current Hand Landmarker
+MediaPipe Hand Landmarker and original geometric gesture rules in `hand-signs.js`. No PictoBlox sign model or weights are bundled. The current Hand Landmarker
 differs from the reference's older TFJS detector, so exact prediction parity is
 not claimed. Camera quality, pose and lighting affect recognition.
 
-The new runtime, models and fallback WASM assets total about 28 MB and are copied
+The landmark model, runtime and fallback WASM assets are copied
 by the existing web build. See their provenance and licenses in `vendor/hands`
 and `art/hands`. No images are sent to a server.
 

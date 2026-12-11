@@ -52,8 +52,8 @@ def validate_request(data):
         raise ValueError('Image training expects 1024-dimensional MobileNet features.')
     if data['kind'] in ('pose', 'hand') and dimension != (99 if data['kind'] == 'pose' else 63):
         raise ValueError('Pose training expects 99 features; hand-pose training expects 63 normalized landmark features.')
-    if data['kind'] == 'audio' and dimension != 2000:
-        raise ValueError('Audio training expects 2000-dimensional Speech Commands embeddings.')
+    if data['kind'] == 'audio' and dimension not in (2000, 2032):
+        raise ValueError('Audio training expects 2000 embedding features or 2032 embedding and acoustic features. Use one consistent format across all examples.')
     if not regression and (not 2 <= len(labels) <= 20 or min(counts.values()) < 2):
         raise ValueError('Each of 2–20 classes needs at least two examples.')
     for key, low, high in [('epochs', 1, 500), ('batchSize', 1, 128)]:

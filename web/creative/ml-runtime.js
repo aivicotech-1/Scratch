@@ -22,6 +22,61 @@ async function cameraFrame(){
         camera=stream;video=nextVideo;return video;
     }catch(error){nextVideo.srcObject=null;throw error;}
 }
-export function predict(id,text=''){const task=serial.then(()=>perform(id,text));serial=task.catch(()=>{});return task;}
-async function perform(id,text){const project=(await listModels()).find(p=>p.id===id||p.name===id);if(!project)throw Error('Saved model not found. Train and save it in Machine Learning first.');let cached=models.get(project.id);if(!cached||cached.snapshot!==JSON.stringify(project.trained)){cached?.model.dispose();cached={snapshot:JSON.stringify(project.trained),model:await E.restore(project.trained)};models.set(project.id,cached);}let features;if(project.kind==='text'){if(!String(text).trim())throw Error('Enter text to classify.');features=await E.textFeatures(String(text));}else if(project.kind==='num'){const values=String(text).split(',').map(v=>v.trim());if(values.some(v=>!v||!Number.isFinite(Number(v))))throw Error('Enter comma-separated numbers.');features=values.map(Number);}else if(project.kind==='audio')features=input?.audio||await E.captureAudioFeatures();else{const frame=input?.image||await cameraFrame();if(project.kind==='obj'){const boxes=await E.detect(frame,cached.model,project.trained);return {boxes,label:boxes[0]?.label||'No objects',confidence:boxes[0]?.score||0};}features=await E.visualFeatures(project.kind,frame);}const result=await E.predict(cached.model,project.trained,features);return {...result,label:'value'in result?String(result.value):result.scores[0].label,confidence:result.scores?.[0]?.score??0};}
+// Optional request input keeps Python inference independent of the Blocks input picker.
+// Omitting options preserves the existing Blocks camera/microphone behaviour.
+export function predict(id,text='',options){
+    const task=serial.then(()=>perform(id,text,options));serial=task.catch(()=>{});return task;
+}
+async function perform(id,text,options){
+    const check=()=>options?.check?.();check();
+    const available=await listModels();
+    const project=available.find(p=>p.id===id)||available.find(p=>p.name===id);
+    if(!project)throw Error('Saved model not found. Train and save it in Machine Learning first.');
+    check();let cached=models.get(project.id);
+    if(!cached||cached.snapshot!==JSON.stringify(project.trained)){
+        cached?.model.dispose();
+        cached={snapshot:JSON.stringify(project.trained),model:await E.restore(project.trained)};models.set(project.id,cached);
+    }
+    check();let features,frame=options?.image;
+    if(project.kind==='text'){
+        if(!String(text).trim())throw Error('Enter text to classify.');
+        features=await E.textFeatures(String(text));
+    }else if(project.kind==='num'){
+        const values=String(text).split(',').map(v=>v.trim());
+        if(values.some(v=>!v||!Number.isFinite(Number(v))))throw Error('Enter comma-separated numbers.');
+        features=values.map(Number);
+    }else{
+        const file=options?.file;
+        if(file){
+            if(file.size>10000000)throw Error('Choose a file smaller than 10 MB.');
+            if(project.kind==='audio'){
+                if(!file.type.startsWith('audio/'))throw Error('This model requires an audio file.');
+                features=await E.audioFeatures(await file.arrayBuffer());
+            }else{
+                if(!file.type.startsWith('image/'))throw Error('This model requires an image file.');
+                const url=URL.createObjectURL(file),image=new Image();
+                try{image.src=url;await image.decode();frame=image;}finally{URL.revokeObjectURL(url);}
+            }
+        }
+        check();
+        if(project.kind==='audio'){
+            if(!features){
+                if(options)throw Error('Choose an audio input file.');
+                features=input?.audio||await E.captureAudioFeatures();
+            }
+        }else{
+            if(!frame){
+                if(options)throw Error('Choose an image input or use the stage.');
+                frame=input?.image||await cameraFrame();
+            }
+            if(project.kind==='obj'){
+                const boxes=await E.detect(frame,cached.model,project.trained,.65,{check});check();
+                return {boxes,label:boxes[0]?.label||'No objects',confidence:boxes[0]?.score||0};
+            }
+            features=await E.visualFeatures(project.kind,frame);
+        }
+    }
+    check();const result=await E.predict(cached.model,project.trained,features);check();
+    return {...result,label:'value'in result?String(result.value):result.scores[0].label,confidence:result.scores?.[0]?.score??0};
+}
 window.addEventListener('pagehide',()=>{stopCamera();for(const item of models.values())item.model.dispose();models.clear();});

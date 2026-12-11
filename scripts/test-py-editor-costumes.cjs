@@ -11,7 +11,7 @@ try{
  const ready=()=>f.getByRole('button',{name:'Apply drawing',exact:true}).waitFor();
  await ready();await f.getByText('Convert to Vector',{exact:true}).waitFor();
  assert.equal(await p.evaluate(()=>COS[0].img),original,'Opening must not stretch or rewrite artwork');
- await f.locator('input').first().fill('Tobi edited');await f.locator('input').first().press('Enter');await p.waitForFunction(()=>COS[0].n==='Tobi edited');
+ await f.locator('input').first().fill('Orbit edited');await f.locator('input').first().press('Enter');await p.waitForFunction(()=>COS[0].n==='Orbit edited');
  await p.locator('#orbit-paint-costume').click();await f.getByText('Convert to Bitmap',{exact:true}).waitFor();
  const canvas=()=>f.locator('canvas').first();
  const source=()=>p.evaluate(()=>COS[cosI].vector||COS[cosI].img);

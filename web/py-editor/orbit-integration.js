@@ -3,7 +3,7 @@
   document.title='Blocks Orbit · Python Editor';
   const logo=document.querySelector('header .logo');
   const home=document.createElement('button');home.type='button';home.className='orbit-python-home';home.setAttribute('aria-label','Back to Blocks Orbit home');
-  const image=new Image();image.src='./blocks-orbit-logo.svg';image.alt='Blocks Orbit';home.append(image);logo.replaceWith(home);
+  const image=new Image();image.src='./blocks-orbit-logo.svg';image.alt='Blocks Orbit';home.append(image);const homeLabel=document.createElement('span');homeLabel.className='orbit-python-home-label';homeLabel.textContent='⌂ Home';home.append(homeLabel);logo.replaceWith(home);
   const label=document.createElement('span');label.className='orbit-python-label';label.textContent='Py Editor';home.after(label);
   function release(){window.StudioPython?.restart();window.camOff?.();window.stopSnd?.();window.speechSynthesis?.cancel();}
   home.onclick=()=>{release();if(parent!==window)parent.postMessage('orbit-python-home',location.origin);else location.href='/#welcome';};

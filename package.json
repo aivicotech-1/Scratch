@@ -62,6 +62,7 @@
     "test:xr-paragraph": "node scripts/test-xr-paragraph.cjs",
     "test:xr-input": "node scripts/test-xr-input.cjs",
     "test:xr-logic": "node scripts/test-xr-logic.cjs",
-    "test:xr-ui": "node scripts/test-xr-ui.cjs"
+    "test:xr-ui": "node scripts/test-xr-ui.cjs",
+    "boards:wifi": "node scripts/board-wifi-bridge.cjs"
   }
 }

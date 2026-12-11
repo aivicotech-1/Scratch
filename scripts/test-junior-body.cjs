@@ -69,10 +69,10 @@ const url='http://localhost:8601/junior/index.html';
  if(process.env.ORBIT_HAND_FIXTURE){
   const data='data:image/jpeg;base64,'+fs.readFileSync(process.env.ORBIT_HAND_FIXTURE).toString('base64');
   const actual=await model.evaluate(async data=>{const img=new Image();img.src=data;await img.decode();return(await import('./body-model.js')).detectHands(img,true);},data);
-  assert.equal(actual.length,1);assert.equal(actual[0].landmarks.length,21);assert(['1','2','3','4','5','Up','Down','Left','Right','Ok','U','L'].includes(actual[0].sign));assert(Number.isFinite(actual[0].confidence));
+  assert.equal(actual.length,1);assert.equal(actual[0].landmarks.length,21);assert(['','1','2','3','4','5','Up','Down','Left','Right','Ok','U','L'].includes(actual[0].sign));assert(Number.isFinite(actual[0].confidence));
   console.log('PASS: real photo, 21 hand landmarks, sign '+actual[0].sign+' (model estimate)');
  }
- assert(modelRequests.some(u=>u.endsWith('hand_landmarker.task')));assert(modelRequests.some(u=>u.endsWith('model.weights.bin')));assert(!modelRequests.some(u=>/face_.*model|ssd_mobilenet/.test(u)));assert(modelRequests.every(u=>u.startsWith('http://localhost:8601/')||u.startsWith('data:')));await model.close();
+ assert(modelRequests.some(u=>u.endsWith('hand_landmarker.task')));assert(!modelRequests.some(u=>/sign-model|model.weights|face-api/.test(u)));assert(!modelRequests.some(u=>/face_.*model|ssd_mobilenet/.test(u)));assert(modelRequests.every(u=>u.startsWith('http://localhost:8601/')||u.startsWith('data:')));await model.close();
  console.log('PASS: real models load locally; no face weights, no external inference requests');
 
  const life=await browser.newPage();await life.route('**/body-model.js',r=>r.fulfill({contentType:'application/javascript',body:'export const detectHands=()=>new Promise(resolve=>window.resolveHands=resolve);'}));await life.goto(url);

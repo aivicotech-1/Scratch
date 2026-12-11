@@ -99,3 +99,17 @@ body.blocks-orbit [class*="tool-select-base_is-selected_"] { background: #087f75
 body.blocks-orbit [class*="paint-editor_bitmap-button_"] { background: #087f75; border-radius: 9px; }
 body.blocks-orbit [class*="prompt_button-row_"] button:last-child { background: #087f75; border-color: #087f75; color: #ffffff; }
 body.blocks-orbit [class*="asset-panel_wrapper_"] { border-color: var(--orbit-line); }
+
+/* Keep shared workspace and board navigation reachable in compact layouts. */
+body.blocks-orbit .orbit-workspace-nav {flex-shrink:0}
+body.blocks-orbit .orbit-workspace-nav button {white-space:nowrap}
+@media (min-width:600px) and (max-width:1023px) {
+ body.blocks-orbit [class*="menu-bar_menu-bar_"] {height:104px;min-height:104px}
+ body.blocks-orbit [class*="menu-bar_main-menu_"] {min-width:0;flex-wrap:wrap;align-content:center;gap:4px 6px}
+ body.blocks-orbit [class*="menu-bar_menu-bar-item_"] {height:40px}
+ body.blocks-orbit [class*="menu-bar_menu-bar-menu_"] {margin-top:40px}
+ body.blocks-orbit [class*="menu-bar_menu-bar-item_"] input {min-width:100px}
+ body.blocks-orbit [class*="menu-bar_title-field-growable_"] {min-width:120px}
+ body.blocks-orbit [class*="gui_body-wrapper_"] {height:calc(100% - 104px)}
+ body.blocks-orbit [class*="gui_body-wrapper-without-menu-bar_"] {height:100%}
+}

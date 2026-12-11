@@ -1,0 +1,39 @@
+// Original Blocks Orbit vector scenes and procedural audio. AGPL-3.0-only.
+// No third-party images, melodies, recordings or model weights are inputs.
+const rate=22050;
+function wav(samples){const b=Buffer.alloc(44+samples.length*2);b.write('RIFF');b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(rate,24);b.writeUInt32LE(rate*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(samples.length*2,40);samples.forEach((v,i)=>b.writeInt16LE(Math.round(Math.max(-.95,Math.min(.95,v))*32760),44+i*2));return b;}
+function tone(seconds,fn){return wav(Float32Array.from({length:Math.ceil(rate*seconds)},(_,i)=>fn(i/rate)*Math.min(1,i/100,(rate*seconds-i)/200)));}
+function instrument(index,note){const f=440*2**((note-69)/12),sustain=[2,7,8,9,10,11,12,13,14,15,16,17,19,20].includes(index),odd=[9,13].includes(index);return tone(3,t=>{let v=0;for(let k=1;k<=8;k++){if(odd&&k%2===0)continue;const a=(index===11||index===12)?(k===1?1:.08/k):1/k**(1.1+(index%4)*.35);v+=a*Math.sin(2*Math.PI*f*k*t+((index===1||index===18)?.2*Math.sin(2*Math.PI*f*2*t):0));}const envelope=sustain?(1-Math.exp(-t*20)):(Math.exp(-t*(index===6?6:1.5+index%3)));return v*.25*envelope;});}
+function drum(index){let seed=31415+index;return tone(.65,t=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;const noise=(seed/4294967296*2-1),f=70+index*23;return .45*(index===2?Math.sin(2*Math.PI*(65*t+4*(1-Math.exp(-t*25)))):index%3===0?Math.sin(2*Math.PI*f*t)*.7+Math.sin(2*Math.PI*f*1.63*t)*.3:noise)*Math.exp(-t*(index%4*5+7));});}
+function effects(){return [
+ ['Pop',tone(.14,t=>.65*Math.sin(2*Math.PI*(900*t-2100*t*t))*Math.exp(-t*24))],
+ ['Chirp',tone(.32,t=>.4*Math.sin(2*Math.PI*(1100*t+900*t*t))*Math.sin(Math.PI*t/.32))],
+ ['Boing',tone(.65,t=>.4*Math.sin(2*Math.PI*210*t+8*Math.sin(2*Math.PI*9*t))*Math.exp(-t*5))],
+ ['Bell',tone(1.3,t=>.25*(Math.sin(2*Math.PI*660*t)+.5*Math.sin(2*Math.PI*1001*t))*Math.exp(-t*3))],
+ ['Drum',drum(2)],['Orbit Hello',tone(.5,t=>.28*Math.sin(2*Math.PI*(t<.25?523.25:783.99)*t))]
+ ];}
+const rect=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
+const circle=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const path=(d,fill)=>`<path d="${d}" fill="${fill}"/>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${rect(-5,0,10,60,'#80563d')}${circle(0,0,28,'#238d72')}${circle(-18,12,20,'#36aa7d')}${circle(18,12,20,'#15816b')}</g>`;
+function backdrops(){const out=[];const add=(name,body,tags=['outdoors'])=>out.push([name,`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">${body}</svg>`,tags]);
+ const sky=(c='#bfe9f6')=>rect(0,0,480,360,c);const cloud=(x,y)=>circle(x,y,20,'#fff')+circle(x+22,y-8,27,'#fff')+circle(x+48,y,19,'#fff');
+ add('Orbit Meadow',sky()+circle(400,64,28,'#ffe28b')+cloud(80,58)+path('M0 250 Q120 180 240 250 T480 240 V360 H0Z','#76c29b')+path('M0 300 Q150 225 320 300 T480 290 V360 H0Z','#3a9e7f')+tree(65,240)+tree(390,245,.8));
+ add('Orbit Forest',sky('#d3f3ea')+rect(0,260,480,100,'#9acc98')+[30,110,210,310,420].map((x,i)=>tree(x,140+i%2*45,1.4)).join('')+path('M220 360 Q330 300 250 260 L270 260 Q365 300 300 360Z','#e9cd95'));
+ add('Orbit Desert',sky('#fff0cb')+circle(380,65,34,'#ffc15d')+path('M0 230 Q150 170 280 235 T480 220 V360 H0Z','#e7b276')+path('M0 290 Q120 225 260 290 T480 275 V360 H0Z','#cf925c')+rect(90,220,14,75,'#508f72','rx="7"')+path('M97 255 H65 V230 H76 V244 H97 M97 240 H125 V215 H114 V230 H97','#508f72'));
+ add('Orbit Snow Peaks',sky('#c9dfed')+path('M0 290 L125 90 L250 290 L350 65 L480 290 V360 H0Z','#7196ac')+path('M95 138 L125 90 L165 154 L140 145 L123 157 L110 140 M315 130 L350 65 L390 139 L365 124 L348 143 L330 120','#fff')+path('M0 300 Q200 270 480 300 V360 H0Z','#f4fbff'));
+ add('Orbit Beach',sky()+circle(380,65,28,'#ffdf75')+rect(0,185,480,175,'#51bdc4')+path('M0 285 Q130 240 260 280 T480 270 V360 H0Z','#f4d8a0')+path('M0 269 Q130 224 260 264 T480 254 L480 266 Q390 303 260 276 T0 281Z','#dcf8f3')+rect(90,210,5,90,'#8d684a')+path('M25 218 Q90 120 155 218Z','#f28a72'));
+ add('Orbit Underwater',sky('#207f9b')+path('M0 320 Q200 280 480 330 V360 H0Z','#dbcc9d')+[50,90,390,420].map((x,i)=>path(`M${x} 335 Q${x-24} 280 ${x+4} ${230+i*9} Q${x+25} 280 ${x+8} 335Z`,'#47af92')).join('')+[80,170,300,390].map((x,i)=>`<circle cx="${x}" cy="${70+i*35}" r="${6+i*2}" fill="none" stroke="#9edce5" stroke-width="2"/>`).join(''));
+ for(const night of [false,true]){let body=sky(night?'#182b50':'#bce4f3')+circle(405,55,25,night?'#fff2bc':'#ffda7c');for(let i=0;i<8;i++){const x=i*65,h=100+(i*37)%130;body+=rect(x,300-h,57,h,night?'#304665':'#719cb5');for(let y=310-h;y<280;y+=27)for(let z=x+10;z<x+50;z+=20)body+=rect(z,y,9,13,night?'#f3dc98':'#c8e8ec');}body+=rect(0,300,480,60,'#536370')+rect(0,326,480,4,'#f0d780');add(night?'Orbit City Night':'Orbit City',body);}
+ add('Orbit Space',sky('#172b47')+Array.from({length:45},(_,i)=>circle((i*113)%480,(i*79)%360,1+i%2,'#d4eff4')).join('')+circle(360,105,52,'#eac18f')+`<ellipse cx="360" cy="105" rx="85" ry="18" fill="none" stroke="#6ac8bb" stroke-width="9" transform="rotate(-25 360 105)"/>`+circle(80,280,85,'#327da0'),['space']);
+ add('Orbit Moon',sky('#192c48')+circle(380,80,48,'#8ccac8')+path('M0 270 Q240 220 480 270 V360 H0Z','#b8c1c9')+`<ellipse cx="100" cy="310" rx="45" ry="12" fill="#909eac"/><ellipse cx="350" cy="278" rx="30" ry="8" fill="#909eac"/>`,['space']);
+ add('Orbit Classroom',sky('#f0eadb')+rect(0,275,480,85,'#d8b48c')+rect(90,40,300,140,'#9b7851','rx="6"')+rect(99,49,282,122,'#28716b')+[65,200,335].map(x=>rect(x,240,90,12,'#ad764f')+rect(x+8,252,8,65,'#845e45')+rect(x+74,252,8,65,'#845e45')).join(''),['indoors','school']);
+ add('Orbit Bedroom',sky('#efe8f5')+rect(0,275,480,85,'#c9b299')+rect(40,40,115,110,'#fff')+rect(47,47,101,96,'#a5d9ed')+rect(93,47,6,96,'#fff')+rect(47,93,101,6,'#fff')+rect(230,220,200,90,'#806e83','rx="8"')+rect(235,212,190,55,'#71b6c2','rx="8"')+rect(240,220,50,30,'#fff','rx="8"')+rect(33,238,90,60,'#b88f68'),['indoors']);
+ add('Orbit Basketball Court',sky('#a8d6ed')+rect(0,180,480,180,'#d4a36d')+`<path d="M20 195 H460 V345 H20Z M240 195V345" fill="none" stroke="#fff2dd" stroke-width="3"/><circle cx="240" cy="270" r="48" fill="none" stroke="#fff2dd" stroke-width="3"/>`+rect(50,75,8,170,'#607687')+rect(25,65,60,40,'#fff','rx="3"')+`<path d="M40 105 H70 L64 130 H46Z" fill="none" stroke="#dc7653" stroke-width="3"/>`,['sports']);
+ add('Orbit Football Field',sky('#76b891')+rect(20,20,440,320,'#47966f')+`<path d="M25 25H455V335H25Z M240 25V335 M25 100H90V260H25 M455 100H390V260H455" fill="none" stroke="#e8f4d5" stroke-width="3"/><circle cx="240" cy="180" r="60" fill="none" stroke="#e8f4d5" stroke-width="3"/>`,['sports']);
+ add('Orbit Castle',sky('#b7ddec')+rect(0,280,480,80,'#77b58a')+rect(115,120,250,180,'#9caab4')+rect(85,95,65,205,'#b8c3c9')+rect(330,95,65,205,'#b8c3c9')+path('M75 95 L117 35 L160 95 M320 95 L362 35 L405 95','#597f99')+path('M207 300 V230 Q240 185 273 230 V300Z','#6b737c')+[175,275].map(x=>rect(x,150,22,42,'#5b7288','rx="11"')).join(''),['fantasy']);
+ add('Orbit Garden',sky('#d3f0f2')+rect(0,240,480,120,'#8dc89d')+tree(60,180)+tree(410,170)+[130,190,250,310].map((x,i)=>rect(x,255,3,60,'#568460')+circle(x+1,253,14,['#ef8c95','#ffc985','#ac95d8','#f6ba72'][i])+circle(x+1,253,5,'#fff3b1')).join(''));
+ add('Orbit Sunset',sky('#f5c2ad')+circle(240,200,70,'#ffe4a0')+path('M0 250 Q120 210 240 255 T480 250 V360 H0Z','#b18ca6')+path('M0 295 Q150 255 320 300 T480 290 V360 H0Z','#6d789c'));
+ add('Orbit Studio',sky('#e5f3f0')+rect(0,260,480,100,'#b4d9d2')+`<ellipse cx="240" cy="285" rx="160" ry="35" fill="#d4eae4"/>`+rect(35,35,410,200,'#f4fbf8','rx="24"'),['indoors']);
+ return out;}
+module.exports={wav,instrument,drum,effects,backdrops};

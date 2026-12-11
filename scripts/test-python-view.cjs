@@ -13,7 +13,7 @@ const {chromium} = require('../scratch-editor/node_modules/playwright');
     page.on('dialog', d => d.dismiss());
     const check = message => { checks.push(message); console.log('PASS:', message); };
     try {
-        await page.goto(process.env.SCRATCH_TEST_URL || 'http://localhost:8601');
+        await page.goto(process.env.SCRATCH_TEST_URL || 'http://localhost:8601/#blocks');
         await page.getByRole('button', {name: 'Both', exact: true}).waitFor({timeout: 180000});
         await page.waitForFunction(() => {
             for (const el of document.querySelectorAll('div')) {

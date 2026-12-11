@@ -6,6 +6,7 @@ export class RobotRuntime{
  stop(){++this.epoch;return this.connection.halt();}
  require(op){if(!isRobot(op))return;const expected=op.startsWith('q_')?'quarky':'wizbot';if(this.connection.state.phase!=='connected'||this.connection.state.board?.id!==expected)throw Error('Select '+(expected==='quarky'?'Quarky':'Wizbot')+' from Board, then Connect before running this block.');}
  async execute(op,v,extra={}){
+  if(op.startsWith('h_'))return this.connection.executeJunior(op,v);
   this.require(op);validateRobotValue(op,v);const epoch=this.epoch,c=this.connection;
   const check=()=>{if(epoch!==this.epoch)throw new DOMException('Robot stopped.','AbortError');this.require(op);};
   const send=async(command,data=[],reply=false,timeout=15000)=>{check();await c.command(command,data,{reply,timeout});check();};

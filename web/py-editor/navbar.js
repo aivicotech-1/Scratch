@@ -6,6 +6,8 @@
   const label=document.querySelector('.orbit-python-label');label.textContent='Py Editor';
   const settings=$('hSet');settings.textContent='Settings';settings.className='orbit-nav-settings';settings.setAttribute('aria-label','Python settings');settings.title='Python settings';settings.onclick=()=>$('pt-preferences').click();
   header.append(settings);
+  const sounds=document.createElement('button');sounds.id='orbit-nav-sounds';sounds.type='button';sounds.className='orbit-nav-settings';sounds.textContent='Sounds';sounds.setAttribute('aria-label','Open sound library');sounds.onclick=()=>window.OrbitSounds.choose();header.insertBefore(sounds,settings);
+
   const save=header.querySelector(':scope > [data-a="save"]');save.classList.add('orbit-nav-save');save.setAttribute('aria-label','Save Python project');save.title='Save Python project';save.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h16l2 2v16H3zM7 3v6h10V3M7 21v-8h10v8"/></svg><span>Save</span>';
   const menuSave=header.querySelector('.dd [data-a="save"]');menuSave.textContent='Save project';menuSave.setAttribute('aria-label','Save project');
   // Keep help in this editor instead of opening the imported block demos.

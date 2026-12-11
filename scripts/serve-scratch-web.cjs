@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const build = path.join(root, 'web/dist');
-const assets = path.join(root, 'web/library-assets');
+const assets = path.join(root, 'web/media-library/assets');
 const port = Number(process.env.PORT || 8601);
 const mime = {
  '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
@@ -26,7 +26,11 @@ function createServer() {
    return res.end(req.method === 'HEAD' ? undefined : JSON.stringify({app:'scratch-local-web', port}));
   }
   const match = /^\/internalapi\/asset\/([a-f0-9]{32}\.(?:svg|png|jpg|jpeg|gif|wav|mp3))\/get\/$/i.exec(pathname);
-  const base = match ? assets : build;
+  // Creative workspaces and the Python editor are served from source during
+  // local development so UI changes are visible without a full production
+  // bundle rebuild. The main Blocks editor continues to use web/dist.
+  const sourceWorkspace = !match && (/^\/creative(?:\/|$)/.test(pathname) || /^\/py-editor(?:\/|$)/.test(pathname) || /^\/boards(?:\/|$)/.test(pathname));
+  const base = match ? assets : sourceWorkspace ? path.join(root, 'web') : build;
   const file = path.resolve(base, match ? match[1] : '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(base + path.sep)) return fail(400,'Invalid path');
   try {

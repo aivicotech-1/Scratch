@@ -43,20 +43,8 @@ export async function playClip(url){
  const token=epoch,ctx=await audioContext(),buffer=await loadBuffer(ctx,url);
  if(token!==epoch)return;
  const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);playing.add(source);
- source.onended=()=>{playing.delete(source);source.disconnect();};source.start();
+ return await new Promise(resolve=>{source.onended=()=>{playing.delete(source);source.disconnect();resolve();};source.start();});
 }
-export async function playNote(note,instrument=1,seconds=.5){
- const token=epoch,ctx=await audioContext();
- const spec=instruments[Math.max(0,Math.min(20,Number(instrument)-1))]||instruments[0];
- note=Math.max(0,Math.min(127,Number(note)||60));
- const nearest=spec.samples.reduce((best,n)=>Math.abs(n-note)<Math.abs(best-note)?n:best);
- const url='./instruments/'+spec.dirName+'/'+nearest+'.mp3';
- const buffer=await loadBuffer(ctx,url);if(token!==epoch)return;
- const source=ctx.createBufferSource(),gain=ctx.createGain();
- source.buffer=buffer;source.playbackRate.value=2**((note-nearest)/12);
- const release=spec.releaseTime??.15,end=ctx.currentTime+seconds;
- gain.gain.setValueAtTime(.55,ctx.currentTime);gain.gain.setValueAtTime(.55,end);gain.gain.linearRampToValueAtTime(0,end+release);
- source.connect(gain);gain.connect(ctx.destination);playing.add(source);
- source.onended=()=>{playing.delete(source);source.disconnect();gain.disconnect();};
- source.start();source.stop(end+release);
+export async function playNote(){
+ throw Error('Instrument samples are unavailable for now. You can play your own recorded sounds.');
 }

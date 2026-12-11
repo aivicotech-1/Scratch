@@ -246,5 +246,8 @@ export default function makeToolboxXML(...args) {
     if (typeof window !== 'undefined' && window.__orbitJuniorMode) {
         return makeJuniorToolboxXML(...args);
     }
+    const boardIds = new Set(['orbitquarky','orbitwizbot','orbitarduino','orbitesp32','orbitmicrobit']);
+    if (Array.isArray(args[3])) args[3] = args[3].filter(category =>
+        !boardIds.has(category.id) || category.id === 'orbit' + window.__orbitBoard);
     return originalMakeToolboxXML(...args);
 }
