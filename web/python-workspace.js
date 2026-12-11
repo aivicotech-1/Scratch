@@ -3,6 +3,7 @@ import {getMainWorkspace} from 'scratch-blocks';
 import Blocks from '../scratch-editor/packages/scratch-gui/src/containers/blocks.jsx';
 import {generatePython} from './python-generator.cjs';
 import {installCreativeBlocks,chooseMLInput} from './creative-blocks-bridge.js';
+import {installBoardBlocks} from './board-blocks-bridge.js';
 import '!style-loader!css-loader!./python-workspace.css';
 
 const h = React.createElement;
@@ -10,10 +11,17 @@ export default function PythonWorkspace(props) {
     const [mode, setMode] = useState('blocks');
     const [preview, setPreview] = useState({code: '', warnings: [], name: ''});
     const [copied, setCopied] = useState('');
+    const [mlStatus, setMLStatus] = useState('');
     const wrapper = useRef(null);
     const blockPane = useRef(null);
     const copyTimer = useRef(null);
     useEffect(() => installCreativeBlocks(props.vm),[props.vm]);
+    useEffect(() => installBoardBlocks(props.vm),[props.vm]);
+    useEffect(() => {
+        const update = event => setMLStatus(event.detail);
+        window.addEventListener('orbit:ml-models-status', update);
+        return () => window.removeEventListener('orbit:ml-models-status', update);
+    }, []);
     useEffect(() => {
         if (mode === 'blocks' || !props.isVisible) return undefined;
         let timer;
@@ -79,6 +87,7 @@ export default function PythonWorkspace(props) {
                         onClick: () => switchMode(value)}, label))),
             mode === 'split' && h('button', {type: 'button', onClick: fitBlocks, title: 'Fit your scripts in the visible workspace'}, 'Fit blocks'),
             h('button', {type:'button',onClick:()=>{location.hash='#ml';}},'ML Studio'),
+            h('button', {type:'button',onClick:()=>{setMode('blocks');window.dispatchEvent(new Event('orbit:show-ml-models'));},title:mlStatus||'Show your saved trained models'},'My ML models'),
             h('button', {type:'button',onClick:chooseMLInput,title:'Choose an image or audio file for your trained model'},'ML input'),
             h('span', {className: 'orbit-view-hint'}, mode === 'blocks' ? 'Build with blocks' : 'Live Python preview')),
         h('div', {className: 'orbit-workspace-panes'},

@@ -174,7 +174,28 @@ export function installStudioUI(root) {
     for(const id of ['xr-learn','xr-feedback','xr-stats','xr-language','xr-signin']) more.lastElementChild.append($(id));
     header.append(more);
     $('xr-feedback').textContent='Feedback';$('xr-stats').textContent='Project statistics';$('xr-language').textContent='Language';
-    more.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false;});
+    more.addEventListener('click',e=>{if(e.target.closest('button,a'))more.open=false;});
+    // Shared Sounds, Credits and Board controls are installed after the studio.
+    // Move the same controls into More on compact screens, retaining their handlers.
+    const compactHeader = matchMedia('(max-width:1100px)');
+    const phoneHeader = matchMedia('(max-width:700px)');
+    const headerSlots = new Map();
+    function syncHeader() {
+        for (const control of header.querySelectorAll('[data-orbit-sound-library],a[href="/credits.html"],.orbit-board-nav,#xr-settings')) {
+            if (!headerSlots.has(control)) {
+                const slot = document.createComment('Header control position');
+                control.before(slot);
+                headerSlots.set(control,slot);
+            }
+            const collapsed = control.id === 'xr-settings' ? phoneHeader.matches : compactHeader.matches;
+            if (collapsed && control.parentElement !== more.lastElementChild) more.lastElementChild.append(control);
+            else if (!collapsed && control.parentElement !== header) headerSlots.get(control).after(control);
+        }
+    }
+    compactHeader.addEventListener('change',syncHeader);
+    phoneHeader.addEventListener('change',syncHeader);
+    new MutationObserver(syncHeader).observe(header,{childList:true,subtree:true});
+    syncHeader();
     document.addEventListener('pointerdown',e=>{for(const menu of [more,$('xr-file')])if(!menu.contains(e.target))menu.open=false;});
     buttonIcon($('xr-settings'),'settings','Scene settings');
 

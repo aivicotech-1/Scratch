@@ -15,7 +15,7 @@ export function decorate(el,op) {
  el.dataset.op=op;el.classList.add('picture-piece');
  el.style.setProperty('--piece-width',(widths[op]||45)+'px');
  const artwork={heading:'hop',hop:'home'}[op]||op;
- if(op!=='wait')el.style.setProperty('--art','url("./art/'+artwork+'.png")');
+ if(op!=='wait')el.style.setProperty('--art','url("./art/'+artwork+'.svg")');
  if(inline.has(op))el.classList.add('has-inline');
 }
 export function selectedArt(op,value){
@@ -23,7 +23,7 @@ export function selectedArt(op,value){
  if(!prefix)return null;
  const supported={speed:['slow','normal','fast'],random:['top','left','stage','right','bottom'],bump:['top','left','any','right','bottom'],receive:['blue','red','purple','green','magenta','orange'],send:['blue','red','purple','green','magenta','orange'],width:['1','2','3','4','5','6']};
  const key=String(value).split(' ')[0];
- return supported[prefix]?.includes(key)?'picker-art/'+prefix+'-'+key+(prefix==='send'?'.svg':'.png'):null;
+ return supported[prefix]?.includes(key)?'picker-art/'+prefix+'-'+key+'.svg':null;
 }
 export const keyOptions=[
  ['ArrowLeft','⬅'],['ArrowUp','⬆'],['ArrowRight','➡'],
@@ -34,7 +34,7 @@ export function displayValue(op,v) {
  if(['bodycamera','bodyanalyze','bodyfollow','ifhandsign'].includes(op))return '▾';
  if(['camera','analyze','follow','ifexpression'].includes(op))return '▾';
  if(['key','ifkey'].includes(op))return keyOptions.find(([key])=>key.toLowerCase()===String(v).toLowerCase())?.[1]||v;
- if(op==='costume'&&v==='🐻')return 'Tobi';
+ if(op==='costume'&&v==='🐻')return 'Orbit';
  if(op==='scene')return 'Scene '+v;
  if(op==='note'){const n=Number(v);return ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][((n%12)+12)%12]+'('+ (Math.floor(n/12)-1)+')';}
  if(op==='ink')return '';
@@ -47,7 +47,7 @@ export function keyPicker(anchor,current,set) {
  document.body.append(box);
  for(const [key,label] of keyOptions){const b=document.createElement('button');b.type='button';b.textContent=label;b.title=key===' '?'Space':key;
  const art=({'ArrowLeft':'left','ArrowUp':'up','ArrowRight':'right','ArrowDown':'down',' ':'space',a:'a',w:'w',d:'d',s:'s'})[key];
- if(art){const img=new Image();img.src='picker-art/key-'+art+'.png';img.width=26;img.height=26;img.alt='';b.replaceChildren(img);b.setAttribute('aria-label',b.title);}
+ if(art){const img=new Image();img.src='picker-art/key-'+art+'.svg';img.width=26;img.height=26;img.alt='';b.replaceChildren(img);b.setAttribute('aria-label',b.title);}
  b.setAttribute('aria-pressed',key.toLowerCase()===String(current).toLowerCase());
  b.onclick=()=>{box.hidePopover();set(key);};box.append(b);}
  box.setAttribute('popover','auto');box.addEventListener('toggle',()=>{if(!box.matches(':popover-open'))box.remove();});

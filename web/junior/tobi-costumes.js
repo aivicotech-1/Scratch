@@ -1,7 +1,7 @@
-// Tobi artwork from the public PictoBlox GUI bundle. See art/tobi/PROVENANCE.md.
+// Original Orbit robot artwork. Historical exports and paths preserve saved projects.
 export const tobiCostumes = [
- ['standing','Tobi'],['walking-1','Tobi walking 1'],['walking-2','Tobi walking 2'],
- ['walking-3','Tobi walking 3'],['mouth-closed','Tobi mouth closed'],['jump','Tobi Jump']
+ ['standing','Orbit'],['walking-1','Orbit walking 1'],['walking-2','Orbit walking 2'],
+ ['walking-3','Orbit walking 3'],['mouth-closed','Orbit mouth closed'],['jump','Orbit Jump']
 ].map(([builtin,name])=>({builtin,name,icon:'🐻'}));
 export const isTobiPose = value => tobiCostumes.some(c=>c.builtin===value);
 export const tobiImage = pose => isTobiPose(pose)?'./art/tobi/'+pose+'.svg':null;

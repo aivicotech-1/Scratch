@@ -1,0 +1,1217 @@
+[
+  {
+    "name": "Orbit 1",
+    "assetId": "8903399a8978e795f9d155dd0483d87b",
+    "md5ext": "8903399a8978e795f9d155dd0483d87b.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64,
+    "rotationCenterY": 90,
+    "tags": [
+      "fantasy",
+      "robots"
+    ]
+  },
+  {
+    "name": "Orbit 2",
+    "assetId": "08e0538bc6a0f0ee9e7c5e2e4b95672f",
+    "md5ext": "08e0538bc6a0f0ee9e7c5e2e4b95672f.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64,
+    "rotationCenterY": 90,
+    "tags": [
+      "fantasy",
+      "robots"
+    ]
+  },
+  {
+    "name": "Orbit 3",
+    "assetId": "96af09025b850a4c2214d0b5c57587de",
+    "md5ext": "96af09025b850a4c2214d0b5c57587de.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64,
+    "rotationCenterY": 90,
+    "tags": [
+      "fantasy",
+      "robots"
+    ]
+  },
+  {
+    "name": "Orbit 4",
+    "assetId": "e23858e52430117ece7c768725f26b2a",
+    "md5ext": "e23858e52430117ece7c768725f26b2a.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64,
+    "rotationCenterY": 90,
+    "tags": [
+      "fantasy",
+      "robots"
+    ]
+  },
+  {
+    "name": "Orbit 5",
+    "assetId": "ee3b2acdd2e8e79c67de4e2e9e088545",
+    "md5ext": "ee3b2acdd2e8e79c67de4e2e9e088545.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64,
+    "rotationCenterY": 90,
+    "tags": [
+      "fantasy",
+      "robots"
+    ]
+  },
+  {
+    "name": "Orbit 6",
+    "assetId": "b5c401239d8f25181568286174cd7aed",
+    "md5ext": "b5c401239d8f25181568286174cd7aed.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64,
+    "rotationCenterY": 90,
+    "tags": [
+      "fantasy",
+      "robots"
+    ]
+  },
+  {
+    "name": "Elephant Round",
+    "assetId": "97779687938253ec10764ff24f70bbd7",
+    "md5ext": "97779687938253ec10764ff24f70bbd7.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 174,
+    "rotationCenterY": 141,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Elephant Square",
+    "assetId": "93fdc71bdb0b9835f32ff7a09b89b9d3",
+    "md5ext": "93fdc71bdb0b9835f32ff7a09b89b9d3.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 198,
+    "rotationCenterY": 157,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Giraffe Round",
+    "assetId": "cd5997f09983430c62037ef1bba879c5",
+    "md5ext": "cd5997f09983430c62037ef1bba879c5.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 153,
+    "rotationCenterY": 161,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Giraffe Square",
+    "assetId": "ca89d0392a367dea544196aaa7cb1e66",
+    "md5ext": "ca89d0392a367dea544196aaa7cb1e66.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 177,
+    "rotationCenterY": 171,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Hippo Round",
+    "assetId": "4d73c38a730d8a2d7f5ea167e3934493",
+    "md5ext": "4d73c38a730d8a2d7f5ea167e3934493.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 132,
+    "rotationCenterY": 132,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Hippo Square",
+    "assetId": "0324fb67634571a58a59dcea356c9850",
+    "md5ext": "0324fb67634571a58a59dcea356c9850.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 152,
+    "rotationCenterY": 157.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Monkey Round",
+    "assetId": "2e7f696c29aba913b806de3f32145b8c",
+    "md5ext": "2e7f696c29aba913b806de3f32145b8c.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 154,
+    "rotationCenterY": 128.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Monkey Square",
+    "assetId": "bfc1beb9af3a6ee814f8aaa8c7479797",
+    "md5ext": "bfc1beb9af3a6ee814f8aaa8c7479797.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 182,
+    "rotationCenterY": 128,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Panda Round",
+    "assetId": "1f5552649564d374d39e9ae82e8c2f21",
+    "md5ext": "1f5552649564d374d39e9ae82e8c2f21.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 152,
+    "rotationCenterY": 128.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Panda Square",
+    "assetId": "16b87d2c952d4bb7e4c12f95076c5ce8",
+    "md5ext": "16b87d2c952d4bb7e4c12f95076c5ce8.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 182,
+    "rotationCenterY": 151.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Parrot Round",
+    "assetId": "4dd90e284379a8ec2e36c200f7e0502e",
+    "md5ext": "4dd90e284379a8ec2e36c200f7e0502e.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 128.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Parrot Square",
+    "assetId": "df418fd2391ff67ae8e4c9c790a33f3e",
+    "md5ext": "df418fd2391ff67ae8e4c9c790a33f3e.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 128,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Penguin Round",
+    "assetId": "47b2620c707b0fd4d5b0ded114ec3280",
+    "md5ext": "47b2620c707b0fd4d5b0ded114ec3280.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 128.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Penguin Square",
+    "assetId": "500096900ca20419670b2a83ae06db0e",
+    "md5ext": "500096900ca20419670b2a83ae06db0e.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 128,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Pig Round",
+    "assetId": "01b950250f80d882f36597bc45f05ed4",
+    "md5ext": "01b950250f80d882f36597bc45f05ed4.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 144,
+    "rotationCenterY": 128.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Pig Square",
+    "assetId": "ea34f61705c3461f4b0d54517d798ff3",
+    "md5ext": "ea34f61705c3461f4b0d54517d798ff3.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 165.5,
+    "rotationCenterY": 138.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Rabbit Round",
+    "assetId": "e88af91bdace203a95d83d76c2674515",
+    "md5ext": "e88af91bdace203a95d83d76c2674515.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 170.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Rabbit Square",
+    "assetId": "4784118f47d91136d4cba54fee347994",
+    "md5ext": "4784118f47d91136d4cba54fee347994.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 193,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Snake Round",
+    "assetId": "342e03a3bfd355b904c30b09a55728c8",
+    "md5ext": "342e03a3bfd355b904c30b09a55728c8.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 145.5,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Snake Square",
+    "assetId": "2f4b97dfcacad059616e8ca9cfb62421",
+    "md5ext": "2f4b97dfcacad059616e8ca9cfb62421.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 153,
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Mint Explorer 1",
+    "assetId": "a7f2bfc2f2fd273a645dec7b55d69745",
+    "md5ext": "a7f2bfc2f2fd273a645dec7b55d69745.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 46,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Mint Explorer 2",
+    "assetId": "49002f377d8b5b3efd268d863a3319b4",
+    "md5ext": "49002f377d8b5b3efd268d863a3319b4.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 46,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Mint Explorer 3",
+    "assetId": "0d100ffff01378c768919d93c4bb9561",
+    "md5ext": "0d100ffff01378c768919d93c4bb9561.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 34.5,
+    "rotationCenterY": 35.5,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Mint Explorer 4",
+    "assetId": "bbd356b44936e6e10229bccf108707c0",
+    "md5ext": "bbd356b44936e6e10229bccf108707c0.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33.5,
+    "rotationCenterY": 47,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Mint Explorer 5",
+    "assetId": "878f9321a75faf05b98e0f65748c390d",
+    "md5ext": "878f9321a75faf05b98e0f65748c390d.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 256,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Blue Explorer 1",
+    "assetId": "a1e63d5d3741641ce288cea61745d2e2",
+    "md5ext": "a1e63d5d3741641ce288cea61745d2e2.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 46,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Blue Explorer 2",
+    "assetId": "37627fba7ad52b15247a72e643bf1578",
+    "md5ext": "37627fba7ad52b15247a72e643bf1578.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 46,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Blue Explorer 3",
+    "assetId": "9d97a45ab360c85a2a6d954f3021f152",
+    "md5ext": "9d97a45ab360c85a2a6d954f3021f152.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33.5,
+    "rotationCenterY": 36,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Blue Explorer 4",
+    "assetId": "7aa1b07e3dcabee45b5807badee31ace",
+    "md5ext": "7aa1b07e3dcabee45b5807badee31ace.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 47,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Blue Explorer 5",
+    "assetId": "74809798b3b9c7003ed306cedb7b1038",
+    "md5ext": "74809798b3b9c7003ed306cedb7b1038.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 256,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Pink Explorer 1",
+    "assetId": "9fa86b8287cc6c6050ac640baf02e936",
+    "md5ext": "9fa86b8287cc6c6050ac640baf02e936.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 46,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Pink Explorer 2",
+    "assetId": "e49e70261c3f6d4331fa076296d21671",
+    "md5ext": "e49e70261c3f6d4331fa076296d21671.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 46,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Pink Explorer 3",
+    "assetId": "17718aa5ae57b25f0f4445e7ead75fe5",
+    "md5ext": "17718aa5ae57b25f0f4445e7ead75fe5.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 34.5,
+    "rotationCenterY": 35.5,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Pink Explorer 4",
+    "assetId": "861fa2c95748d1c2776ba637a22dbcfe",
+    "md5ext": "861fa2c95748d1c2776ba637a22dbcfe.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33.5,
+    "rotationCenterY": 47,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Pink Explorer 5",
+    "assetId": "be2bab02104534dbc16fa01244701e93",
+    "md5ext": "be2bab02104534dbc16fa01244701e93.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 128,
+    "rotationCenterY": 256,
+    "tags": [
+      "fantasy",
+      "people"
+    ]
+  },
+  {
+    "name": "Fish Swim1",
+    "assetId": "495aba89a6d131bbd2f44a6e5891b6ee",
+    "md5ext": "495aba89a6d131bbd2f44a6e5891b6ee.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 33,
+    "rotationCenterY": 21,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Fish Swim2",
+    "assetId": "6fbbe0a805c39047252b07c4bd5f893a",
+    "md5ext": "6fbbe0a805c39047252b07c4bd5f893a.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 31,
+    "rotationCenterY": 21.5,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Fly Fly1",
+    "assetId": "d33d4c559edc4c94b3ee22878d2f9831",
+    "md5ext": "d33d4c559edc4c94b3ee22878d2f9831.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 36,
+    "rotationCenterY": 18,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Fly Fly2",
+    "assetId": "2c5fc3812336a18870dc21ec6a062826",
+    "md5ext": "2c5fc3812336a18870dc21ec6a062826.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 37.5,
+    "rotationCenterY": 15.5,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Slime Walk1",
+    "assetId": "c76d916b901820c7e75859072435dddd",
+    "md5ext": "c76d916b901820c7e75859072435dddd.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 25,
+    "rotationCenterY": 14,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Slime Walk2",
+    "assetId": "caa5ac12c6de23b11e3b22d6c8ba3998",
+    "md5ext": "caa5ac12c6de23b11e3b22d6c8ba3998.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 25.5,
+    "rotationCenterY": 13,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Snail Walk1",
+    "assetId": "e506ca448b5dee141ebf52bb57ef9170",
+    "md5ext": "e506ca448b5dee141ebf52bb57ef9170.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 27,
+    "rotationCenterY": 15.5,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Snail Walk2",
+    "assetId": "2fdbd207e0729d2c7e930d8a8715a5d3",
+    "md5ext": "2fdbd207e0729d2c7e930d8a8715a5d3.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 28.5,
+    "rotationCenterY": 15.5,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Snail Shell",
+    "assetId": "73c85cdf19b9c22f68d1be32240f6b7f",
+    "md5ext": "73c85cdf19b9c22f68d1be32240f6b7f.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 22,
+    "rotationCenterY": 15,
+    "tags": [
+      "animals",
+      "fantasy"
+    ]
+  },
+  {
+    "name": "Bomb",
+    "assetId": "39b476d367b156f159969989d5ae5459",
+    "md5ext": "39b476d367b156f159969989d5ae5459.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Bush",
+    "assetId": "a51abdc71b4adbd7601c3a525d6a14d8",
+    "md5ext": "a51abdc71b4adbd7601c3a525d6a14d8.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Button Blue",
+    "assetId": "9e79a52fe5fabb2ff9f9219baeef3d3c",
+    "md5ext": "9e79a52fe5fabb2ff9f9219baeef3d3c.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Button Green",
+    "assetId": "018dd92a4cebccdaf9f073d168d1633c",
+    "md5ext": "018dd92a4cebccdaf9f073d168d1633c.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Button Red",
+    "assetId": "279d8ab72c804e07e00c7bb0765299c7",
+    "md5ext": "279d8ab72c804e07e00c7bb0765299c7.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Button Yellow",
+    "assetId": "b5dc62342963aa5034a7198bda75db44",
+    "md5ext": "b5dc62342963aa5034a7198bda75db44.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Cactus",
+    "assetId": "55d1b6621d2259dbde6cf211dd5f44af",
+    "md5ext": "55d1b6621d2259dbde6cf211dd5f44af.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Chain",
+    "assetId": "b07bcf9dcfe7337b52e5fe4000a61c60",
+    "md5ext": "b07bcf9dcfe7337b52e5fe4000a61c60.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Cloud1",
+    "assetId": "ba4741b2efa99aa930645e7253f2d2d3",
+    "md5ext": "ba4741b2efa99aa930645e7253f2d2d3.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64,
+    "rotationCenterY": 35.5,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Cloud2",
+    "assetId": "7c7c955dc3ac4016a4e85e97b0958760",
+    "md5ext": "7c7c955dc3ac4016a4e85e97b0958760.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64.5,
+    "rotationCenterY": 35.5,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Cloud3",
+    "assetId": "c093e8141050a0d6fa08b86ab25bbbf5",
+    "md5ext": "c093e8141050a0d6fa08b86ab25bbbf5.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 64.5,
+    "rotationCenterY": 35.5,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Coin Bronze",
+    "assetId": "bf109ec8e6cb40bcc91aaf72c6cb8063",
+    "md5ext": "bf109ec8e6cb40bcc91aaf72c6cb8063.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Coin Gold",
+    "assetId": "44c8cfa2e96bf19c51d596b8737fcf23",
+    "md5ext": "44c8cfa2e96bf19c51d596b8737fcf23.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Coin Silver",
+    "assetId": "7fd55d9fdfd360360edcff6be3b707e7",
+    "md5ext": "7fd55d9fdfd360360edcff6be3b707e7.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Fireball",
+    "assetId": "83f66bb63e82c482080664421f0701cd",
+    "md5ext": "83f66bb63e82c482080664421f0701cd.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Blue",
+    "assetId": "e37261fbc3fde7dcfd19f0f0849d76c1",
+    "md5ext": "e37261fbc3fde7dcfd19f0f0849d76c1.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Blue2",
+    "assetId": "52c24a277fee8fa58581a121a74712c8",
+    "md5ext": "52c24a277fee8fa58581a121a74712c8.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Green",
+    "assetId": "76aa183c5ecaa6cc28393cb964c1e00e",
+    "md5ext": "76aa183c5ecaa6cc28393cb964c1e00e.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Green2",
+    "assetId": "3bde384fadee9c3df022942ff8ac60ac",
+    "md5ext": "3bde384fadee9c3df022942ff8ac60ac.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Red",
+    "assetId": "d85604bf13c9d7572da49b241f666e85",
+    "md5ext": "d85604bf13c9d7572da49b241f666e85.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Red2",
+    "assetId": "9d2775fd37228e1151cfb488235daa24",
+    "md5ext": "9d2775fd37228e1151cfb488235daa24.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Yellow",
+    "assetId": "de55f18bdffc40c9a8be77e6301c4f18",
+    "md5ext": "de55f18bdffc40c9a8be77e6301c4f18.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Flag Yellow2",
+    "assetId": "3b309e81c604029211943f140ac66f61",
+    "md5ext": "3b309e81c604029211943f140ac66f61.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Gem Blue",
+    "assetId": "91dc7ddda21b45f20dd87b2a35174c87",
+    "md5ext": "91dc7ddda21b45f20dd87b2a35174c87.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Gem Green",
+    "assetId": "d0a78d012ff304c4429e7a6de56e434c",
+    "md5ext": "d0a78d012ff304c4429e7a6de56e434c.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Gem Red",
+    "assetId": "83b26c53468dad6da4495682a4011cf1",
+    "md5ext": "83b26c53468dad6da4495682a4011cf1.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Gem Yellow",
+    "assetId": "06949fd89183739bbfd8b034cbff8616",
+    "md5ext": "06949fd89183739bbfd8b034cbff8616.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Key Blue",
+    "assetId": "a1f5b65aa5c68440757d917c8158bbaa",
+    "md5ext": "a1f5b65aa5c68440757d917c8158bbaa.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Key Green",
+    "assetId": "bfdf5b5f4519cce9aca63668ba2a7d66",
+    "md5ext": "bfdf5b5f4519cce9aca63668ba2a7d66.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Key Red",
+    "assetId": "ec96f69662cd9ad13e000feef76bbe10",
+    "md5ext": "ec96f69662cd9ad13e000feef76bbe10.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Key Yellow",
+    "assetId": "a1da3c50c67992979267b3506236eb58",
+    "md5ext": "a1da3c50c67992979267b3506236eb58.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Mushroom Brown",
+    "assetId": "9f4c205a854a1e8de5837e9504342454",
+    "md5ext": "9f4c205a854a1e8de5837e9504342454.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Mushroom Red",
+    "assetId": "6b43a096d915a974092261a1ae931edb",
+    "md5ext": "6b43a096d915a974092261a1ae931edb.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Plant",
+    "assetId": "d7508a22436c96ac12d99949e063676d",
+    "md5ext": "d7508a22436c96ac12d99949e063676d.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Plant Purple",
+    "assetId": "bd450b4a90dabc5d0089e5b445bbd518",
+    "md5ext": "bd450b4a90dabc5d0089e5b445bbd518.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Rock",
+    "assetId": "15461762f744fe3db233e44f2e03d11a",
+    "md5ext": "15461762f744fe3db233e44f2e03d11a.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Snowhill",
+    "assetId": "428ce4804e9ce202cf7f21c8f0bdbf2e",
+    "md5ext": "428ce4804e9ce202cf7f21c8f0bdbf2e.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Spikes",
+    "assetId": "fc0cfe66426c52c904767a2384a4d1b3",
+    "md5ext": "fc0cfe66426c52c904767a2384a4d1b3.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Springboard Down",
+    "assetId": "5943fcc2bd8ffb5592f2d6c8e8a37065",
+    "md5ext": "5943fcc2bd8ffb5592f2d6c8e8a37065.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Springboard Up",
+    "assetId": "0b9e83aedc1d3938e637debba351f331",
+    "md5ext": "0b9e83aedc1d3938e637debba351f331.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Star",
+    "assetId": "b6ebf415d9782e61c47f52252e9fcc29",
+    "md5ext": "b6ebf415d9782e61c47f52252e9fcc29.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Switch Left",
+    "assetId": "560fca63d35af586ba2e3a1571b68b0b",
+    "md5ext": "560fca63d35af586ba2e3a1571b68b0b.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Switch Mid",
+    "assetId": "bc84832e0b0bb80ae2373531e81b5607",
+    "md5ext": "bc84832e0b0bb80ae2373531e81b5607.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Switch Right",
+    "assetId": "4626bf1c0a27c35e519bb18fc5842b94",
+    "md5ext": "4626bf1c0a27c35e519bb18fc5842b94.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  },
+  {
+    "name": "Weight",
+    "assetId": "be10eb085962fcaffbd5a91d724d02ba",
+    "md5ext": "be10eb085962fcaffbd5a91d724d02ba.png",
+    "dataFormat": "png",
+    "bitmapResolution": 1,
+    "rotationCenterX": 35,
+    "rotationCenterY": 35,
+    "tags": [
+      "things",
+      "games"
+    ]
+  }
+]

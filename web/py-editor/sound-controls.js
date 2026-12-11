@@ -1,10 +1,10 @@
-/* Recorded library samples, shared with the existing Junior sound catalogue. */
+/* Real CC0 library recordings, project audio playback and uploads. */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id),cache=new Map(),playing=new Set();let epoch=0;
   const oldPlay=window.playS,oldStop=window.stopSnd;
   const legacy=[['Meow',[600,900,500],.5,'sawtooth'],['Pop',[800,200],.12,'sine'],['Chirp',[1200,1800],.2,'square'],['Drum',[150,50],.3,'triangle'],['Laser',[1500,200],.25,'sawtooth']];
-  window.OrbitSoundMigration=sounds=>sounds.length===5&&sounds.every((s,i)=>!s.url&&s.n===legacy[i][0]&&JSON.stringify(s.f)===JSON.stringify(legacy[i][1])&&s.d===legacy[i][2]&&s.w===legacy[i][3])?[{...OrbitStarterSound}]:sounds;
+  window.OrbitSoundMigration=sounds=>sounds.length===5&&sounds.every((s,i)=>!s.url&&s.n===legacy[i][0]&&JSON.stringify(s.f)===JSON.stringify(legacy[i][1])&&s.d===legacy[i][2]&&s.w===legacy[i][3])?[]:sounds;
   SND=OrbitSoundMigration(SND);
   const catalog=()=>import('../junior/library-catalog.js').then(m=>m.library.sounds);
   function notice(message){const el=$('sm');if(el)el.textContent=message;else window.StudioPython?.notify(message,'error');}
@@ -17,13 +17,13 @@
     return pending;
   }
   function dataURL(bytes){let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return 'data:audio/wav;base64,'+btoa(s);}
-  async function librarySound(item){const response=await fetch('../library-assets/'+item.asset);if(!response.ok)throw Error('Sound sample unavailable: '+item.name);return {n:item.name,url:dataURL(new Uint8Array(await response.arrayBuffer()))};}
+  async function librarySound(item){const response=await fetch('../library-assets/'+item.asset);if(!response.ok)throw Error('Sound sample unavailable: '+item.name);if(!/^[a-f0-9]{32}\.wav$/.test(item.asset))throw Error('Invalid library sound');return {n:item.name,url:'/library-assets/'+item.asset};}
   window.playS=async (name,sounds=SND,strict=false)=>{
     const token=epoch;
     try {
       // Create/resume the context during the initiating click before loading audio.
       const ctx=await context();let sound=sounds.find(s=>s.n===name);
-      if(!sound){const entry=(await catalog()).find(s=>s.name===(name==='Laser'?'Laser1':name));if(entry)sound=await librarySound(entry);}
+      if(!sound){const entry=(await catalog()).find(s=>s.name===name);if(entry)sound=await librarySound(entry);}
       if(!sound)throw Error('Sound not found: '+name);
       if(!sound.url)return oldPlay(name); // Preserve deliberately authored synthesized sounds.
       const audio=await buffer(sound);if(token!==epoch)return;
@@ -48,13 +48,13 @@
       button(row,'Play',()=>{stopSnd();playS(sound.n);}).setAttribute('aria-label','Play '+sound.n);
       button(row,'Delete',()=>{stopSnd();sDel.push([i,SND.splice(i,1)[0]]);sRe=[];showSounds();queueAutosave();}).setAttribute('aria-label','Delete '+sound.n);list.append(row);
     });
-    if(!SND.length){const empty=document.createElement('p');empty.textContent='Choose, upload or record a sound to get started.';list.append(empty);}
+    if(!SND.length){const empty=document.createElement('p');empty.textContent='Choose a Sound, upload a file or record your own sound to get started.';list.append(empty);}
     const settings=document.createElement('div');settings.className='orbit-sound-settings';panel.append(settings);
     for(const [label,id,value,min,max]of [['Volume','svol',vol*100,0,100],['Pitch','spit',pitch*100,50,200]]){
       const wrap=document.createElement('label');wrap.textContent=label+' ';const input=document.createElement('input');input.id=id;input.type='range';input.min=min;input.max=max;input.value=Math.round(value);wrap.append(input);const output=document.createElement('output');output.textContent=input.value+'%';wrap.append(output);
       input.addEventListener('input',()=>{output.textContent=input.value+'%';if(id==='svol'){vol=Number(input.value)/100;for(const p of playing)p.gain.gain.value=vol;}else{pitch=Number(input.value)/100;for(const p of playing)p.source.playbackRate.value=pitch;}});settings.append(wrap);
     }
-    const status=document.createElement('p');status.id='sm';status.setAttribute('role','status');status.textContent='Library sounds use their original recordings. Recording needs microphone permission.';panel.append(status);
+    const status=document.createElement('p');status.id='sm';status.setAttribute('role','status');status.textContent='Choose real birds, animals, water and everyday recordings from the sound library.';panel.append(status);
   };
   const upload=document.createElement('input');upload.type='file';upload.accept='audio/*,.wav,.mp3,.ogg,.webm';upload.hidden=true;document.body.append(upload);
   upload.onchange=async()=>{const file=upload.files[0];try{if(!file)return;if(file.size>8000000)throw Error('Use a sound file smaller than 8 MB.');const url=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});const sound={n:file.name.replace(/\.[^.]+$/,''),url};await buffer(sound);addSound(sound);}catch(e){notice(e.message);}finally{upload.value='';}};
@@ -86,11 +86,12 @@
       const q=search.value.trim().toLowerCase();
       const matches=sounds.filter(s=>(!category.value||normalizedTags(s).includes(category.value))&&
         (!q||[s.name,...s.tags].join(' ').toLowerCase().includes(q)));
-      status.textContent=matches.length?matches.length+' sounds':'No sounds found. Try another search or category.';
+      status.textContent=!sounds.length?'Bundled sounds are unavailable for now. Close this library to upload or record your own sound.':matches.length?matches.length+' sounds':'No sounds found. Try another search or category.';
       for(const item of matches){
         const card=document.createElement('div');card.dataset.soundName=item.name;
         card.innerHTML='<svg class="orbit-sound-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 32V12l20-5v20M20 18l20-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><ellipse cx="14" cy="34" rx="7" ry="5" fill="currentColor"/><ellipse cx="34" cy="29" rx="7" ry="5" fill="currentColor"/></svg>';
         const label=document.createElement('strong');label.textContent=item.name;card.append(label);
+        const info=document.createElement('small');info.textContent=(item.duration||0).toFixed(1)+' s · '+(item.category||'Sound');card.append(info);
         const actions=document.createElement('div');actions.className='orbit-sound-card-actions';card.append(actions);
         const preview=button(actions,'Preview',async()=>{
           if(previewButton===preview){stopPreview();status.textContent='Preview stopped.';return;}
@@ -124,11 +125,14 @@
     }
     async function load(){
       retry.hidden=true;status.textContent='Loading sounds…';
-      try{sounds=await catalog();if(el.open)draw();}
+      try{sounds=await catalog();
+        const previous=category.value,available=[...new Set(sounds.flatMap(normalizedTags))].sort();category.replaceChildren(new Option('All',''));
+        for(const tag of available)category.add(new Option(tag==='8-bit'?'8-bit':tag[0].toUpperCase()+tag.slice(1),tag));
+        category.value=available.includes(previous)?previous:'';if(el.open)draw();}
       catch(error){if(el.open){status.textContent='Could not load sound library: '+error.message;retry.hidden=false;}}
     }
     search.oninput=category.onchange=draw;retry.onclick=load;
     document.body.append(el);el.showModal();search.focus();load();
   }
-  window.OrbitSounds={buffer,get playing(){return playing.size;}};
+  window.OrbitSounds={choose:chooseSound,buffer,get playing(){return playing.size;}};
 })();

@@ -1,10 +1,5 @@
-# Junior hand-control artwork
+# Original Blocks Orbit artwork
 
-The SVG menu icons are PictoBlox artwork downloaded on 2026-11-16 from
-`https://pictobloxonline-e872.kxcdn.com/static/blocks-media/icons/<filename>.svg`.
-Names were retained. `guess-sign.svg` is the Guess finger sign field image from
-the public GUI bundle `gui.59981a73c962f6bc06f5.js`, extension module 1630.
+Generated from original SVG geometry in scripts/generate-orbit-art.cjs on 11 December 2026. No PictoBlox image bytes or traced paths are used. Distributed under the repository AGPL-3.0-only license.
 
-These assets implement the user's requested reference icons. PictoBlox's media
-rights remain separate from Scratch, MediaPipe, and Blocks Orbit code licensing.
-No separate redistribution license was supplied with these SVGs.
+Hardware names identify supported devices; schematic illustrations do not imply manufacturer endorsement. Historical filenames are retained for saved-project compatibility. The art/tobi paths now contain Orbit, the Blocks Orbit robot mascot.

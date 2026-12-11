@@ -11,7 +11,7 @@ const {chromium} = require(path.join(root, 'scratch-editor/node_modules/playwrig
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://localhost:8601/#python');
     const frame = page.frameLocator('iframe[title="Blocks Orbit Python Editor"]');
-    if(!(await frame.locator('#pf-packages').isVisible()))await frame.locator('#orbit-tools-toggle').click();await frame.locator('#pf-packages').click();
+    await frame.locator('#orbit-tools-toggle').waitFor();if(!(await frame.locator('#pf-packages').isVisible()))await frame.locator('#orbit-tools-toggle').click();await frame.locator('#pf-packages').click();
     await frame.locator('#tools-package-name').fill('numpy');
     await frame.locator('#tools-install').click();
     await frame.locator('#tools-status').filter({hasText:'numpy installed.'}).waitFor({timeout:180000});

@@ -10,6 +10,7 @@
   const defaultScene=capture();defaultScene.sprites=defaultScene.sprites.slice(0,1);defaultScene.sprites[0].blocks=[];defaultScene.activeSprite=0;
   function restore(raw){
     const scene=StudioSceneModel.normalize(raw);
+    window.OrbitLibraryAudio?.compactScene(scene);
     if(window.OrbitSoundMigration)scene.sounds=OrbitSoundMigration(scene.sounds);
     // Upgrade only the original six-emoji starter; retain identifiers used by saved scripts.
     const oldNames=['Cat','Cat walking 1','Cat walking 2','Cat walking 3','Cat mouth','Cat jump'];

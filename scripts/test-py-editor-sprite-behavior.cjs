@@ -4,27 +4,27 @@ const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'
  const p=await b.newPage({viewport:{width:1354,height:800}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('http://localhost:8601/py-editor/index.html?editor=python');await p.waitForFunction(()=>window.OrbitSpriteRuntime);
  const run=async(code,name='behavior.py')=>{await p.evaluate(({code,name})=>{StudioPython.writeFile(name,code);document.getElementById('pt-clear').click();document.getElementById('pt-run').click();},{code,name});await p.waitForFunction(()=>!StudioPython.isBusy(),null,{timeout:90000});const out=await p.locator('#pt-output').innerText();assert(!/Traceback|Event error/.test(out),out);return out;};
- console.log(await run("sprite=Sprite('Tobi')\nsprite.gotoxy(0,0)\nsprite.setsize(100)\nsprite.setrotationstyle('all around')\nsprite.setdirection(90)\nprint('READY')"));
+ console.log(await run("sprite=Sprite('Orbit')\nsprite.gotoxy(0,0)\nsprite.setsize(100)\nsprite.setrotationstyle('all around')\nsprite.setdirection(90)\nprint('READY')"));
  const base=await p.evaluate(async()=>{await OrbitSpriteRuntime.draw(SP[0]);return SP[0]._canvas.toDataURL();});
  for(const effect of ['color','brightness','ghost','fisheye','whirl','pixelate','mosaic']){
-  await run("sprite=Sprite('Tobi')\nsprite.cleareffects()\nsprite.seteffect('"+effect+"',60)\nprint('EFFECT')");
+  await run("sprite=Sprite('Orbit')\nsprite.cleareffects()\nsprite.seteffect('"+effect+"',60)\nprint('EFFECT')");
   const data=await p.evaluate(async()=>{await OrbitSpriteRuntime.draw(SP[0]);return SP[0]._canvas.toDataURL();});assert.notEqual(data,base,effect+' must alter rendered pixels');
  }
- await run("sprite=Sprite('Tobi')\nsprite.cleareffects()\nsprite.changeeffect('ghost',20)\nsprite.changeeffect('ghost',-20)\nprint('CLEAR')");
+ await run("sprite=Sprite('Orbit')\nsprite.cleareffects()\nsprite.changeeffect('ghost',20)\nsprite.changeeffect('ghost',-20)\nprint('CLEAR')");
  assert.equal(await p.evaluate(async()=>{await OrbitSpriteRuntime.draw(SP[0]);return SP[0]._canvas.toDataURL();}),base);
  console.log('PASS: all seven effects change pixels; change/clear restores original artwork');
- console.log(await run("sprite=Sprite('Tobi')\nclone=sprite.createclone()\nclone.gotoxy(80,30)\nclone.setsize(50)\nclone.switchcostume(2)\nassert sprite.x()==0\nassert clone.x()==80\nassert clone.deleteclone()\nassert not sprite.deleteclone()\nprint('CLONE PASS')"));
+ console.log(await run("sprite=Sprite('Orbit')\nclone=sprite.createclone()\nclone.gotoxy(80,30)\nclone.setsize(50)\nclone.switchcostume(2)\nassert sprite.x()==0\nassert clone.x()==80\nassert clone.deleteclone()\nassert not sprite.deleteclone()\nprint('CLONE PASS')"));
  assert.equal(await p.evaluate(()=>OrbitSpriteRuntime.clones.size),0);
- await run("sprite=Sprite('Tobi')\n@event.whenstartasclone()\ndef born():\n    sprite.move(25)\n    sprite.say('Clone started')\n    sprite.deleteclone()\n    print('SHOULD NOT RUN')\nsprite.createclone()\nprint('CLONE EVENT')");
+ await run("sprite=Sprite('Orbit')\n@event.whenstartasclone()\ndef born():\n    sprite.move(25)\n    sprite.say('Clone started')\n    sprite.deleteclone()\n    print('SHOULD NOT RUN')\nsprite.createclone()\nprint('CLONE EVENT')");
  assert.equal(await p.evaluate(()=>OrbitSpriteRuntime.clones.size),0);assert(!(await p.locator('#pt-output').innerText()).includes('SHOULD NOT RUN'));
  console.log('PASS: independent clone state, clone-start context, delete ends clone callback');
- await run("sprite=Sprite('Tobi')\nsprite.gotoxy(0,0)\nsprite.setdirection(90)\n@event.whenbroadcastreceived('step')\ndef step():\n    sprite.move(5)\nclone=sprite.createclone()\nevent.broadcastandwait('step')\nassert sprite.x()==5\nassert clone.x()==5\nclone.deleteclone()\nprint('CLONE BROADCAST PASS')");
- await run("sprite=Sprite('Tobi')\nimport time\n@event.whenbroadcastreceived('hello')\ndef receive():\n    time.sleep(.02)\n    sprite.say('Received')\n    print('RECEIVED')\n@event.whenkeypressed('space')\ndef key():\n    sprite.changex(10)\n    print('KEY')\n@event.whenthisspriteclicked()\ndef click():\n    print('CLICK')\n@event.whenbackdropswitchesto('Backdrop1')\ndef scene():\n    print('SCENE')\n@event.whenflagclicked()\ndef flag():\n    print('FLAG')\nevent.broadcastandwait('hello')\nprint('WAITED')");
+ await run("sprite=Sprite('Orbit')\nsprite.gotoxy(0,0)\nsprite.setdirection(90)\n@event.whenbroadcastreceived('step')\ndef step():\n    sprite.move(5)\nclone=sprite.createclone()\nevent.broadcastandwait('step')\nassert sprite.x()==5\nassert clone.x()==5\nclone.deleteclone()\nprint('CLONE BROADCAST PASS')");
+ await run("sprite=Sprite('Orbit')\nimport time\n@event.whenbroadcastreceived('hello')\ndef receive():\n    time.sleep(.02)\n    sprite.say('Received')\n    print('RECEIVED')\n@event.whenkeypressed('space')\ndef key():\n    sprite.changex(10)\n    print('KEY')\n@event.whenthisspriteclicked()\ndef click():\n    print('CLICK')\n@event.whenbackdropswitchesto('Backdrop1')\ndef scene():\n    print('SCENE')\n@event.whenflagclicked()\ndef flag():\n    print('FLAG')\nevent.broadcastandwait('hello')\nprint('WAITED')");
  let out=await p.locator('#pt-output').innerText();assert(out.indexOf('RECEIVED')<out.indexOf('WAITED'));assert(out.includes('FLAG'));
  await p.locator('#stage').click({position:{x:10,y:10}});await p.keyboard.press('Space');await p.waitForFunction(()=>document.getElementById('pt-output').textContent.includes('KEY'));
  await p.locator('#stage .sprite').first().click();await p.waitForFunction(()=>document.getElementById('pt-output').textContent.includes('CLICK'));
  await run("event.broadcastandwait('hello')\nprint('SECOND FILE')",'broadcast.py');assert((await p.locator('#pt-output').innerText()).includes('RECEIVED'));
- await run("sprite=Sprite('Tobi')\nsprite.switchbackdrop('Backdrop1')\nimport time\ntime.sleep(.1)",'switch.py');assert((await p.locator('#pt-output').innerText()).includes('SCENE'));
+ await run("sprite=Sprite('Orbit')\nsprite.switchbackdrop('Backdrop1')\nimport time\ntime.sleep(.1)",'switch.py');assert((await p.locator('#pt-output').innerText()).includes('SCENE'));
  assert(await p.locator('#pt-stop').isEnabled());await p.locator('#pt-stop').click();
  console.log('PASS: broadcast/wait, key, click, backdrop and flag callbacks; cross-file listeners; Stop enabled');
  // Identical bounding boxes with non-overlapping opaque halves must not collide.

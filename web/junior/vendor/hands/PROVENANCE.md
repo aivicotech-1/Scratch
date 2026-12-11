@@ -9,19 +9,11 @@
 - Hand Landmarker (float16, revision 1):
   https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
   Official model documentation: https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker
-- `sign-model.json` and `model.weights.bin`: PictoBlox's public Junior hand-sign
-  classifier, obtained 2026-11-16 from
-  https://pictobloxonline-e872.kxcdn.com/static/models/handSignDetection/model.json
-  and the weight path in that manifest. The filename `model.json` was changed
-  locally to `sign-model.json`; contents were preserved. Labels, in output order:
-  `1, 2, 3, 4, 5, Up, Down, Left, Right, Ok, U, L`.
 
-The sign weights are a third-party PictoBlox asset, not covered by MediaPipe's
-Apache license or Blocks Orbit's code license. No separate redistribution
-license was supplied with the model; its public availability is not a license.
+Junior gesture recognition uses original geometric rules in `../../hand-signs.js`. No PictoBlox sign model or weights are bundled or loaded. Rule-match scores are not calibrated probabilities. Twelve configured signs remain available; unknown or ambiguous poses do not match a condition. Real-camera robustness across users and conditions requires separate validation.
 
-TensorFlow inference uses the already-pinned face-api 1.6.7 runtime in the sibling
-`face-api` directory; face weights are not loaded for hand-only projects.
-Everything is served locally by Blocks Orbit. Webcam frames are never uploaded.
-Landmarks use MediaPipe's current Hand Landmarker, while the reference uses its
-TensorFlow.js MediaPipeHands implementation; prediction accuracy may differ.
+The MediaPipe landmark runtime and Google model remain unchanged. Camera images are processed locally.
+
+### License evidence update — 11 December 2026
+
+Exact files, sources, publisher model-license evidence and runtime notices are indexed in `web/ml-licenses/inventory.json` and the shared Credits page. Runtime licenses and model-weight licenses are recorded separately. No model weights or prediction code were modified.

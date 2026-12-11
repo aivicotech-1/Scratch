@@ -27,6 +27,7 @@ async function readLoop(){
  finally{if(!closing&&port)queueMicrotask(()=>disconnect().catch(e=>report(e.message+'\n')));}
 }
 async function connect(baudRate=9600){
+ if(window.OrbitPythonRobots){const {connection}=await OrbitPythonRobots.initialize();if(connection.state.phase!=='disconnected')throw Error('Disconnect the board before connecting the text serial monitor.');}
  if(port||connecting)throw Error('Disconnect the current serial port first.');
  if(!navigator.serial)throw Error('USB serial requires Chrome or Edge on HTTPS or localhost.');
  const value=Number(baudRate);if(!Number.isInteger(value)||value<300||value>2000000)throw Error('Choose a valid baud rate.');

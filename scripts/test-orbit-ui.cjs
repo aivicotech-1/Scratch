@@ -15,7 +15,7 @@ const root = path.resolve(__dirname, '..');
     page.on('dialog', dialog => dialog.dismiss());
     const checks = [];
     try {
-        await page.goto(process.env.SCRATCH_TEST_URL || 'http://localhost:8601');
+        await page.goto(process.env.SCRATCH_TEST_URL || 'http://localhost:8601/#blocks');
         await page.locator('.blocklyToolboxCategory').filter({hasText: /^Motion$/}).click({timeout: 120000});
         await page.locator('.blocklyFlyout .blocklyBlockCanvas .blocklyDraggable').first().waitFor({state: 'visible'});
         assert.equal(await page.title(), 'Blocks Orbit');
@@ -51,7 +51,7 @@ const root = path.resolve(__dirname, '..');
         await page.getByRole('tab').filter({hasText: 'Code'}).click();
         checks.push('Fullscreen round trip and costume editor preserve their controls');
         await page.getByRole('button', {name: 'Choose a Sprite', exact: true}).first().click();
-        await page.getByText('Abby', {exact: true}).waitFor({state: 'visible'});
+        await page.getByText("Elephant", {exact: true}).waitFor({state: 'visible'});
         await page.waitForFunction(() => { const images = [...document.querySelectorAll('[class*="library-item_library-item_"] img')].slice(0, 16); return images.length >= 16 && images.every(img => img.complete && img.naturalWidth > 0); });
         await page.screenshot({path: path.join(root, 'research/validation/blocks-orbit-library.png')});
         checks.push('Sprite library remains available with the new modal styling');

@@ -1,0 +1,12 @@
+Natural sound collection — Blocks Orbit
+
+All 28 source recordings are by Joseph SARDIN / BigSoundBank.
+License: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+Publisher license: https://bigsoundbank.com/licenses.html
+
+Each download page explicitly labels the recording CC0 (public domain).
+Per-recording links, original/download hashes and processing details: ../natural-sources.json
+
+The recordings were excerpted, downmixed to mono, resampled to 44100 Hz, level-adjusted and given short fades. They were not synthesized.
+Previously removed audio, instrument samples and personal/ML recordings are not inputs.

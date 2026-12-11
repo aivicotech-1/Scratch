@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),path=require('node:path');
 const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..'),{chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'));
 (async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
  const page=await browser.newPage({viewport:{width:487,height:579}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/junior/studio.js',async route=>{const response=await route.fetch();await route.fulfill({response,body:await response.text()+`\nexport const auditStage=()=>({actors:copy(actors.filter(a=>a.name==='Tobi')),project:copy({...project,scenes:project.scenes.map(s=>({...s,sprites:s.sprites.filter(a=>a.name==='Tobi')}))}),history:history.length});`});});
+ await page.route('**/junior/studio.js',async route=>{const response=await route.fetch();await route.fulfill({response,body:await response.text()+`\nexport const auditStage=()=>({actors:copy(actors.filter(a=>a.name==='Orbit')),project:copy({...project,scenes:project.scenes.map(s=>({...s,sprites:s.sprites.filter(a=>a.name==='Orbit')}))}),history:history.length});`});});
  await page.goto('http://localhost:8601/#junior');const frame=page.frameLocator('iframe');await frame.locator('#stage').waitFor();
  const editor=page.frames().find(f=>f.url().includes('/junior/index.html'));
  await editor.evaluate(async()=>window.auditStage=(await import('./studio.js')).auditStage);
@@ -16,7 +16,7 @@ const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..'),{chromium}=
  await choose('Quarky');assert.deepEqual(await robotNames(),['Quarky','Quarky LED']);
  await choose('Wizbot');assert.deepEqual(await robotNames(),['Wizbot']);
  await choose('Quarky');assert.deepEqual(await robotNames(),['Quarky','Quarky LED']);
- await choose('No board');await frame.locator('#sprites').getByRole('button',{name:'Tobi',exact:true}).click();assert.deepEqual(await robotNames(),[]);assert.equal(await editor.evaluate(()=>localStorage.getItem('orbit.junior.board.v1')),null);
+ await choose('No board');await frame.locator('#sprites').getByRole('button',{name:'Orbit',exact:true}).click();assert.deepEqual(await robotNames(),[]);assert.equal(await editor.evaluate(()=>localStorage.getItem('orbit.junior.board.v1')),null);
  assert.equal(await frame.locator('#scripts .robot-piece').count(),2,'Changing boards must preserve saved scripts');
  assert.equal(await frame.locator('#cats').getByRole('button',{name:'Face detection',exact:true}).count(),1);
  await stage.scrollIntoViewIfNeeded();await frame.locator('#paperAvatar img').evaluate(img=>img.decode());
@@ -37,6 +37,6 @@ const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..'),{chromium}=
  await choose('Quarky');assert.equal(await editor.evaluate(()=>localStorage.getItem('orbit.junior.board.v1')),null,'Selection is session-only');
  // Simulate an old installation with a remembered board before reopening.
  await editor.evaluate(()=>localStorage.setItem('orbit.junior.board.v1','wizbot'));
- await page.reload();await frame.locator('#sprites').getByRole('button',{name:'Tobi',exact:true}).click();await frame.locator('#scripts .robot-piece').nth(1).waitFor();assert.deepEqual(await robotNames(),[],'Reopening clears both current and legacy board selection');assert.equal(await frame.locator('#scripts .robot-piece').count(),2);
+ await page.reload();await frame.locator('#sprites').getByRole('button',{name:'Orbit',exact:true}).click();await frame.locator('#scripts .robot-piece').nth(1).waitFor();assert.deepEqual(await robotNames(),[],'Reopening clears both current and legacy board selection');assert.equal(await frame.locator('#scripts .robot-piece').count(),2);
  assert.deepEqual(errors,[]);console.log('PASS: embedded narrow-layout live dragging before release, grab offset, exact drop persistence, undo/redo, Escape/pointer cancellation, tap events; no-board/import gating, board switching, independent face extension and saved scripts preserved.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

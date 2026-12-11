@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="29" viewBox="0 0 28 29" fill="none">
-  <path d="M23.56 23.17C23.56 18.7 21.78 14.42 18.63 11.26C15.47 8.1 11.19 6.33 6.72 6.33" stroke="white" stroke-width="2" stroke-miterlimit="10"/>
-  <path d="M23.56 23.17H4.51999" stroke="white" stroke-width="2" stroke-miterlimit="10"/>
-  <path d="M7.4 4.9V7.76V9.55C7.4 10.13 7.01 10.34 6.53 9.99L2.45 7.04C1.96 6.69 1.96 6.12 2.44 5.77L6.55 2.7C7.03 2.34 7.41 2.54 7.41 3.13V4.92L7.4 4.9Z" fill="white"/>
-  <path d="M23.56 25.63C24.9186 25.63 26.02 24.5286 26.02 23.17C26.02 21.8114 24.9186 20.71 23.56 20.71C22.2014 20.71 21.1 21.8114 21.1 23.17C21.1 24.5286 22.2014 25.63 23.56 25.63Z" fill="white"/>
-  <path d="M4.52 25.63C5.87862 25.63 6.98 24.5286 6.98 23.17C6.98 21.8114 5.87862 20.71 4.52 20.71C3.16138 20.71 2.06 21.8114 2.06 23.17C2.06 24.5286 3.16138 25.63 4.52 25.63Z" fill="white"/>
-  <path d="M14.04 25.63C15.3986 25.63 16.5 24.5286 16.5 23.17C16.5 21.8114 15.3986 20.71 14.04 20.71C12.6814 20.71 11.58 21.8114 11.58 23.17C11.58 24.5286 12.6814 25.63 14.04 25.63Z" fill="white"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><title>2rAnticlockwiseForward</title><g color="#fff"><g transform="translate(64 0) scale(-1 1)"><path d="M14 44C3 9 55 4 52 35M42 26l10 9 6-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="28" y="57" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="13" fill="currentColor">2R</text></g></svg>

@@ -5,8 +5,8 @@ let catalogPromise;
 function catalog() {
   if (!catalogPromise) catalogPromise = import('../junior/library-catalog.js')
     .then(({library}) => [
-      {name:'Tobi',tags:['animals','fantasy'],costumes:OrbitPythonStarter.map(c=>({name:c.n,img:c.img}))},
-      ...library.sprites.filter(item => item.name !== 'Tobi')
+      {name:'Orbit',tags:['fantasy','robots'],costumes:OrbitPythonStarter.map(c=>({name:c.n,img:c.img}))},
+      ...library.sprites.filter(item => item.name !== 'Orbit')
     ]).catch(error => { catalogPromise = null; throw error; });
   return catalogPromise;
 }

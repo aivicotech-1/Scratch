@@ -17,3 +17,23 @@ body.ml-studio-open{overflow:hidden}#ml-studio[hidden],#ml-studio [hidden]{displ
 .ml-block-image-controls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ml-block-image-controls button{padding:6px 8px;border:1px solid #a67ab9;border-radius:5px;background:#f5eff9;color:#652080;font:13px Arial;cursor:pointer}.ml-block-image-controls span{flex-basis:100%;font-size:12px;overflow-wrap:anywhere}
 
 #ml-audio-mic{margin-top:8px;background:white;border:1px solid #dbd0e1;border-radius:4px;color:#6b3682;padding:6px 9px;font:13px Arial}#ml-audio-source{font-size:12px;color:#70577d;overflow-wrap:anywhere}
+
+/* Let the branded navigation grow with wrapped controls instead of clipping them. */
+#ml-studio .ml-header{background:#142f3b;gap:8px 12px;padding:8px 14px;height:auto;min-height:64px;flex-wrap:wrap}
+#ml-studio .ml-brand{display:flex;align-items:center;flex:none;margin:0 4px 0 0}
+#ml-studio .ml-brand img{display:block;width:174px;height:33px;object-fit:contain}
+#ml-studio .ml-header>strong{font-size:16px;font-weight:600;padding-left:14px;border-left:1px solid #ffffff40;white-space:normal}
+#ml-studio .ml-header .ml-file-menu{padding:0;border:0}
+#ml-studio .ml-header summary,#ml-studio .ml-header .ml-nav-button{padding:8px;min-height:36px;border-radius:6px}
+#ml-studio .ml-header .ml-icon-button{display:inline-flex;flex:none;width:36px;height:36px;padding:7px}
+#ml-studio .ml-header .ml-icon-button svg{width:22px;height:22px;stroke-width:2}
+#ml-studio .ml-header :is(.ml-nav-button,.ml-icon-button,summary):hover{background:#ffffff16}
+#ml-studio .ml-header :focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+#ml-studio #ml-home-button{border:1px solid #ffffff55;background:#ffffff18}
+#ml-studio .ml-header-spacer{min-width:0}
+@media(max-width:700px){
+ #ml-studio .ml-header{gap:6px 8px;padding:8px 10px}
+ #ml-studio .ml-header>strong{flex:1;min-width:100px;font-size:14px;padding-left:10px}
+ #ml-studio .ml-header>#ml-close{margin-left:0}
+}
+#ml-microphone-label{display:flex;align-items:center;gap:6px;font-size:13px;max-width:45%}#ml-microphone-label[hidden]{display:none}#ml-microphone-selector{min-width:0;max-width:300px;background:white;border:1px solid #ddd;border-radius:5px;padding:8px;color:#171717}#ml-microphone-refresh{border:1px solid #b9d3cd;border-radius:5px;padding:7px;background:white;color:#25483f}@media(max-width:700px){#ml-microphone-label{max-width:100%;width:100%}#ml-microphone-selector{flex:1}}

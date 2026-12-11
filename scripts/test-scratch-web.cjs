@@ -36,15 +36,15 @@ await page.waitForFunction(()=>{
 },{timeout:120000});
 checks.push('Official editor loads with stage and sprite');
 const cachedAsset=await page.evaluate(async()=>{
- const response=await fetch('/internalapi/asset/809d9b47347a6af2860e7a3a35bce057.svg/get/');
- return {ok:response.ok,url:response.url,body:await response.text()};
+ const response=await fetch('/internalapi/asset/97779687938253ec10764ff24f70bbd7.png/get/');
+ return {ok:response.ok,url:response.url,type:response.headers.get('content-type'),bytes:(await response.arrayBuffer()).byteLength};
 });
-assert(cachedAsset.ok);assert(cachedAsset.body.includes('<svg'));assert(new URL(cachedAsset.url).origin===new URL(baseUrl).origin);
+assert(cachedAsset.ok);assert(cachedAsset.type.startsWith('image/')&&cachedAsset.bytes>0);assert(new URL(cachedAsset.url).origin===new URL(baseUrl).origin);
 checks.push('Standard library assets load from verified local cache');
 await page.getByRole('button',{name:'Choose a Sprite',exact:true}).first().click();
-await page.getByText('Abby',{exact:true}).click();
-await page.waitForFunction(()=>window.__testVM.runtime.targets.some(t=>t.getName()==='Abby'));
-assert.equal(await page.evaluate(()=>window.__testVM.runtime.targets.find(t=>t.getName()==='Abby').getCostumes().length),4);
+await page.getByText("Elephant",{exact:true}).click();
+await page.waitForFunction(()=>window.__testVM.runtime.targets.some(t=>t.getName()==="Elephant"));
+assert.equal(await page.evaluate(()=>window.__testVM.runtime.targets.find(t=>t.getName()==="Elephant").getCostumes().length),2);
 checks.push('Sprite library thumbnails and selected sprite assets load locally');
 
 
@@ -67,6 +67,8 @@ await page.getByText('Costumes',{exact:true}).first().click();
 await page.waitForSelector('[class*="paint-editor"]');
 checks.push('Costume paint editor loads');
 await page.getByText('Sounds',{exact:true}).first().click();
+await page.getByRole('button',{name:'Choose a Sound',exact:true}).first().click();
+await page.getByText('Sheep Bleat',{exact:true}).click();
 await page.waitForSelector('[class*="sound-editor"]');
 checks.push('Sound editor loads');
 await page.getByText('Code',{exact:true}).first().click();

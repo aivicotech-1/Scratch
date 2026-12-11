@@ -17,8 +17,8 @@ const {createServer}=require('./serve-scratch-web.cjs');
   assert.equal((await request('/','POST')).status,405);
   for(const p of ['/../README.md','/%2e%2e/README.md','/..%5cREADME.md','/%00'])assert.equal((await request(p)).status,400,p);
   for(const p of ['/README.md','/scripts/serve-scratch-web.cjs','/internalapi/asset/manifest.json','/missing.js'])assert.equal((await request(p)).status,404,p);
-  const asset=await request('/internalapi/asset/809d9b47347a6af2860e7a3a35bce057.svg/get/');
-  assert.equal(asset.status,200);assert.match(asset.body.toString(),/<svg/);
+  const asset=await request('/internalapi/asset/97779687938253ec10764ff24f70bbd7.png/get/');
+  assert.equal(asset.status,200);assert.equal(asset.body.subarray(1,4).toString(),'PNG');
   console.log('PASS: index, HEAD, local assets, method restrictions and workspace isolation');
  } finally {await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -16,7 +16,7 @@ export const groups = [
  ['wait','⌛','Wait seconds',1],['repeat','⟳','Repeat following blocks',10],['forever','∞','Forever'],['ifkey','⌨','If key held','ArrowLeft'],
  ['end','⏹','End group'],['stop','■','Stop all'],['scene','🎬','Go to scene',1]]],
  ['Sound','♪','#cd57cf',[
- ['play','♫','Play sound','Grunt'],['note','♬','Play MIDI note',48],['instrument','🎹','Instrument',1],['quiet','🔇','Stop sound'],['speak','🗣','Speak','Hello!']]],
+ ['play','♫','Play sound','Birdsong in the Forest'],['note','♬','Play MIDI note',48],['instrument','🎹','Instrument',1],['quiet','🔇','Stop sound'],['speak','🗣','Speak','Hello!']]],
  ['Pen','✎','#00a782',[
  ['pendown','✎','Pen down'],['penup','↥','Pen up'],['stamp','▣','Stamp'],['ink','🎨','Pen color','#0000ff'],['clear','⌫','Erase drawing'],['width','⌁','Line thickness',3]]]
 ];
@@ -33,7 +33,7 @@ definitions.set('off',{op:'off',glyph:'◼',label:'Turn camera off',color:'#c742
 export const hats = new Set(['flag','tap','bump','receive','key','w_when']);
 export const costumes = ['🐻','🐱','🚀','🦊','🐢','🐰','🦋','🐳','⭐','🤖'];
 export const backgrounds = ['#ffffff','#e8f9ff','#eaf7d9','#fff0d5','#e9dff8','#18243f'];
-export const freshSprite = (name = 'Tobi', icon = '🐻') => ({name,icon,x:10,y:8,scripts:[]});
+export const freshSprite = (name = 'Orbit', icon = '🐻') => ({name,icon,x:10,y:8,scripts:[]});
 export const freshScene = (name = 'Scene 1') => ({name,color:'#ffffff',sprites:[freshSprite()]});
 export const freshProject = () => ({format:'blocks-orbit-junior',version:1,name:'My Project',scenes:[freshScene()]});
 export const clamp = (n,min,max) => Math.max(min,Math.min(max,n));

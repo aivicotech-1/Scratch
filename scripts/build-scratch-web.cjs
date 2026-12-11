@@ -1,5 +1,8 @@
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
+require('./verify-media-library.cjs').verify(root);
+require('./verify-natural-sounds.cjs').verify(root);
+require('./verify-ml-licenses.cjs').verify(root);
 process.env.NODE_ENV = process.env.NODE_ENV === 'production' ? 'production' : 'development';
 process.env.CI = '1';
 const webpack = require(path.join(root, 'scratch-editor/node_modules/webpack'));
@@ -30,10 +33,24 @@ config.plugins.push(new webpack.NormalModuleReplacementPlugin(
         }
     }
 ));
+// Override media entry points without modifying the pinned upstream checkout.
+config.plugins.push(new webpack.NormalModuleReplacementPlugin(/(?:^|[\\/])libraries[\\/]sound-tags(?:\.js)?$/, path.join(root,'web/media-library/sound-tags.js')));
+config.plugins.push(new webpack.NormalModuleReplacementPlugin(/(?:^|[\\/])libraries[\\/](sprites|costumes|sounds|backdrops)\.json$/, resource => {
+    const name = resource.request.match(/(sprites|costumes|sounds|backdrops)\.json$/)[1];
+    resource.request = path.join(root, 'web/media-library', name + '.json');
+}));
+config.plugins.push(new webpack.NormalModuleReplacementPlugin(/^\.\/default-project$/, resource => {
+    if (resource.context.includes('scratch-gui')) resource.request = path.join(root, 'web/media-library/default-project.js');
+}));
+config.plugins.push(new webpack.NormalModuleReplacementPlugin(/^\.\/manifest$/, resource => {
+    if (resource.context.endsWith('scratch3_music')) resource.request = path.join(root, 'web/media-library/music-manifest.cjs');
+}));
+config.module.rules.push({test:/scratch3_music[\\/]index\.js$/,enforce:'pre',use:[{loader:path.join(root,'scripts/music-availability-loader.cjs')}]});
 const fs = require('node:fs');
 const CopyPlugin = require(path.join(root, 'scratch-editor/node_modules/copy-webpack-plugin'));
+config.plugins.push(new CopyPlugin({patterns:[{from:path.join(root,'web/boards'),to:'boards'}]}));
 config.plugins.push(new CopyPlugin({
-    patterns: [{from: path.join(root, 'web/junior'), to: 'junior'}, {from: path.join(root, 'web/py-editor'), to: 'py-editor'}, {from: path.join(root,'web/creative'), to:'creative',globOptions:{ignore:['**/tests/**']}}]
+    patterns: [{from: path.join(root, 'web/media-library'), to: 'media-library'}, {from:path.join(root,'web/ml-licenses'),to:'ml-licenses'}, {from:path.join(root,'web/credits.html'),to:'credits.html'}, {from:path.join(root,'web/credits-link.js'),to:'credits-link.js'}, {from:path.join(root,'web/audio-library-status.js'),to:'audio-library-status.js'}, {from:path.join(root,'web/sound-library.js'),to:'sound-library.js'}, {from:path.join(root,'web/sound-library.css'),to:'sound-library.css'}, {from: path.join(root, 'web/junior'), to: 'junior',globOptions:{ignore:['**/instruments/**']}}, {from: path.join(root, 'web/py-editor'), to: 'py-editor'}, {from: path.join(root,'web/creative'), to:'creative',globOptions:{ignore:['**/tests/**']}}]
 }));
 const HtmlWebpackPlugin = require(path.join(root, 'scratch-editor/node_modules/html-webpack-plugin'));
 config.plugins.push(new HtmlWebpackPlugin({
@@ -59,11 +76,24 @@ config.plugins.push({
                 const favicon = 'data:image/svg+xml,' + encodeURIComponent(fs.readFileSync(path.join(root, 'web/orbit-icon.svg'), 'utf8'));
                 data.html = data.html.replace(/<title>.*?<\/title>/, '<title>Blocks Orbit</title>')
                     .replace('href="static/favicon.ico"', 'href="' + favicon + '"');
+                data.html = data.html.replace('</body>', '<script src="/credits-link.js"></script><script src="/audio-library-status.js"></script></body>');
                 return data;
             });
         });
     }
 });
+
+// Preserve copied standalone workspaces and audited vendor runtimes byte for byte.
+// Production Terser must optimize bundled entries, not rewrite these copied files
+// (which would invalidate the vendor integrity manifest and alter license notices).
+for (const plugin of config.plugins) {
+    if (plugin instanceof CopyPlugin) {
+        plugin.patterns = plugin.patterns.map(pattern => ({
+            ...(typeof pattern === 'string' ? {from: pattern} : pattern),
+            info: {...(typeof pattern === 'object' ? pattern.info : {}), minimized: true}
+        }));
+    }
+}
 
 webpack(config, (error, stats) => {
     if (error) { console.error(error); process.exitCode = 1; return; }

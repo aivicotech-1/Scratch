@@ -1,6 +1,6 @@
 :root{--accent:#087f79;--p:#087f79;--p2:#066b66}
 body header,body.python-mode header{background:#102332;color:#f1f8f9;gap:7px;min-height:60px}
-.orbit-python-home{display:flex;align-items:center;background:transparent;border:0;cursor:pointer;padding:3px 0;flex-shrink:0}
+.orbit-python-home{display:flex;align-items:center;gap:8px;background:transparent;border:0;cursor:pointer;padding:3px 0;flex-shrink:0}.orbit-python-home-label{font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
 .orbit-python-home img{width:158px;height:35px}
 .orbit-python-label{color:#a7e7de;font-size:12px;white-space:nowrap;margin-right:7px}
 header .pname{background:#203c4a;border:1px solid #456372;border-radius:8px;color:white}

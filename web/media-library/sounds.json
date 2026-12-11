@@ -1,0 +1,502 @@
+[
+  {
+    "name": "Birdsong in the Forest",
+    "category": "birds",
+    "duration": 12,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/forest-s0100.html",
+    "license": "CC0-1.0",
+    "assetId": "a8ed790d19a90db32213824db47f2637",
+    "md5ext": "a8ed790d19a90db32213824db47f2637.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 529200,
+    "format": "",
+    "tags": [
+      "birds",
+      "animals",
+      "nature"
+    ]
+  },
+  {
+    "name": "Morning Birdsong",
+    "category": "birds",
+    "duration": 12,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/wake-birds-3-s0999.html",
+    "license": "CC0-1.0",
+    "assetId": "22aa3268004035a7c00ec69e1b11e003",
+    "md5ext": "22aa3268004035a7c00ec69e1b11e003.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 529200,
+    "format": "",
+    "tags": [
+      "birds",
+      "animals",
+      "nature"
+    ]
+  },
+  {
+    "name": "Tawny Owl Hoot",
+    "category": "birds",
+    "duration": 7.915578231292517,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/tawny-owl-2-s1764.html",
+    "license": "CC0-1.0",
+    "assetId": "9bf82f679c69ad0de081be2447bfae35",
+    "md5ext": "9bf82f679c69ad0de081be2447bfae35.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 349077,
+    "format": "",
+    "tags": [
+      "birds",
+      "animals",
+      "nature"
+    ]
+  },
+  {
+    "name": "Duck Quacks",
+    "category": "birds",
+    "duration": 8,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/ducks-s0276.html",
+    "license": "CC0-1.0",
+    "assetId": "6d3c17fb81b8ab24e89cdf794ff944b2",
+    "md5ext": "6d3c17fb81b8ab24e89cdf794ff944b2.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 352800,
+    "format": "",
+    "tags": [
+      "birds",
+      "animals",
+      "nature"
+    ]
+  },
+  {
+    "name": "Rooster Crow",
+    "category": "birds",
+    "duration": 2.27265306122449,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/cock-song-1-s0440.html",
+    "license": "CC0-1.0",
+    "assetId": "5619e3659f9c61996fe859d933c50c68",
+    "md5ext": "5619e3659f9c61996fe859d933c50c68.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 100224,
+    "format": "",
+    "tags": [
+      "birds",
+      "animals",
+      "nature"
+    ]
+  },
+  {
+    "name": "Hen Clucking",
+    "category": "birds",
+    "duration": 3.2879818594104306,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/annoyed-hen-s0453.html",
+    "license": "CC0-1.0",
+    "assetId": "ce2d813fb7939b39f508934152e898d2",
+    "md5ext": "ce2d813fb7939b39f508934152e898d2.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 145000,
+    "format": "",
+    "tags": [
+      "birds",
+      "animals",
+      "nature"
+    ]
+  },
+  {
+    "name": "Dog Barking",
+    "category": "animals",
+    "duration": 6,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/barking-dog-2-s2954.html",
+    "license": "CC0-1.0",
+    "assetId": "badd641e4f8f95fd5f5b10b367b62300",
+    "md5ext": "badd641e4f8f95fd5f5b10b367b62300.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 264600,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Cat Meow",
+    "category": "animals",
+    "duration": 2.369387755102041,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/meow-cat-5-s1893.html",
+    "license": "CC0-1.0",
+    "assetId": "1dcbf17cea3c18cfcb37f2eec4fbcfea",
+    "md5ext": "1dcbf17cea3c18cfcb37f2eec4fbcfea.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 104490,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Cat Purring",
+    "category": "animals",
+    "duration": 8,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/cat-purring-2-s0981.html",
+    "license": "CC0-1.0",
+    "assetId": "2bd057c5148a5c888c457d6f74d948b9",
+    "md5ext": "2bd057c5148a5c888c457d6f74d948b9.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 352800,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Cow Moo",
+    "category": "animals",
+    "duration": 2.5948526077097505,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/cow-moos-2-s2382.html",
+    "license": "CC0-1.0",
+    "assetId": "1a8fcd3fab279de34ab465cdf25a69ff",
+    "md5ext": "1a8fcd3fab279de34ab465cdf25a69ff.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 114433,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Sheep Bleat",
+    "category": "animals",
+    "duration": 0.8465986394557823,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/sheep-1-s2343.html",
+    "license": "CC0-1.0",
+    "assetId": "0ebd312cdc679d8922e34c461ede3e2d",
+    "md5ext": "0ebd312cdc679d8922e34c461ede3e2d.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 37335,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Goat Bleat",
+    "category": "animals",
+    "duration": 1.28,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/bleating-goat-1-s0279.html",
+    "license": "CC0-1.0",
+    "assetId": "7adf07d68af74674dfe31c6cb1663221",
+    "md5ext": "7adf07d68af74674dfe31c6cb1663221.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 56448,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Horse Neigh",
+    "category": "animals",
+    "duration": 3.0884353741496597,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/horse-neighing-3-s0863.html",
+    "license": "CC0-1.0",
+    "assetId": "acb11a845ffd450b82f6a95a19689388",
+    "md5ext": "acb11a845ffd450b82f6a95a19689388.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 136200,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Frog Croaking",
+    "category": "animals",
+    "duration": 8,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/one-frog-s0819.html",
+    "license": "CC0-1.0",
+    "assetId": "060c600a3ba71c5628fd82c1ae702652",
+    "md5ext": "060c600a3ba71c5628fd82c1ae702652.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 352800,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Field Cricket",
+    "category": "animals",
+    "duration": 10,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/field-cricket-s1020.html",
+    "license": "CC0-1.0",
+    "assetId": "e96140a2b37bf95afc9d261b6658bcdc",
+    "md5ext": "e96140a2b37bf95afc9d261b6658bcdc.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 441000,
+    "format": "",
+    "tags": [
+      "animals"
+    ]
+  },
+  {
+    "name": "Flowing Stream",
+    "category": "water",
+    "duration": 12,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/small-stream-4-s1354.html",
+    "license": "CC0-1.0",
+    "assetId": "524d2e587ea9a686f494c69f484adb9f",
+    "md5ext": "524d2e587ea9a686f494c69f484adb9f.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 529200,
+    "format": "",
+    "tags": [
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "name": "Small Waterfall",
+    "category": "water",
+    "duration": 12,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/small-waterfall-2-s0219.html",
+    "license": "CC0-1.0",
+    "assetId": "cef729370f3d93894ce7a700e24d6c0f",
+    "md5ext": "cef729370f3d93894ce7a700e24d6c0f.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 529200,
+    "format": "",
+    "tags": [
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "name": "Ocean Waves",
+    "category": "water",
+    "duration": 15,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/small-waves-facing-the-ocean-s1046.html",
+    "license": "CC0-1.0",
+    "assetId": "078dd26d24bb134becdf74751cfa7221",
+    "md5ext": "078dd26d24bb134becdf74751cfa7221.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 661500,
+    "format": "",
+    "tags": [
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "name": "Water Drips",
+    "category": "water",
+    "duration": 8,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/drops-of-water-1-s1384.html",
+    "license": "CC0-1.0",
+    "assetId": "2668dccfc646eb67d22e16f407517cc4",
+    "md5ext": "2668dccfc646eb67d22e16f407517cc4.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 352800,
+    "format": "",
+    "tags": [
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "name": "Water Bubbles",
+    "category": "water",
+    "duration": 8,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/water-bubbles-s0150.html",
+    "license": "CC0-1.0",
+    "assetId": "1f5e388e939b82895d5ea35d371ebbc0",
+    "md5ext": "1f5e388e939b82895d5ea35d371ebbc0.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 352800,
+    "format": "",
+    "tags": [
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "name": "Water Splash",
+    "category": "water",
+    "duration": 2.621451247165533,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/splash-small-1-s1529.html",
+    "license": "CC0-1.0",
+    "assetId": "85d243b613a6e2df4757ca4118dcf2f2",
+    "md5ext": "85d243b613a6e2df4757ca4118dcf2f2.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 115606,
+    "format": "",
+    "tags": [
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "name": "Water Pouring into a Mug",
+    "category": "water",
+    "duration": 6.629546485260771,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/cold-water-in-mug-s1156.html",
+    "license": "CC0-1.0",
+    "assetId": "cc038f7a8c874bac393c6d44fa6e3b01",
+    "md5ext": "cc038f7a8c874bac393c6d44fa6e3b01.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 292363,
+    "format": "",
+    "tags": [
+      "water",
+      "nature"
+    ]
+  },
+  {
+    "name": "Rain on a Terrace",
+    "category": "weather",
+    "duration": 12,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/summer-rain-on-terrace-s1019.html",
+    "license": "CC0-1.0",
+    "assetId": "47f6c905de8f50f9482794100ce5aebe",
+    "md5ext": "47f6c905de8f50f9482794100ce5aebe.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 529200,
+    "format": "",
+    "tags": [
+      "weather",
+      "nature"
+    ]
+  },
+  {
+    "name": "Wind in the Trees",
+    "category": "weather",
+    "duration": 12,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html",
+    "license": "CC0-1.0",
+    "assetId": "e20a2d4c8078b74168bfe3403737d483",
+    "md5ext": "e20a2d4c8078b74168bfe3403737d483.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 529200,
+    "format": "",
+    "tags": [
+      "weather",
+      "nature"
+    ]
+  },
+  {
+    "name": "Crackling Fireplace",
+    "category": "ambience",
+    "duration": 10,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/fireplace-2-s0031.html",
+    "license": "CC0-1.0",
+    "assetId": "0cbf63ed9abb72bc326cabba2751c543",
+    "md5ext": "0cbf63ed9abb72bc326cabba2751c543.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 441000,
+    "format": "",
+    "tags": [
+      "ambience"
+    ]
+  },
+  {
+    "name": "Door Knock",
+    "category": "everyday",
+    "duration": 5,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/door-knock-s0095.html",
+    "license": "CC0-1.0",
+    "assetId": "03d36a51b8298dfa3af2d450fe85bebc",
+    "md5ext": "03d36a51b8298dfa3af2d450fe85bebc.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 220500,
+    "format": "",
+    "tags": [
+      "everyday",
+      "effects"
+    ]
+  },
+  {
+    "name": "Footsteps on Wood",
+    "category": "everyday",
+    "duration": 8,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html",
+    "license": "CC0-1.0",
+    "assetId": "d04435c14dabe5be2a46f07cd0894085",
+    "md5ext": "d04435c14dabe5be2a46f07cd0894085.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 352800,
+    "format": "",
+    "tags": [
+      "everyday",
+      "effects"
+    ]
+  },
+  {
+    "name": "Small Bell Ring",
+    "category": "everyday",
+    "duration": 5,
+    "creator": "Joseph SARDIN / BigSoundBank",
+    "source": "https://bigsoundbank.com/small-bell-1-s0292.html",
+    "license": "CC0-1.0",
+    "assetId": "4943ca1de92e28f22f0e3023e1ec867d",
+    "md5ext": "4943ca1de92e28f22f0e3023e1ec867d.wav",
+    "dataFormat": "wav",
+    "rate": 44100,
+    "sampleCount": 220500,
+    "format": "",
+    "tags": [
+      "everyday",
+      "effects"
+    ]
+  }
+]

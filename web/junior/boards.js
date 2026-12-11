@@ -1,7 +1,10 @@
-import {boards,wizbotModels,boardLabel,BoardConnection} from './robot-connection.js';
+import {boards as robotBoards,wizbotModels,boardLabel} from './robot-connection.js';
+import {BoardHub} from '../boards/hub.js';
+import {openBoardPanel} from '../boards/panel.js';
+const boards=[...robotBoards,...['arduino','esp32','microbit'].map(id=>({id,name:{arduino:'Arduino',esp32:'ESP32',microbit:'micro:bit'}[id]}))];
 
 export function installBoardControls(boardButton,connectButton){
- const connection=new BoardConnection();let modal=null;
+ const connection=new BoardHub();let modal=null;
  const button=(label,action)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b;};
  connection.subscribe(state=>{
   boardButton.textContent='Board'+(state.board?': '+boardLabel(state):'')+' ▾';
@@ -31,7 +34,7 @@ export function installBoardControls(boardButton,connectButton){
     grid.querySelectorAll('button').forEach(b=>b.disabled=true);
     try{await connection.select(board.id);dialog.close();if(afterSelect)queueMicrotask(afterSelect);}catch(error){status.textContent=error.message;grid.querySelectorAll('button').forEach(b=>b.disabled=false);}
    });card.className='board-card';card.setAttribute('aria-label',board.name);card.setAttribute('aria-pressed',String(connection.state.board===board));
-   const image=new Image();image.src='./art/'+board.image;image.alt='';const name=document.createElement('span');name.textContent=board.name;card.append(image,name);grid.append(card);
+   const name=document.createElement('span');name.textContent=board.name;if(board.image){const image=new Image();image.src='./art/'+board.image;image.alt='';card.append(image);}card.append(name);grid.append(card);
   }
   const none=button('No board',async()=>{try{await connection.select(null);dialog.close();}catch(error){status.textContent=error.message;}});
   none.setAttribute('aria-pressed',String(!connection.state.board));
@@ -54,6 +57,7 @@ export function installBoardControls(boardButton,connectButton){
   body.append(grid,status,back);
  }
  function connect(){
+  if(connection.generic){openBoardPanel(connection);return;}
   if(!connection.state.board){chooseBoard(connect);return;}
   const {dialog,body}=open('Connect to Port',connectButton);
   const selected=document.createElement('p');selected.textContent='Selected board: '+boardLabel(connection.state);

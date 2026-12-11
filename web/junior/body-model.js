@@ -1,11 +1,9 @@
-import {handSigns} from './body-ui.js';
+import {classifyHandSign} from './hand-signs.js';
 const base=new URL('./vendor/hands/',import.meta.url);
 let loading;
 async function models(){
  if(!loading)loading=(async()=>{
-  const [{FilesetResolver,HandLandmarker},api]=await Promise.all([
-   import('./vendor/hands/vision_bundle.js'),import('./face-model.js').then(module=>module.loadFaceRuntime())
-  ]);
+  const {FilesetResolver,HandLandmarker}=await import('./vendor/hands/vision_bundle.js');
   const files=await FilesetResolver.forVisionTasks(new URL('wasm',base).href);
   let detector;
   try{
@@ -13,20 +11,18 @@ async function models(){
     baseOptions:{modelAssetPath:new URL('hand_landmarker.task',base).href,delegate:'CPU'},
     runningMode:'IMAGE',numHands:1,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5
    });
-   const signs=await api.tf.loadLayersModel(new URL('sign-model.json',base).href);
-   return {detector,signs,tf:api.tf};
+   return {detector};
   }catch(error){detector?.close();throw error;}
  })().catch(error=>{loading=null;throw Error('Hand models could not load. Check your connection and reload the page. '+error.message);});
  return loading;
 }
 export async function detectHands(input,mirrored=false){
- const {detector,signs,tf}=await models();
+ const {detector}=await models();
  const result=detector.detect(input);
  return result.landmarks.map((landmarks,i)=>{
-  // The reference sign model expects 21 pairs in the 480 × 360 camera frame.
-  const values=landmarks.flatMap(p=>[Math.floor((mirrored?1-p.x:p.x)*480),Math.floor(p.y*360)]);
-  const probabilities=tf.tidy(()=>Array.from(signs.predict(tf.tensor2d([values])).dataSync()));
-  const best=probabilities.indexOf(Math.max(...probabilities));
-  return {landmarks,sign:handSigns[best],confidence:probabilities[best],handedness:result.handedness[i]?.[0]?.categoryName};
+  const width=input.videoWidth||input.naturalWidth||input.width;
+  const height=input.videoHeight||input.naturalHeight||input.height;
+  const gesture=classifyHandSign(landmarks,{mirrored,aspectRatio:width&&height?width/height:4/3});
+  return {landmarks,...gesture,handedness:result.handedness[i]?.[0]?.categoryName};
  });
 }

@@ -6,8 +6,8 @@ import WelcomeScreen from './welcome-screen.js';
 import JuniorMode from './junior-shell.js';
 import PythonEditor from './python-shell.js';
 import CreativeWorkspace from './creative-shell.js';
+import {installBoardButtons} from './boards/panel.js';
 import AppStateHOC from '../scratch-editor/packages/scratch-gui/src/lib/app-state-hoc.jsx';
-import HashParserHOC from '../scratch-editor/packages/scratch-gui/src/lib/hash-parser-hoc.jsx';
 import GUI from '../scratch-editor/packages/scratch-gui/src/containers/gui.jsx';
 import {LegacyStorage} from '../scratch-editor/packages/scratch-gui/src/lib/legacy-storage';
 
@@ -18,9 +18,11 @@ const createConfig = () => {
     return {storage};
 };
 
-const Editor = AppStateHOC(HashParserHOC(GUI), false, createConfig);
+// Hashes identify Blocks Orbit workspaces, not remote Scratch project IDs.
+const Editor = AppStateHOC(GUI, false, createConfig);
 
 const editorProps = {
+    projectId: '0',
     canEditTitle: true,
     canCreateNew: false,
     canSave: false,
@@ -36,6 +38,7 @@ const editorProps = {
 
 const BlocksWorkspaceWrapper = ({EditorComponent, props, onOpenHome, onOpenJunior}) => {
     const [menuTarget, setMenuTarget] = useState(null);
+    useEffect(() => menuTarget ? installBoardButtons(menuTarget) : undefined, [menuTarget]);
 
     useEffect(() => {
         const observer = new MutationObserver(() => {
@@ -51,6 +54,7 @@ const BlocksWorkspaceWrapper = ({EditorComponent, props, onOpenHome, onOpenJunio
 
     const nav = menuTarget ? ReactDOM.createPortal(
         React.createElement('div', {
+            className: 'orbit-workspace-nav',
             style: {display: 'inline-flex', alignItems: 'center', gap: '8px', marginLeft: '12px'}
         },
         React.createElement('button', {
@@ -72,7 +76,7 @@ const BlocksWorkspaceWrapper = ({EditorComponent, props, onOpenHome, onOpenJunio
         React.createElement('button', {
             type: 'button',
             onClick: onOpenJunior,
-            title: 'Open PictoBlox Junior Blocks mode',
+            title: 'Open Blocks Orbit Junior Blocks',
             style: {
                 background: '#9B5DE5',
                 color: '#ffffff',
@@ -90,7 +94,7 @@ const BlocksWorkspaceWrapper = ({EditorComponent, props, onOpenHome, onOpenJunio
         menuTarget
     ) : null;
 
-    return React.createElement(React.Fragment, null, nav, React.createElement(EditorComponent, props));
+    return React.createElement(React.Fragment, null, nav, React.createElement(EditorComponent, {...props, onClickLogo: onOpenHome}));
 };
 
 const Application = () => {

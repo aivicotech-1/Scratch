@@ -13,8 +13,8 @@
         if(kind==='emoji')return emojis;
         const {library}=await import('../junior/library-catalog.js');
         if(kind==='backdrop')return library.backdrops.map(item=>({...item,url:new URL('../library-assets/'+item.asset,location.href).href}));
-        return [{name:'Tobi',tags:['animals','fantasy'],url:new URL('../junior/art/tobi/standing.svg',location.href).href},
-            ...library.sprites.map(item=>({...item,url:new URL('../library-assets/'+item.costumes[0].asset,location.href).href}))];
+        return [{name:'Orbit',tags:['fantasy','robots'],url:new URL('../junior/art/tobi/standing.svg',location.href).href},
+            ...library.sprites.filter(item=>item.name!=='Orbit').map(item=>({...item,url:new URL('../library-assets/'+item.costumes[0].asset,location.href).href}))];
     }
     async function png(item) {
         const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');

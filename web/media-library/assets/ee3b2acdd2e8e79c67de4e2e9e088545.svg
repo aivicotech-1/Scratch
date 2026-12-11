@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 128 180" role="img"><title>Orbit jump</title><g transform="translate(0 -10)">
+ <g transform="rotate(20 48 109)"><path d="M39 106h18v32q-8 10-23 3v-9l5-5z" fill="#209d9c" stroke="#153c50" stroke-width="3" stroke-linejoin="round"/></g>
+ <g transform="rotate(-20 80 109)"><path d="M71 106h18l5 21v14q-15 7-23-3z" fill="#209d9c" stroke="#153c50" stroke-width="3" stroke-linejoin="round"/></g>
+ <g transform="rotate(135 34 77)"><path d="M28 73q9-5 13 6l-8 27q-6 9-13 0z" fill="#ffb849" stroke="#153c50" stroke-width="3" stroke-linejoin="round"/></g>
+ <g transform="rotate(-135 94 77)"><path d="M87 79q4-11 13-6l8 33q-7 9-13 0z" fill="#ffb849" stroke="#153c50" stroke-width="3" stroke-linejoin="round"/></g>
+ <rect x="34" y="66" width="60" height="52" rx="19" fill="#27c9be" stroke="#153c50" stroke-width="3"/>
+ <path d="M46 77h36v24H46z" fill="#e7fffa"/>
+ <ellipse cx="64" cy="88" rx="13" ry="5" transform="rotate(-28 64 88)" fill="none" stroke="#169d9c" stroke-width="3"/>
+ <circle cx="64" cy="88" r="4" fill="#ffb849"/>
+ <path d="M64 27V17" stroke="#153c50" stroke-width="3"/><circle cx="64" cy="12" r="6" fill="#ffb849" stroke="#153c50" stroke-width="3"/>
+ <rect x="21" y="29" width="86" height="43" rx="20" fill="#27c9be" stroke="#153c50" stroke-width="3"/>
+ <rect x="30" y="37" width="68" height="26" rx="12" fill="#153c50"/>
+ <path d="M43 46v6M82 46v6" stroke="#d1fff2" stroke-width="6" stroke-linecap="round"/>
+ <path d="M58 53q6 7 12 0" fill="none" stroke="#d1fff2" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M15 43v15M113 43v15" stroke="#ffb849" stroke-width="6" stroke-linecap="round"/>
+ </g></svg>

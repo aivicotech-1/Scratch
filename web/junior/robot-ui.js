@@ -18,7 +18,7 @@ export function robotPicker(anchor,definition,block,set){
   const done=document.createElement('button');done.textContent='Apply';done.onclick=()=>{dismiss();apply(pixels.join(''));};
   box.append(colors,grid,clear,done);open();return;
  }
- if(op==='q_text'){
+ if(op==='q_text'||op.startsWith('h_')){
   const {box,open,dismiss}=panel(anchor,'Display text',definition.color);const input=document.createElement('input');input.value=value;input.maxLength=120;input.setAttribute('aria-label','Display text');
   const done=document.createElement('button');done.textContent='Apply';done.onclick=()=>{if(!/^[\x20-\x7e]*$/.test(input.value)){input.setCustomValidity('Use English letters, numbers and punctuation.');input.reportValidity();return;}dismiss();set(input.value);};input.oninput=()=>input.setCustomValidity('');input.onkeydown=e=>{if(e.key==='Enter')done.click();};box.append(input,done);open();
  }

@@ -16,8 +16,8 @@ const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'
  assert.deepEqual(await palette.locator('.picture-piece').evaluateAll(es=>es.map(e=>e.dataset.op)),['play','instrument','note','speak','quiet']);
  await palette.screenshot({path:path.join(root,'.cache/junior-sound.png')});
  // Exercise actual playback through both pickers, including formerly unsupported ADPCM.
- await b('Play sound value').click();await page.getByRole('searchbox',{name:'Search sounds'}).fill('Grunt');await b('Preview Grunt').click();
- await page.waitForFunction(()=>window.played.length===1);await b('Grunt').click();
+ await b('Play sound value').click();await page.getByRole('searchbox',{name:'Search sounds'}).fill('Bell');await b('Preview Bell').click();
+ await page.waitForFunction(()=>window.played.length===1);await b('Bell').click();
  await palette.getByRole('button',{name:'Play sound',exact:true}).click({position:{x:15,y:18}});
  await page.locator('.chain').getByRole('button',{name:'Play sound',exact:true}).click({position:{x:15,y:18}});
  await page.waitForFunction(()=>window.played.length===2);await b('Stop scripts').click();
@@ -35,10 +35,10 @@ const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'
  const download=page.waitForEvent('download');await b('Save').click();const file=await(await download).path();await page.locator('#file').setInputFiles(file);assert.deepEqual(await saved(),p);
  await b('Record sound').click();await page.keyboard.press('Escape');await page.waitForFunction(()=>window.streams.every(s=>s.getTracks().every(t=>t.readyState==='ended')));
  // A Stop action during a slow download must prevent deferred playback.
- await page.route('**/slow-test.wav',async route=>{await new Promise(resolve=>setTimeout(resolve,400));await route.fulfill({path:path.join(root,'web/library-assets/caa0a1685ef7a5334413834c6c818c5a.wav')});});
+ await page.route('**/slow-test.wav',async route=>{await new Promise(resolve=>setTimeout(resolve,400));await route.fulfill({path:path.join(root,'web/media-library/assets/f1686e1f85e807b7f457601577be4bf2.wav')});});
  assert.equal(await page.evaluate(async()=>{const {playClip,stopNotes}=await import('./audio.js');const count=window.played.length;const pending=playClip('./slow-test.wav');stopNotes();await pending;return window.played.length-count;}),0);
  // Verify real Web Audio sources stop, including the Stop sound block in a script.
- await page.evaluate(async()=>{const {freshProject}=await import('./blocks.js');const p=freshProject();p.scenes[0].sprites[0].scripts=[{x:20,y:20,blocks:[{op:'flag'},{op:'instrument',v:12},{op:'note',v:48},{op:'play',v:'Grunt'},{op:'quiet'}]}];localStorage.setItem('orbit.junior.project.v1',JSON.stringify(p));});await page.reload();await b('Green flag').click();await page.waitForFunction(()=>window.played.length===2&&window.audioStops>=3);
+ await page.evaluate(async()=>{const {freshProject}=await import('./blocks.js');const p=freshProject();p.scenes[0].sprites[0].scripts=[{x:20,y:20,blocks:[{op:'flag'},{op:'instrument',v:12},{op:'note',v:48},{op:'play',v:'Bell'},{op:'quiet'}]}];localStorage.setItem('orbit.junior.project.v1',JSON.stringify(p));});await page.reload();await b('Green flag').click();await page.waitForFunction(()=>window.played.length===2&&window.audioStops>=3);
  // Speech needs an installed OS voice. Stub only the OS boundary to test ordering,
  // text, cancellation, and failures without claiming audible headless TTS output.
  console.log('Installed browser voices:',await page.evaluate(()=>speechSynthesis.getVoices().length));

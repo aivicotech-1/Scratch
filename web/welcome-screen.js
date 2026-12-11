@@ -30,5 +30,5 @@ export default function WelcomeScreen({onOpenBlocks, onOpenJunior, onOpenPython,
                     h(Card, {age: 'Ages 12+', icon: 'studio', title: '3D and XR Studio', onOpen: onOpenXR, description: 'Create interactive 3D, augmented-reality, and VR scenes.'}))),
             h('section', {className: 'orbit-welcome-tools'}, h('h2', null, 'More tools'),
                 h(Card, {icon: 'paint', title: 'Paint', onOpen: onOpenPaint, description: 'Draw, edit, and export artwork for your projects.'})),
-            h('p', {className: 'orbit-welcome-footer'}, 'Create with blocks, Python, drawing, 3D scenes, and machine learning.')));
+            h('p', {className: 'orbit-welcome-footer'}, 'Create with blocks, Python, drawing, 3D scenes, and machine learning. ', h('a', {href:'/credits.html',target:'_blank',rel:'noopener'}, 'Credits & licenses'))));
 }

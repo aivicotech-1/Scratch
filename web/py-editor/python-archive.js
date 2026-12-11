@@ -24,7 +24,7 @@ async function parse(buffer){
   if(entry.unsafeOriginalName&&entry.unsafeOriginalName!==path)throw Error('Archive contains an unsafe file path.');
  }
  const own=zip.file('orbit-python.json');
- if(own){const p=JSON.parse(await own.async('string'));StudioSceneModel.normalize(p.scene);return {project:p,warnings:[]};}
+ if(own){const p=JSON.parse(await own.async('string'));StudioSceneModel.normalize(p.scene);return {project:OrbitLibraryAudio.compactProject(p),warnings:[]};}
  if(!zip.file('project.json'))throw Error('Missing project.json.');
  const data=JSON.parse(await zip.file('project.json').async('string'));
  if(!Array.isArray(data.targets)||data.targets.length<2||data.targets.length>101)throw Error('Expected a Python project with a stage and sprites.');
@@ -51,7 +51,7 @@ async function parse(buffer){
  return {project:{format:'block-studio-python',version:1,name:'Imported Python project',files,assets,active:Object.keys(files).find(n=>n!=='Stage.py')||Object.keys(files)[0],scene},warnings};
 }
 async function create(project=api.getProject()){
- const p=project,scene=StudioSceneModel.normalize(p.scene),zip=new JSZip();
+ const p=await OrbitLibraryAudio.embedProject(project),scene=StudioSceneModel.normalize(p.scene),zip=new JSZip();
  function add(bytes,format){const hash=md5(bytes),path=hash+'.'+format;zip.file(path,bytes);return {assetId:hash,md5ext:path,dataFormat:format};}
  async function costume(c,backdrop=false){
   let url=c.img;

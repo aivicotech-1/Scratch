@@ -52,7 +52,11 @@ export const robotSpecs={
  w_forward:{min:0,max:999},w_back:{min:0,max:999},w_left:{min:0,max:999},w_right:{min:0,max:999},
  w_angleleft:{min:0,max:360},w_angleright:{min:0,max:360},w_servo:{min:0,max:180},w_diagonalforward:{min:0,max:999},w_diagonalback:{min:0,max:999}
 };
-export const isRobot=op=>/^[qw]_/.test(op);
+const pinBlocks=[['h_write','01','Set pin,value','13,1'],['h_pwm','~','Set PWM pin,value','3,128'],['h_servo','↗','Set servo pin,angle','9,90'],['h_read','?','Read digital pin','2'],['h_analog','~?','Read analog channel','0'],['h_stop','■','Reset outputs']];
+robotGroups.push(['Arduino','▣','#087f83',pinBlocks],['ESP32','▣','#087f83',pinBlocks],['micro:bit','▦','#087f83',[
+ ['h_text','T','Display text','Hello!'],['h_matrix','▦','Display 25 LEDs','0000001010000001000101110'],['h_button','?','Read button','A'],['h_accel','↔','Read acceleration','x'],['h_temperature','°','Read temperature'],['h_stop','■','Clear display']
+]]);
+export const isRobot=op=>/^[qwh]_/.test(op);
 export function robotValue(op,value){const options=robotMenus[robotSpecs[op]?.menu];return options?.find(o=>o.value===String(value))?.symbol||(op==='q_matrix'?'▦':String(value));}
 export function validateRobotValue(op,value){
  const spec=robotSpecs[op];

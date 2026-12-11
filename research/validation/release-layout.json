@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "checks": [
+    "Paint header controls fit without overlap at 1440px",
+    "Paint header controls fit without overlap at 1024px",
+    "Paint header controls fit without overlap at 768px",
+    "Paint header controls fit without overlap at 487px",
+    "Paint header controls fit without overlap at 390px"
+  ]
+}
