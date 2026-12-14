@@ -6,6 +6,52 @@
     const headers = 'header[class*="menu-bar_menu-bar_"], .orbit-header, .orbit-navbar, .paint-header, .xr-header, .ml-header';
     let current;
 
+    // On narrow screens the block canvas consumes drag gestures. Provide
+    // explicit shortcuts to reach the code area and stage without dragging.
+    function mobilePanes(bar) {
+        const nav = document.createElement('nav');
+        nav.className = 'orbit-pane-switcher';
+        nav.setAttribute('aria-label', 'Workspace panels');
+        const area = () => bar.parentElement.querySelector('[class*="gui_flex-wrapper_"]');
+        function offsets(el) {
+            const end = Math.max(0, el.scrollWidth - el.clientWidth);
+            const editor = el.querySelector('[class*="gui_editor-wrapper_"]');
+            const width = editor?.offsetWidth || 0;
+            return [0, Math.min(end, Math.max(0, width - el.clientWidth)), end];
+        }
+        function sync() {
+            const el = area();
+            if (!el || !nav.offsetWidth) return;
+            const points = offsets(el);
+            const distances = points.map(x => Math.abs(el.scrollLeft - x));
+            const selected = distances.indexOf(Math.min(...distances));
+            for (const [i, button] of Array.from(nav.children).entries()) {
+                button.hidden = i === 1 && !points[1];
+                button.setAttribute('aria-pressed', String(selected === i));
+            }
+        }
+        ['Editor', 'Scripts', 'Stage'].forEach((label, i) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.onclick = () => {
+                const el = area();
+                if (el) el.scrollTo(offsets(el)[i], 0);
+            };
+            nav.append(button);
+        });
+        bar.after(nav);
+        const container = area();
+        container?.addEventListener('scroll', sync);
+        window.addEventListener('resize', sync);
+        sync();
+        return () => {
+            container?.removeEventListener('scroll', sync);
+            window.removeEventListener('resize', sync);
+            nav.remove();
+        };
+    }
+
     function install(bar) {
         const blocks = !!bar.querySelector('#logo_img');
         const xr = bar.matches('.xr-header');
@@ -97,8 +143,12 @@
             }
         }
         panel.addEventListener('click', event => {
-            if (event.target.closest('button,a')) more.open = false;
-        });
+            if (!event.target.closest('button,a')) return;
+            // The opener is about to disappear. Let native dialogs restore
+            // focus to the visible More button instead of a hidden item.
+            more.open = false;
+            more.querySelector('summary').focus({preventScroll: true});
+        }, true);
         const observer = new MutationObserver(arrange);
         observer.observe(bar, {childList: true, subtree: true});
         compact.addEventListener('change', resize);
@@ -107,7 +157,9 @@
         document.addEventListener('pointerdown', dismiss);
         window.addEventListener('keydown', dismiss, true);
         arrange();
+        const removePanes = blocks ? mobilePanes(bar) : null;
         current = {bar, destroy() {
+            removePanes?.();
             observer.disconnect();
             compact.removeEventListener('change', resize);
             laptop.removeEventListener('change', resize);

@@ -255,7 +255,7 @@ header.orbit-topbar {
     .orbit-topbar .orbit-more > summary { width: 32px; }
 }
 @media (max-width: 400px) {
-    header.orbit-topbar { --mark-width: 105px; --nav-gap: 2px; --nav-font: 600 11px/1.2 "Segoe UI", system-ui, sans-serif; }
+    header.orbit-topbar { --mark-width: min(105px, 29vw); --nav-gap: 2px; --nav-font: 600 11px/1.2 "Segoe UI", system-ui, sans-serif; }
     .orbit-topbar :is(.mi > .menu, summary, #save, #xr-save, [class*="menu-bar_file-group_"] > button:not(.orbit-brand-link)) { padding-inline: 3px !important; }
 }
 body.blocks-orbit:has(.orbit-topbar) [class*="gui_body-wrapper_"]:not([class*="gui_body-wrapper-without-menu-bar_"]) { height: calc(100% - 60px); }
@@ -345,3 +345,52 @@ body:has(> #workspace-loading) > :not(#workspace-loading) { visibility: hidden !
 .orbit-topbar .orbit-more .orbit-board-gear {max-width:none}
 .orbit-topbar .orbit-junior-upload[hidden] {display:none!important}
 .orbit-topbar button.orbit-junior-upload:not([hidden]) {background:#08796f!important;border-color:#2aaaa0!important;color:white!important}
+
+/* Fit the editor shell to the visual viewport. Keep Scratch's desktop
+   minimum inside its workspace instead of stretching the welcome screen
+   and every full-screen iframe on mobile browsers. */
+html:has(> body.blocks-orbit), body.blocks-orbit, body.blocks-orbit #app {
+    min-width: 0;
+    min-height: 0;
+}
+body.blocks-orbit #app:has(> section[aria-hidden="false"]) {
+    overflow: hidden;
+}
+.orbit-pane-switcher {display:none}
+@media (max-width:1023px), (max-height:639px) {
+    body.blocks-orbit [class*="gui_body-wrapper_"][class*="gui_flex-wrapper_"] {
+        overflow: auto;
+        overscroll-behavior: contain;
+        width: 100%;
+    }
+    body.blocks-orbit [class*="gui_flex-wrapper_"] > [class*="gui_editor-wrapper_"],
+    body.blocks-orbit [class*="gui_flex-wrapper_"] > [class*="gui_stage-and-target-wrapper_"] {
+        min-height: 580px;
+    }
+}
+@media (max-width:1023px) {
+    .orbit-pane-switcher {
+        display:flex;
+        height:42px;
+        padding:4px 8px;
+        gap:6px;
+        background:#e6f2f1;
+    }
+    .orbit-pane-switcher button {
+        flex:1;
+        border:1px solid #abcac7;
+        border-radius:7px;
+        color:#114950;
+        background:white;
+        font:600 13px "Segoe UI",sans-serif;
+        touch-action:manipulation;
+    }
+    .orbit-pane-switcher button[aria-pressed=true] {
+        color:white;
+        background:#08796f;
+        border-color:#08796f;
+    }
+    body.blocks-orbit .orbit-pane-switcher ~ [class*="gui_body-wrapper_"] {
+        height:calc(100% - 102px) !important;
+    }
+}

@@ -56,3 +56,13 @@ body.orbit-reference-layout>header,body.orbit-reference-layout.python-mode>heade
 @media(max-width:1150px){.orbit-reference-layout>.tabs>button{min-width:75px;padding:8px}.orbit-reference-layout .orbit-editor-strip{gap:4px}.orbit-reference-layout .orbit-stage-tools{width:auto;margin-left:auto}.orbit-reference-layout .tabs .run{margin-left:7px}.orbit-reference-layout .sprp{gap:6px;padding:8px 5px}.orbit-reference-layout .pt-actions button{padding:5px}.orbit-reference-layout .pt-tabs button{padding:8px 12px}}
 @media(max-width:900px){.orbit-reference-layout{overflow:auto}body.orbit-reference-layout>header,body.orbit-reference-layout.python-mode>header{height:auto;min-height:47px;flex-wrap:wrap}.orbit-reference-layout header .pname{width:130px;margin-left:0}.orbit-reference-layout header .seg{margin-left:auto}.orbit-reference-layout>.tabs{height:auto;min-height:45px;flex-wrap:wrap;row-gap:5px}.orbit-reference-layout .orbit-editor-strip{margin-left:8px}.orbit-reference-layout .orbit-stage-tools{margin-left:auto}.orbit-reference-layout main,.orbit-reference-layout.python-mode main{display:flex;flex-direction:column;overflow:visible;padding:0;flex:none}.orbit-reference-layout.python-mode #python-workspace{height:620px;min-height:520px;grid-template-columns:120px minmax(0,1fr);grid-template-rows:minmax(180px,1fr) var(--terminal-height,180px)}.orbit-reference-layout.python-mode .side{min-height:540px;max-width:600px;width:100%;align-self:center;overflow:visible!important}.orbit-reference-layout .side .stage{width:100%;max-width:none;max-height:none;min-height:0}.orbit-reference-layout .side .info{min-height:180px;flex:none}.orbit-reference-layout .pt-toolbar{flex-wrap:wrap;height:auto}.orbit-reference-layout .pt-actions{margin-left:auto;padding:4px}.orbit-reference-layout .orbit-output-tools{top:90px}.orbit-reference-layout .orbit-font-tools{right:10px}.orbit-reference-layout .orbit-tools-panel{left:auto;right:-120px}}
 @media(max-width:500px){.orbit-reference-layout .orbit-editor-strip{order:6;flex:1;justify-content:space-around;margin:0}.orbit-reference-layout .tabs .run{order:7}.orbit-reference-layout .orbit-stage-tools{display:none}.orbit-reference-layout header .seg{display:none}.orbit-reference-layout #python-workspace{grid-template-columns:105px minmax(0,1fr)!important}.orbit-reference-layout .pt-tabs button{padding:8px}.orbit-reference-layout .pt-actions button{font-size:10px!important;padding:4px}.orbit-reference-layout .orbit-font-tools{right:7px;bottom:15px}}
+
+@media (max-width: 380px) {
+    .orbit-reference-layout .pt-actions {
+        max-width:100%;
+        min-width:0;
+        overflow-x:auto;
+        flex-shrink:1;
+    }
+    .orbit-reference-layout .pt-actions button {flex-shrink:0}
+}
