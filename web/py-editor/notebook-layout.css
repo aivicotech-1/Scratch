@@ -16,3 +16,7 @@ body.notebook-mode #studio-notebook{padding:0;background:#fff;display:flex;flex-
 @media(max-width:1200px){.nb-footer{padding:9px 6px;gap:6px}.nb-footer-group{flex-wrap:nowrap}#studio-notebook .nb-footer button{padding:7px 6px;font-size:10px}.notebook-mode .nb-top-tools{gap:3px}.nb-workspace{grid-template-columns:136px minmax(0,1fr)}}
 @media(max-width:900px){body.notebook-mode #studio-notebook{height:650px;min-height:500px;flex:none}.nb-workspace{grid-template-columns:125px minmax(0,1fr)}.nb-scroll{padding:12px 8px}.nb-footer{justify-content:flex-start}.notebook-mode .nb-top-tools{margin-left:auto}}
 @media(max-width:520px){.nb-workspace{grid-template-columns:105px minmax(0,1fr)}.nb-side-heading{font-size:10px;padding:3px}.nb-scroll{padding:10px 4px}.nb-top-tools{order:6;flex:1;justify-content:space-around}.nb-footer-group{flex-wrap:wrap}.nb-statusbar{gap:6px;font-size:10px}.notebook-mode>.tabs>#tP{min-width:90px}#studio-notebook .notebook-cell{padding-left:4px;border-left-width:4px}}
+@media (max-width: 360px) {
+    body.notebook-mode .nb-top-tools {gap: 1px}
+    body.notebook-mode .nb-top-tools .nb-more-tools summary {padding-inline: 2px}
+}

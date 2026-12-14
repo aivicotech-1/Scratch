@@ -63,6 +63,12 @@ config.plugins.push(new HtmlWebpackPlugin({
     templateContent:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocks Orbit Paint</title></head><body><div id="paint-root"></div></body></html>'
 }));
 config.module.rules.push({
+    test: /[\\/](?:vm-manager-hoc\.jsx|shared-audio-context\.js|components[\\/]gui[\\/]gui\.jsx)$/,
+    include: path.join(root, 'scratch-editor/packages/scratch-gui/src'),
+    enforce: 'pre',
+    use: [{loader: path.join(root, 'scripts/orbit-audio-loader.cjs')}]
+});
+config.module.rules.push({
     test: /(?:menu-bar|stage-header|titled-hoc)\.jsx$/,
     include: path.join(root, 'scratch-editor/packages/scratch-gui/src'),
     enforce: 'pre',

@@ -37,3 +37,24 @@ body.ml-studio-open{overflow:hidden}#ml-studio[hidden],#ml-studio [hidden]{displ
  #ml-studio .ml-header>#ml-close{margin-left:0}
 }
 #ml-microphone-label{display:flex;align-items:center;gap:6px;font-size:13px;max-width:45%}#ml-microphone-label[hidden]{display:none}#ml-microphone-selector{min-width:0;max-width:300px;background:white;border:1px solid #ddd;border-radius:5px;padding:8px;color:#171717}#ml-microphone-refresh{border:1px solid #b9d3cd;border-radius:5px;padding:7px;background:white;color:#25483f}@media(max-width:700px){#ml-microphone-label{max-width:100%;width:100%}#ml-microphone-selector{flex:1}}
+
+/* Keep the project actions beside their project on small screens. */
+@media (max-width: 820px) {
+    .ml-library table { min-width:0; }
+    .ml-library thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .ml-library table, .ml-library tbody { display:block; }
+    .ml-library tr {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        padding:12px;
+        gap:8px;
+        border-bottom:1px solid #ded7e6;
+    }
+    .ml-library td, .ml-library .ml-row-actions { padding:0!important; border:0; }
+    .ml-library td:first-child, .ml-library .ml-row-actions {grid-column:1/-1}
+    .ml-library td:nth-child(3)::before {content:"Classes: "}
+    .ml-project-open {max-width:100%; overflow-wrap:anywhere}
+    .ml-library .ml-row-actions {display:flex;flex-wrap:wrap;gap:6px}
+    .ml-row-actions button {min-height:36px; padding:6px 10px; margin:0; background:#f2ebf8; border-radius:6px}
+    .ml-empty {text-align:center}
+}

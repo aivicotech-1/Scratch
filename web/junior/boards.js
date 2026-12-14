@@ -19,6 +19,43 @@ export function installBoardControls(boardButton,connectButton){
   connectButton.dataset.connected=String(state.phase==='connected');
   connectButton.title=state.phase==='connected'?state.deviceName:'Connect a board';
  });
+ // Keep the touch picker within the Junior frame. A native top-layer modal
+ // can crash Chromium when the previous editor has just released focus.
+ let background=[];
+ function showBoardDialog(dialog){
+  if(!matchMedia('(pointer: coarse)').matches){
+   document.body.append(dialog);
+   dialog.showModal();
+   return;
+  }
+  if(!background.length){
+   background=Array.from(document.body.children).filter(el=>!el.inert&&!el.matches('script,style,link,dialog,.board-overlay'));
+   background.forEach(el=>{el.inert=true;});
+  }
+  const layer=document.createElement('div');
+  layer.className='board-overlay';
+  layer.addEventListener('click',event=>{if(event.target===layer)dialog.close();});
+  const escape=event=>{
+   if(event.key==='Escape'&&modal===dialog&&dialog.open){
+    event.preventDefault();
+    dialog.close();
+   }
+  };
+  document.addEventListener('keydown',escape);
+  dialog.addEventListener('close',()=>{
+   document.removeEventListener('keydown',escape);
+   layer.remove();
+   // A second picker may already be open (Wizbot model selection).
+   if(modal===dialog){
+    background.forEach(el=>{el.inert=false;});
+    background=[];
+   }
+  },{once:true});
+  dialog.setAttribute('aria-modal','true');
+  layer.append(dialog);
+  document.body.append(layer);
+  dialog.show();
+ }
  function open(title,origin){
   if(modal?.open)modal.close();
   const dialog=document.createElement('dialog');dialog.className='board-dialog';dialog.setAttribute('aria-labelledby','board-dialog-title');
@@ -29,8 +66,9 @@ export function installBoardControls(boardButton,connectButton){
   let outside=false;const isOutside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
   dialog.addEventListener('pointerdown',e=>outside=e.target===dialog&&isOutside(e));
   dialog.addEventListener('click',e=>{if(outside&&e.target===dialog&&isOutside(e))dialog.close();outside=false;});
-  dialog.addEventListener('close',()=>{if(connection.state.phase==='connecting')connection.disconnect();dialog.remove();if(modal===dialog){modal=null;origin?.focus();}},{once:true});
-  modal=dialog;document.body.append(dialog);dialog.showModal();return {dialog,body};
+  modal=dialog;showBoardDialog(dialog);
+  dialog.addEventListener('close',()=>{if(connection.state.phase==='connecting')connection.disconnect();dialog.remove();if(modal===dialog){modal=null;const more=origin?.closest('details:not([open])');(more?.querySelector('summary')||origin)?.focus();}},{once:true});
+  return {dialog,body};
  }
  function chooseBoard(afterSelect){
   const {dialog,body}=open('Select Board',boardButton),grid=document.createElement('div');grid.className='board-grid';
