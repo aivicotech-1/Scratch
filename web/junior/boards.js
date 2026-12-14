@@ -1,12 +1,19 @@
 import {boards as robotBoards,wizbotModels,boardLabel} from './robot-connection.js';
-import {BoardHub} from '../boards/hub.js';
-import {openBoardPanel} from '../boards/panel.js';
-const boards=[...robotBoards,...['arduino','esp32','microbit'].map(id=>({id,name:{arduino:'Arduino',esp32:'ESP32',microbit:'micro:bit'}[id]}))];
+import {BoardHub,catalogue} from '../boards/hub.js';
+import {openBoardPanel,installBoardSettings} from '../boards/panel.js';
+const boards=[...robotBoards,...catalogue.filter(b=>['arduino','esp32','microbit'].includes(b.id)).map(b=>({...b,image:b.id+'-board.svg'}))];
 
 export function installBoardControls(boardButton,connectButton){
  const connection=new BoardHub();let modal=null;
+ const upload=document.createElement('button');
+ upload.type='button';upload.className='orbit-board-nav orbit-junior-upload';
+ upload.textContent='Upload code';upload.hidden=true;
+ upload.onclick=()=>openBoardPanel(connection,'upload');
+ connectButton.after(upload);
+ installBoardSettings(boardButton,connection);
  const button=(label,action)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b;};
  connection.subscribe(state=>{
+  upload.hidden=!['arduino','esp32'].includes(connection.id);
   boardButton.textContent='Board'+(state.board?': '+boardLabel(state):'')+' ▾';
   connectButton.textContent=state.phase==='connected'?'● Connected':state.phase==='connecting'?'Connecting…':'Connect';
   connectButton.dataset.connected=String(state.phase==='connected');
@@ -33,7 +40,7 @@ export function installBoardControls(boardButton,connectButton){
     if(board.id==='wizbot'){dialog.close();queueMicrotask(()=>chooseWizbot(afterSelect));return;}
     grid.querySelectorAll('button').forEach(b=>b.disabled=true);
     try{await connection.select(board.id);dialog.close();if(afterSelect)queueMicrotask(afterSelect);}catch(error){status.textContent=error.message;grid.querySelectorAll('button').forEach(b=>b.disabled=false);}
-   });card.className='board-card';card.setAttribute('aria-label',board.name);card.setAttribute('aria-pressed',String(connection.state.board===board));
+   });card.className='board-card';card.setAttribute('aria-label',board.name);card.setAttribute('aria-pressed',String(connection.state.board?.id===board.id));
    const name=document.createElement('span');name.textContent=board.name;if(board.image){const image=new Image();image.src='./art/'+board.image;image.alt='';card.append(image);}card.append(name);grid.append(card);
   }
   const none=button('No board',async()=>{try{await connection.select(null);dialog.close();}catch(error){status.textContent=error.message;}});
@@ -50,14 +57,14 @@ export function installBoardControls(boardButton,connectButton){
     try{await connection.select('wizbot',model.id);dialog.close();if(afterSelect)queueMicrotask(afterSelect);}
     catch(error){status.textContent=error.message;grid.querySelectorAll('button').forEach(b=>b.disabled=false);}
    });
-   card.className='board-card';card.setAttribute('aria-label',model.name);card.setAttribute('aria-pressed',String(connection.state.wizbotModel===model));
+   card.className='board-card';card.setAttribute('aria-label',model.name);card.setAttribute('aria-pressed',String(connection.id===model.id));
    const image=new Image();image.src='./art/'+model.image;image.alt='';const name=document.createElement('span');name.textContent=model.name;card.append(image,name);grid.append(card);
   }
   const back=button('← Back',()=>{dialog.close();queueMicrotask(()=>chooseBoard(afterSelect));});back.setAttribute('aria-label','Back to boards');
   body.append(grid,status,back);
  }
  function connect(){
-  if(connection.generic){openBoardPanel(connection);return;}
+  if(connection.generic){openBoardPanel(connection,'connect');return;}
   if(!connection.state.board){chooseBoard(connect);return;}
   const {dialog,body}=open('Connect to Port',connectButton);
   const selected=document.createElement('p');selected.textContent='Selected board: '+boardLabel(connection.state);
@@ -67,6 +74,9 @@ export function installBoardControls(boardButton,connectButton){
   const serialOptions=document.createElement('label');serialOptions.textContent='Baud rate ';const baud=document.createElement('select');baud.setAttribute('aria-label','Baud rate');
   for(const rate of [115200,57600,38400,19200,9600]){const option=document.createElement('option');option.value=rate;option.textContent=rate;baud.append(option);}serialOptions.append(baud);
   const allLabel=document.createElement('label'),all=document.createElement('input');all.type='checkbox';allLabel.append(all,document.createTextNode(' Show all Bluetooth devices (for renamed boards)'));
+  const prefs=connection.preferences;
+  if(!Array.from(baud.options).some(opt=>Number(opt.value)===prefs.baudRate))baud.add(new Option(prefs.baudRate,prefs.baudRate));
+  baud.value=String(prefs.baudRate);all.checked=prefs.showAll;
   const start=button('Choose device',()=>connection.connect(method,{showAll:all.checked,baudRate:Number(baud.value)}));start.className='board-primary';
   const disconnect=button('Disconnect',()=>connection.disconnect().catch(error=>status.textContent=error.message));
   const change=button('Change board',()=>{dialog.close();queueMicrotask(()=>chooseBoard(connect));});

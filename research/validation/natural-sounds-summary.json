@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "result": "passed",
+  "collection": {
+    "sounds": 28,
+    "categories": [
+      "birds",
+      "animals",
+      "water",
+      "weather",
+      "ambience",
+      "everyday"
+    ],
+    "totalBytes": 17985784,
+    "removedAudioUsed": false,
+    "mlRecordingsUsed": false
+  },
+  "workspaces": [
+    "Blocks",
+    "Junior",
+    "Python Editor",
+    "Notebook",
+    "3D/XR",
+    "Paint",
+    "ML"
+  ],
+  "browserReports": [
+    {
+      "file": "natural-sounds.json",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "file": "natural-sounds-blocks-xr.json",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "file": "natural-sounds-storage.json",
+      "checks": 7,
+      "pass": true
+    }
+  ],
+  "build": "webpack and asset packaging passed",
+  "removedAudioFilesExcluded": 357,
+  "licenseChecksPassed": 5,
+  "cameraUsed": false,
+  "microphoneUsed": false,
+  "userMLRecordingsUsed": false,
+  "changes": [
+    "Added 28 named real recordings with previews and source credits",
+    "Fixed Junior sequential audio execution",
+    "Fixed Python/Notebook browser-storage overflow and portable JSON/SB3 export",
+    "Fixed mobile sound-dialog header sizing",
+    "Verified download failures and delayed cancellation do not add unwanted sounds"
+  ],
+  "scope": "Automated decoding, full-clip rendering and browser playback; no subjective listening or physical speaker certification."
+}

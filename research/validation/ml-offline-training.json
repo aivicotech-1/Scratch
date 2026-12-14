@@ -1,0 +1,1008 @@
+{
+  "checks": [
+    {
+      "name": "Text / three topics / js progress",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js unseen \"I would like to eat a hamburger\"",
+      "passed": true,
+      "details": {
+        "expected": "Food",
+        "actual": "Food"
+      }
+    },
+    {
+      "name": "Text / three topics / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js unseen \"We are cooking noodles for dinner\"",
+      "passed": true,
+      "details": {
+        "expected": "Food",
+        "actual": "Food"
+      }
+    },
+    {
+      "name": "Text / three topics / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js unseen \"I need to fly to Berlin tomorrow\"",
+      "passed": true,
+      "details": {
+        "expected": "Travel",
+        "actual": "Travel"
+      }
+    },
+    {
+      "name": "Text / three topics / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js unseen \"I bought a ticket for my train journey\"",
+      "passed": true,
+      "details": {
+        "expected": "Travel",
+        "actual": "Travel"
+      }
+    },
+    {
+      "name": "Text / three topics / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js unseen \"Heavy rain and strong winds are expected\"",
+      "passed": true,
+      "details": {
+        "expected": "Weather",
+        "actual": "Weather"
+      }
+    },
+    {
+      "name": "Text / three topics / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js unseen \"It is a cold snowy day\"",
+      "passed": true,
+      "details": {
+        "expected": "Weather",
+        "actual": "Weather"
+      }
+    },
+    {
+      "name": "Text / three topics / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js cancellation",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / js invalid input",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python progress",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python unseen \"I would like to eat a hamburger\"",
+      "passed": true,
+      "details": {
+        "expected": "Food",
+        "actual": "Food"
+      }
+    },
+    {
+      "name": "Text / three topics / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python unseen \"We are cooking noodles for dinner\"",
+      "passed": true,
+      "details": {
+        "expected": "Food",
+        "actual": "Food"
+      }
+    },
+    {
+      "name": "Text / three topics / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python unseen \"I need to fly to Berlin tomorrow\"",
+      "passed": true,
+      "details": {
+        "expected": "Travel",
+        "actual": "Travel"
+      }
+    },
+    {
+      "name": "Text / three topics / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python unseen \"I bought a ticket for my train journey\"",
+      "passed": true,
+      "details": {
+        "expected": "Travel",
+        "actual": "Travel"
+      }
+    },
+    {
+      "name": "Text / three topics / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python unseen \"Heavy rain and strong winds are expected\"",
+      "passed": true,
+      "details": {
+        "expected": "Weather",
+        "actual": "Weather"
+      }
+    },
+    {
+      "name": "Text / three topics / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python unseen \"It is a cold snowy day\"",
+      "passed": true,
+      "details": {
+        "expected": "Weather",
+        "actual": "Weather"
+      }
+    },
+    {
+      "name": "Text / three topics / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python cancellation",
+      "passed": true
+    },
+    {
+      "name": "Text / three topics / python invalid input",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js progress",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js unseen [-94,100020]",
+      "passed": true,
+      "details": {
+        "expected": "Cold",
+        "actual": "Cold"
+      }
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js unseen [4,99950]",
+      "passed": true,
+      "details": {
+        "expected": "Warm",
+        "actual": "Warm"
+      }
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js unseen [108,100130]",
+      "passed": true,
+      "details": {
+        "expected": "Hot",
+        "actual": "Hot"
+      }
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js cancellation",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js invalid input",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python progress",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python unseen [-94,100020]",
+      "passed": true,
+      "details": {
+        "expected": "Cold",
+        "actual": "Cold"
+      }
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python unseen [4,99950]",
+      "passed": true,
+      "details": {
+        "expected": "Warm",
+        "actual": "Warm"
+      }
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python unseen [108,100130]",
+      "passed": true,
+      "details": {
+        "expected": "Hot",
+        "actual": "Hot"
+      }
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python cancellation",
+      "passed": true
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python invalid input",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / js progress",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / js unseen [-5.5]",
+      "passed": true,
+      "details": {
+        "expected": -9.5,
+        "actual": -9.48156061256438
+      }
+    },
+    {
+      "name": "Regression / linear / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / js unseen [3.7]",
+      "passed": true,
+      "details": {
+        "expected": 18.1,
+        "actual": 18.10942317965718
+      }
+    },
+    {
+      "name": "Regression / linear / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / js cancellation",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / js invalid input",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / python progress",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / python unseen [-5.5]",
+      "passed": true,
+      "details": {
+        "expected": -9.5,
+        "actual": -9.50159032246931
+      }
+    },
+    {
+      "name": "Regression / linear / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / python unseen [3.7]",
+      "passed": true,
+      "details": {
+        "expected": 18.1,
+        "actual": 18.145283308441005
+      }
+    },
+    {
+      "name": "Regression / linear / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / python cancellation",
+      "passed": true
+    },
+    {
+      "name": "Regression / linear / python invalid input",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / js progress",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / js unseen [2.5,1.2]",
+      "passed": true,
+      "details": {
+        "expected": 21.4,
+        "actual": 21.642213412220837
+      }
+    },
+    {
+      "name": "Regression / multivariable / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / js unseen [-4.3,3.5]",
+      "passed": true,
+      "details": {
+        "expected": 0.9,
+        "actual": 0.8719564297752918
+      }
+    },
+    {
+      "name": "Regression / multivariable / js roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / js cancellation",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / js invalid input",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / python progress",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / python unseen [2.5,1.2]",
+      "passed": true,
+      "details": {
+        "expected": 21.4,
+        "actual": 21.549526222474917
+      }
+    },
+    {
+      "name": "Regression / multivariable / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / python unseen [-4.3,3.5]",
+      "passed": true,
+      "details": {
+        "expected": 0.9,
+        "actual": 0.9673647243816994
+      }
+    },
+    {
+      "name": "Regression / multivariable / python roundtrip prediction",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / python cancellation",
+      "passed": true
+    },
+    {
+      "name": "Regression / multivariable / python invalid input",
+      "passed": true
+    },
+    {
+      "name": "CSV rejects missing value",
+      "passed": true
+    },
+    {
+      "name": "CSV rejects inconsistent dimensions",
+      "passed": true
+    },
+    {
+      "name": "CSV rejects nonfinite",
+      "passed": true
+    },
+    {
+      "name": "Python image 1024 train and restore class 0",
+      "passed": true
+    },
+    {
+      "name": "Python image 1024 train and restore class 1",
+      "passed": true
+    },
+    {
+      "name": "Python pose 99 train and restore class 0",
+      "passed": true
+    },
+    {
+      "name": "Python pose 99 train and restore class 1",
+      "passed": true
+    },
+    {
+      "name": "Python hand 63 train and restore class 0",
+      "passed": true
+    },
+    {
+      "name": "Python hand 63 train and restore class 1",
+      "passed": true
+    },
+    {
+      "name": "Python audio 2000 train and restore class 0",
+      "passed": true
+    },
+    {
+      "name": "Python audio 2000 train and restore class 1",
+      "passed": true
+    },
+    {
+      "name": "Python audio 2032 train and restore class 0",
+      "passed": true
+    },
+    {
+      "name": "Python audio 2032 train and restore class 1",
+      "passed": true
+    },
+    {
+      "name": "No capture devices requested",
+      "passed": true
+    },
+    {
+      "name": "No page errors",
+      "passed": true
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Text / three topics / js",
+      "metric": 1,
+      "evaluation": "held-out",
+      "trainCount": 21,
+      "testCount": 3,
+      "predictions": [
+        {
+          "input": "I would like to eat a hamburger",
+          "expected": "Food",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Food",
+                "score": 1
+              },
+              {
+                "label": "Weather",
+                "score": 2.2360459573715885e-25
+              },
+              {
+                "label": "Travel",
+                "score": 6.343074345963666e-28
+              }
+            ]
+          }
+        },
+        {
+          "input": "We are cooking noodles for dinner",
+          "expected": "Food",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Food",
+                "score": 1
+              },
+              {
+                "label": "Weather",
+                "score": 4.0672747593127005e-15
+              },
+              {
+                "label": "Travel",
+                "score": 3.128585518758848e-19
+              }
+            ]
+          }
+        },
+        {
+          "input": "I need to fly to Berlin tomorrow",
+          "expected": "Travel",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Travel",
+                "score": 1
+              },
+              {
+                "label": "Weather",
+                "score": 1.3301768575502138e-9
+              },
+              {
+                "label": "Food",
+                "score": 7.451461114804658e-10
+              }
+            ]
+          }
+        },
+        {
+          "input": "I bought a ticket for my train journey",
+          "expected": "Travel",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Travel",
+                "score": 1
+              },
+              {
+                "label": "Food",
+                "score": 5.411983737005154e-19
+              },
+              {
+                "label": "Weather",
+                "score": 1.2965157007412744e-25
+              }
+            ]
+          }
+        },
+        {
+          "input": "Heavy rain and strong winds are expected",
+          "expected": "Weather",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Weather",
+                "score": 1
+              },
+              {
+                "label": "Travel",
+                "score": 6.249250383799556e-24
+              },
+              {
+                "label": "Food",
+                "score": 3.802262108251447e-26
+              }
+            ]
+          }
+        },
+        {
+          "input": "It is a cold snowy day",
+          "expected": "Weather",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Weather",
+                "score": 1
+              },
+              {
+                "label": "Travel",
+                "score": 3.3897821615641588e-12
+              },
+              {
+                "label": "Food",
+                "score": 1.184508356200445e-13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Text / three topics / python",
+      "metric": 1,
+      "evaluation": "held-out",
+      "trainCount": 21,
+      "testCount": 3,
+      "predictions": [
+        {
+          "input": "I would like to eat a hamburger",
+          "expected": "Food",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Food",
+                "score": 1
+              },
+              {
+                "label": "Travel",
+                "score": 3.03194806246928e-26
+              },
+              {
+                "label": "Weather",
+                "score": 1.9575145959730676e-32
+              }
+            ]
+          }
+        },
+        {
+          "input": "We are cooking noodles for dinner",
+          "expected": "Food",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Food",
+                "score": 1
+              },
+              {
+                "label": "Weather",
+                "score": 1.2285388416331845e-23
+              },
+              {
+                "label": "Travel",
+                "score": 3.572143616848942e-24
+              }
+            ]
+          }
+        },
+        {
+          "input": "I need to fly to Berlin tomorrow",
+          "expected": "Travel",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Travel",
+                "score": 1
+              },
+              {
+                "label": "Food",
+                "score": 3.839976513847487e-12
+              },
+              {
+                "label": "Weather",
+                "score": 2.7712657246149023e-19
+              }
+            ]
+          }
+        },
+        {
+          "input": "I bought a ticket for my train journey",
+          "expected": "Travel",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Travel",
+                "score": 1
+              },
+              {
+                "label": "Food",
+                "score": 4.897214144622408e-12
+              },
+              {
+                "label": "Weather",
+                "score": 3.0993439748244813e-24
+              }
+            ]
+          }
+        },
+        {
+          "input": "Heavy rain and strong winds are expected",
+          "expected": "Weather",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Weather",
+                "score": 1
+              },
+              {
+                "label": "Travel",
+                "score": 3.0769708444028227e-18
+              },
+              {
+                "label": "Food",
+                "score": 3.341746565841814e-22
+              }
+            ]
+          }
+        },
+        {
+          "input": "It is a cold snowy day",
+          "expected": "Weather",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Weather",
+                "score": 0.999994158744812
+              },
+              {
+                "label": "Travel",
+                "score": 0.000005820751994178863
+              },
+              {
+                "label": "Food",
+                "score": 1.8940694845870354e-10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / js",
+      "metric": 1,
+      "evaluation": "held-out",
+      "trainCount": 45,
+      "testCount": 9,
+      "predictions": [
+        {
+          "input": [
+            -94,
+            100020
+          ],
+          "expected": "Cold",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Cold",
+                "score": 0.9979931116104126
+              },
+              {
+                "label": "Warm",
+                "score": 0.002006888622418046
+              },
+              {
+                "label": "Hot",
+                "score": 2.720639891151677e-8
+              }
+            ]
+          }
+        },
+        {
+          "input": [
+            4,
+            99950
+          ],
+          "expected": "Warm",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Warm",
+                "score": 0.9916319251060486
+              },
+              {
+                "label": "Hot",
+                "score": 0.0051223584450781345
+              },
+              {
+                "label": "Cold",
+                "score": 0.003245712025091052
+              }
+            ]
+          }
+        },
+        {
+          "input": [
+            108,
+            100130
+          ],
+          "expected": "Hot",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Hot",
+                "score": 0.9977197051048279
+              },
+              {
+                "label": "Warm",
+                "score": 0.0022791316732764244
+              },
+              {
+                "label": "Cold",
+                "score": 0.0000011602935501286993
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Numbers / three classes and mixed scales / python",
+      "metric": 1,
+      "evaluation": "held-out",
+      "trainCount": 45,
+      "testCount": 9,
+      "predictions": [
+        {
+          "input": [
+            -94,
+            100020
+          ],
+          "expected": "Cold",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Cold",
+                "score": 0.9981628060340881
+              },
+              {
+                "label": "Warm",
+                "score": 0.001837169285863638
+              },
+              {
+                "label": "Hot",
+                "score": 4.184401092288681e-8
+              }
+            ]
+          }
+        },
+        {
+          "input": [
+            4,
+            99950
+          ],
+          "expected": "Warm",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Warm",
+                "score": 0.9961484670639038
+              },
+              {
+                "label": "Hot",
+                "score": 0.0028023046907037497
+              },
+              {
+                "label": "Cold",
+                "score": 0.0010492635192349553
+              }
+            ]
+          }
+        },
+        {
+          "input": [
+            108,
+            100130
+          ],
+          "expected": "Hot",
+          "prediction": {
+            "scores": [
+              {
+                "label": "Hot",
+                "score": 0.9990673661231995
+              },
+              {
+                "label": "Warm",
+                "score": 0.0009326493018306792
+              },
+              {
+                "label": "Cold",
+                "score": 3.1719476822900106e-8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regression / linear / js",
+      "metric": 0.1088963591584924,
+      "evaluation": "held-out",
+      "trainCount": 48,
+      "testCount": 12,
+      "predictions": [
+        {
+          "input": [
+            -5.5
+          ],
+          "expected": -9.5,
+          "prediction": {
+            "value": -9.48156061256438
+          }
+        },
+        {
+          "input": [
+            3.7
+          ],
+          "expected": 18.1,
+          "prediction": {
+            "value": 18.10942317965718
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regression / linear / python",
+      "metric": 0.0994044742864064,
+      "evaluation": "held-out",
+      "trainCount": 48,
+      "testCount": 12,
+      "predictions": [
+        {
+          "input": [
+            -5.5
+          ],
+          "expected": -9.5,
+          "prediction": {
+            "value": -9.50159032246931
+          }
+        },
+        {
+          "input": [
+            3.7
+          ],
+          "expected": 18.1,
+          "prediction": {
+            "value": 18.145283308441005
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regression / multivariable / js",
+      "metric": 0.3534171342484031,
+      "evaluation": "held-out",
+      "trainCount": 48,
+      "testCount": 12,
+      "predictions": [
+        {
+          "input": [
+            2.5,
+            1.2
+          ],
+          "expected": 21.4,
+          "prediction": {
+            "value": 21.642213412220837
+          }
+        },
+        {
+          "input": [
+            -4.3,
+            3.5
+          ],
+          "expected": 0.9,
+          "prediction": {
+            "value": 0.8719564297752918
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regression / multivariable / python",
+      "metric": 0.4040473591502637,
+      "evaluation": "held-out",
+      "trainCount": 48,
+      "testCount": 12,
+      "predictions": [
+        {
+          "input": [
+            2.5,
+            1.2
+          ],
+          "expected": 21.4,
+          "prediction": {
+            "value": 21.549526222474917
+          }
+        },
+        {
+          "input": [
+            -4.3,
+            3.5
+          ],
+          "expected": 0.9,
+          "prediction": {
+            "value": 0.9673647243816994
+          }
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "mediaRequests": 0,
+  "limitations": [
+    "Offline text examples and controlled numeric datasets do not establish accuracy on arbitrary user data.",
+    "Media feature tests validate Python training and serialization, not fresh camera or microphone accuracy."
+  ],
+  "passed": 91,
+  "failed": 0
+}

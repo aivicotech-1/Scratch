@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "text classify js 0 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "text classify python 1 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "num classify js 2 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "num classify python 3 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "num reg js 4 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "num reg python 5 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "num reg js 6 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "num reg python 7 UI import, prediction, save and export",
+      "passed": true
+    },
+    {
+      "name": "text js predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "text python predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "num js predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "num python predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "num js predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "num python predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "num js predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "num python predictions unchanged after browser restart",
+      "passed": true
+    },
+    {
+      "name": "Python runtime selector, Train button, progress and actual inference",
+      "passed": true
+    },
+    {
+      "name": "Cancel an active Python retrain preserves predictions and saved weights",
+      "passed": true
+    },
+    {
+      "name": "Python training starts again after cancellation",
+      "passed": true
+    },
+    {
+      "name": "Python worker rejects unsupported audio dimensions",
+      "passed": true
+    },
+    {
+      "name": "No camera, microphone or page errors",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "mediaRequests": 0,
+  "passed": 21,
+  "failed": 0
+}

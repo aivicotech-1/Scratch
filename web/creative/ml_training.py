@@ -69,6 +69,14 @@ class Cancelled(Exception):
     pass
 
 
+def image_training_split(data, rows, training):
+    """Only training examples may contribute to image matching after export."""
+    if data['kind'] != 'image':
+        return {}
+    included = {id(row) for row in training}
+    return {'imageTrainingIndices': [i for i, row in enumerate(rows) if id(row) in included]}
+
+
 def train_dense(data, progress, cancel):
     """Train a small dense network and export little-endian float32 weights."""
     if cancel():
@@ -92,6 +100,9 @@ def train_dense(data, progress, cancel):
     x = np.array([r['features'] for r in training], dtype=np.float64)
     mean, sd = x.mean(axis=0), x.std(axis=0)
     sd[sd == 0] = 1
+    # Match the 10x limit for normalized pose coordinates in ml-engine.js.
+    if data['kind'] == 'pose':
+        sd = np.maximum(sd, 0.1)
     x = ((x - mean) / sd).astype(np.float32)
     target_stats = None
     if regression:
@@ -149,7 +160,7 @@ def train_dense(data, progress, cancel):
                 'labels': labels, 'regression': regression, 'metric': metric,
                 'metricName': 'RMSE' if regression else 'accuracy',
                 'evaluation': 'held-out' if validation else 'training only',
-                'trainCount': len(training), 'testCount': len(validation),
+                **image_training_split(data, rows, training), 'trainCount': len(training), 'testCount': len(validation),
                 'runtime': 'python', 'engine': 'TensorFlow ' + tf.__version__}
     finally:
         del model, optimizer
@@ -172,6 +183,9 @@ def train_numpy(data, progress, cancel):
     raw = np.array([r['features'] for r in training], dtype=np.float64)
     mean, sd = raw.mean(axis=0), raw.std(axis=0)
     sd[sd == 0] = 1
+    # Match the 10x limit for normalized pose coordinates in ml-engine.js.
+    if data['kind'] == 'pose':
+        sd = np.maximum(sd, 0.1)
     x = (raw - mean) / sd
     target_stats = None
     if regression:
@@ -234,7 +248,7 @@ def train_numpy(data, progress, cancel):
             'stats': {'mean': mean.tolist(), 'sd': sd.tolist()}, 'targetStats': target_stats,
             'labels': labels, 'regression': regression, 'metric': metric,
             'metricName': 'RMSE' if regression else 'accuracy', 'evaluation': 'held-out' if validation else 'training only',
-            'trainCount': len(training), 'testCount': len(validation), 'runtime': 'python', 'engine': 'NumPy ' + np.__version__ + ' / Adam dense network'}
+            **image_training_split(data, rows, training), 'trainCount': len(training), 'testCount': len(validation), 'runtime': 'python', 'engine': 'NumPy ' + np.__version__ + ' / Adam dense network'}
 
 
 class TrainingJobs:

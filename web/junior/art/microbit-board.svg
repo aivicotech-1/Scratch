@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <title>micro:bit with LED matrix</title>
+  <g stroke="#163d50" stroke-width="3" stroke-linejoin="round">
+    <rect x="6" y="17" width="116" height="94" rx="10" fill="#24364c"/>
+    <path d="M12 32l17-10h13L12 40zm104 0L99 22H86l30 18z" fill="#57d9c1" stroke="none"/>
+    <path d="M45 32h38M45 41h38M45 50h38M45 59h38M45 68h38" stroke="#774955" stroke-width="6" stroke-dasharray="6 2"/>
+    <path d="M53 32h6m10 0h6M45 41h38M45 50h38M53 59h22m-14 9h6" stroke="#ff655c" stroke-width="6" stroke-dasharray="6 2"/>
+    <path d="M13 47h21v21H13zm81 0h21v21H94z" fill="#d8e9ed"/>
+    <circle cx="23" cy="57" r="5" fill="#152e42"/><circle cx="105" cy="57" r="5" fill="#152e42"/>
+    <path d="M10 87h108v15q0 6-6 6H16q-6 0-6-6z" fill="#f9ca64" stroke="none"/>
+    <path d="M20 98h91" stroke-width="10" stroke-linecap="round" stroke-dasharray=".1 22"/>
+    <path d="M31 86v24m22-24v24m22-24v24m22-24v24"/>
+  </g>
+</svg>

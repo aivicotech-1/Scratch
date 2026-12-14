@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-11",
+  "counts": {
+    "sprites": 63,
+    "costumes": 95,
+    "sounds": 298,
+    "backdrops": 22
+  },
+  "assets": 414,
+  "music": 61,
+  "checks": [
+    "Credits inventory, search, source/license links and branding",
+    "All 475 images/music/sounds decode; audio full-length render is finite and non-silent",
+    "Junior: all 21 instrument controls plus sound playback and Stop",
+    "Blocks: Orbit starter, Fish library import, 21 instruments/18 drums and SB3 roundtrip",
+    "Python: all 298 sound-library entries start/stop through production playback",
+    "python: sprite/backdrop/sound selection, portable embedded media, code execution and reload",
+    "notebook: sprite/backdrop/sound selection, portable embedded media, code execution and reload",
+    "Paint: reviewed backdrop imports as editable vector artwork",
+    "XR and ML Credits links",
+    "Home credits and mobile Credits layout"
+  ],
+  "pageErrors": [],
+  "limitations": [
+    "This review covers bundled library media, starter media and music samples; it is not a legal clearance for all application dependencies or user-uploaded content.",
+    "Existing saved projects with embedded media retain their original media.",
+    "Block-Studio code ownership remains unconfirmed."
+  ],
+  "focusedRegressionTests": [
+    "test-py-editor-sprites.cjs",
+    "test-py-editor-backdrops.cjs",
+    "test-py-editor-sound-library.cjs --ui-only",
+    "test-junior-library-close.cjs",
+    "test-junior-media-compatibility.cjs"
+  ],
+  "distributionAudit": {
+    "previousAssetsChecked": 1347,
+    "exactOldMediaMatches": [],
+    "packagedLibraryFiles": 414
+  }
+}

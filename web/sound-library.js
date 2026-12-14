@@ -85,6 +85,29 @@
         }
         const download = document.createElement('a'); download.href = soundURL(item); download.download = item.name + '.wav'; download.textContent = 'Download';
         download.setAttribute('aria-label', 'Download ' + item.name); actions.append(download);
+        let downloading = false;
+        download.onclick = async event => {
+          event.preventDefault();
+          if (downloading) return;
+          downloading = true; download.setAttribute('aria-disabled', 'true');
+          status.textContent = 'Downloading ' + item.name + '…';
+          try {
+            const response = await fetch(soundURL(item));
+            if (!response.ok) throw Error('Download failed');
+            const blob = await response.blob();
+            if (!dialog.open || active !== current) return;
+            // A blob URL keeps CDN Content-Disposition headers from replacing the readable name.
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = item.name + '.wav'; link.hidden = true;
+            document.body.append(link);
+            try { link.click(); } finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+            status.textContent = 'Downloaded ' + item.name + '.';
+          } catch (_) {
+            if (dialog.open && active === current) status.textContent = 'Could not download ' + item.name + '. Try again.';
+          } finally {
+            downloading = false; download.removeAttribute('aria-disabled');
+          }
+        };
         const source = document.createElement('a'); source.href = item.source; source.target = '_blank'; source.rel = 'noopener'; source.textContent = 'Recording source'; source.className = 'orbit-natural-source'; card.append(source);
         grid.append(card);
       }

@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Panel I²C/SPI controls, firmware pin details and narrow layout",
+    "python real Python worker peripheral byte lists",
+    "python micro:bit USB live commands and readings",
+    "notebook real Python worker peripheral byte lists",
+    "notebook micro:bit USB live commands and readings",
+    "Main Blocks registered VM reporters execute bus transactions"
+  ],
+  "errors": [],
+  "hardware": "Simulated devices only; not physical verification."
+}

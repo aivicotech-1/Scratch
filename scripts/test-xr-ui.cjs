@@ -23,10 +23,20 @@ const {chromium}=require(root+'/scratch-editor/node_modules/playwright');
  });
  await check('Compact header keeps Sounds, Credits and Board controls available in More',async()=>{
   await p.locator('#xr-header-more summary').click();
-  for(const selector of ['[data-orbit-sound-library]','.orbit-board-nav','a[href="/credits.html"]','#xr-settings'])for(const control of await p.locator('#xr-header-more '+selector).all())assert(await control.isVisible());
-  assert.equal(await p.locator('#xr-header-more .orbit-board-nav').count(),2);
+  const more=p.locator('#xr-header-more'),gear=more.locator('.orbit-board-gear');
+  for(const selector of ['[data-orbit-sound-library]','[aria-label="Select board"]','[aria-label="Connect board"]','a[href="/credits.html"]','#xr-settings'])assert(await more.locator(selector).isVisible(),selector);
+  assert.equal(await gear.count(),1);
+  assert(await gear.isHidden(),'Settings must stay hidden until a board is selected');
+  assert.equal(await more.locator('.orbit-board-nav:visible').count(),2);
   await p.locator('#xr-header-more [data-orbit-sound-library]').click();await p.getByRole('dialog',{name:'Sound library'}).waitFor();await p.keyboard.press('Escape');
-  await p.locator('#xr-header-more summary').click();await p.getByRole('button',{name:'Select board',exact:true}).click();await p.getByRole('dialog',{name:'Blocks Orbit boards'}).waitFor();await p.keyboard.press('Escape');
+  await p.locator('#xr-header-more summary').click();await p.getByRole('button',{name:'Select board',exact:true}).click();const boards=p.getByRole('dialog',{name:'Blocks Orbit boards'});await boards.waitFor();
+  await boards.locator('.orbit-board-grid button[value="arduino"]').click();
+  await boards.getByRole('heading',{name:'Arduino Settings'}).waitFor();
+  await p.keyboard.press('Escape');
+  if(!await more.evaluate(e=>e.open))await more.locator('summary').click();
+  assert.equal(await more.locator('.orbit-board-nav:visible').count(),3);
+  await gear.click();await boards.getByRole('heading',{name:'Arduino Settings'}).waitFor();
+  await p.keyboard.press('Escape');
  });
  await check('Compact panels support keyboard navigation, Escape, backdrop close and selection retention',async()=>{
   await p.locator('#xr-toggle-tools').click();assert.equal(await p.locator('#xr-toggle-tools').getAttribute('aria-expanded'),'true');await panel('library');await p.locator('#xr-library').getByRole('button',{name:'Sphere',exact:true}).click();assert.equal(await p.locator('#xr-toggle-properties').getAttribute('aria-expanded'),'true');const selected=await p.locator('#xr-object-name').inputValue();await p.keyboard.press('Escape');assert.equal(await p.locator('#xr-toggle-properties').getAttribute('aria-expanded'),'false');assert.equal(await p.locator('#xr-toggle-properties').evaluate(e=>e===document.activeElement),true);await p.locator('#xr-toggle-properties').click();assert.equal(await p.locator('#xr-object-name').inputValue(),selected);await p.locator('#xr-object-name').fill('Mobile sphere');await p.locator('#xr-object-name').press('Tab');await p.getByRole('button',{name:'Close properties',exact:true}).click();await p.locator('#xr-toggle-tools').click();await p.locator('#xr-scene-tools').focus();await p.keyboard.press('Shift+Tab');assert(await p.evaluate(()=>!!document.activeElement.closest('.xr-left,.xr-tool-rail')));const stage=await p.locator('#xr-stage').boundingBox();await p.mouse.click(stage.x+stage.width-4,stage.y+100);assert.equal(await p.locator('#xr-toggle-tools').getAttribute('aria-expanded'),'false');assert((await save()).objects.some(o=>o.name==='Mobile sphere'));

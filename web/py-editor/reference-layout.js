@@ -46,9 +46,9 @@
     const b=stageTools.querySelector('[data-s="'+size+'"]');paint(b,kind,label);b.onclick=()=>{document.body.dataset.stageSize=size;stageTools.querySelectorAll('[data-s]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));};
   }
   stageTools.prepend($('sShot'));
-  const firmware=document.querySelector('[data-a="fw"]');firmware.hidden=false;firmware.disabled=true;paint(firmware,'upload','Firmware upload is not available in browser Python','Upload Firmware');stageTools.prepend(firmware);
+  const firmware=document.querySelector('[data-a="fw"]');firmware.hidden=false;firmware.disabled=false;paint(firmware,'upload','Open board firmware options','Firmware');stageTools.prepend(firmware);
   document.body.dataset.stageSize='480';stageTools.querySelector('[data-s="480"]').setAttribute('aria-pressed','true');
-  const mode=document.querySelector('header .seg');mode.hidden=false;$('mStage').hidden=false;$('mUp').hidden=false;$('mUp').disabled=true;$('mUp').title='Upload mode is not available in the browser Python runtime';$('mStage').onclick=()=>window.tab('tP');
+  const mode=document.querySelector('header .seg');mode.hidden=false;$('mStage').hidden=false;$('mUp').hidden=false;$('mUp').disabled=false;$('mUp').title='Prepare a standalone program';$('mStage').onclick=()=>window.tab('tP');
   paint(header.querySelector('[data-a="save"]'),'save','Save Python project');
   for(const [id,kind,label]of [['hTr','trophy','Achievements are not available'],['hLang','globe','Interface language: English']]){$(id).hidden=false;$(id).disabled=true;paint($(id),kind,label);}
   $('hSign').hidden=false;$('hSign').disabled=true;$('hSign').title='Accounts are not available yet';$('hSign').textContent='Sign In';

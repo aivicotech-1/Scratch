@@ -1,0 +1,1 @@
+{"passed":true,"checks":["ESP32 Python GPIO, I2C/SPI, readings and XR scene update","micro:bit LED, button, acceleration and temperature Python API","Quarky, Wizbot and Maxx Python movement helpers"],"hardware":"Simulated serial and BLE devices"}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "XR Python Wi-Fi GPIO/ADC/SPI and scene update",
+    "XR Python Bluetooth compass/PWM/UART/events and device information"
+  ],
+  "errors": [],
+  "hardware": "Simulated TCP ESP32 and Bluetooth GATT services"
+}

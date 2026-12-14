@@ -33,9 +33,10 @@ async function perform(id,text,options){
     const project=available.find(p=>p.id===id)||available.find(p=>p.name===id);
     if(!project)throw Error('Saved model not found. Train and save it in Machine Learning first.');
     check();let cached=models.get(project.id);
-    if(!cached||cached.snapshot!==JSON.stringify(project.trained)){
+    const snapshot=JSON.stringify(project.trained);
+    if(!cached||cached.snapshot!==snapshot||(project.kind==='image'&&cached.updated!==project.updated)){
         cached?.model.dispose();
-        cached={snapshot:JSON.stringify(project.trained),model:await E.restore(project.trained)};models.set(project.id,cached);
+        cached={snapshot,updated:project.updated,model:await E.restore(project.trained)};models.set(project.id,cached);
     }
     check();let features,frame=options?.image;
     if(project.kind==='text'){
@@ -73,10 +74,13 @@ async function perform(id,text,options){
                 const boxes=await E.detect(frame,cached.model,project.trained,.65,{check});check();
                 return {boxes,label:boxes[0]?.label||'No objects',confidence:boxes[0]?.score||0};
             }
-            features=await E.visualFeatures(project.kind,frame);
+            if(project.kind!=='image')features=await E.visualFeatures(project.kind,frame);
         }
     }
-    check();const result=await E.predict(cached.model,project.trained,features);check();
+    check();
+    const result=project.kind==='image'?await E.predictImage(cached.model,project,frame,check):await E.predict(cached.model,project.trained,features);
+    check();
+    if(result.recognized===false)return result;
     return {...result,label:'value'in result?String(result.value):result.scores[0].label,confidence:result.scores?.[0]?.score??0};
 }
 window.addEventListener('pagehide',()=>{stopCamera();for(const item of models.values())item.model.dispose();models.clear();});

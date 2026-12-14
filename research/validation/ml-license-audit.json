@@ -1,0 +1,85 @@
+{
+  "auditDate": "2026-12-11",
+  "timezone": "Asia/Karachi",
+  "status": "Bundled ML scope audited; identified notice gaps fixed; wider provenance limitations remain",
+  "scope": "Bundled ML model weights and their direct JavaScript/Python runtimes, including shared Junior/Python vision models and identified embedded JS/NumPy notices.",
+  "inventory": "web/ml-licenses/inventory.json",
+  "credits": "/credits.html#ml-credits",
+  "summary": {
+    "components": 24,
+    "files": 108,
+    "notices": 33,
+    "audioFiles": 0
+  },
+  "fixes": [
+    "Added a model/runtime inventory with exact hashes, source URLs and publisher model-license evidence.",
+    "Retained both original Vincent Mühler and Vladimir Mandic face-api copyright notices.",
+    "Added identified TensorFlow.js embedded dependency notices for core-js, regenerator-runtime, Long.js and seedrandom, including PRNG credits.",
+    "Published CPython license/history and all 20 license/notice files from the exact NumPy wheel.",
+    "Kept complete MediaPipe license text including the supplemental Lucent notice.",
+    "Added searchable model/runtime credits with local license links while preserving Blocks Orbit branding and 118 artwork credits.",
+    "Added build/packaging checks for missing licenses, missing publisher evidence, changed files, new unreviewed files and restored audio.",
+    "Corrected the historical SOURCES.json digest for its existing LF line endings; runtime and model hashes were not changed.",
+    "Added scoped Git attributes to preserve audited upstream file bytes across Windows/Linux checkouts."
+  ],
+  "validation": {
+    "source": {
+      "components": 24,
+      "files": 108,
+      "notices": 33,
+      "audioFiles": 0
+    },
+    "distribution": {
+      "components": 24,
+      "files": 108,
+      "notices": 33,
+      "audioFiles": 0
+    },
+    "auditGateTests": {
+      "passed": 5,
+      "failed": 0,
+      "command": "node --test scripts/test-ml-licenses.cjs"
+    },
+    "build": {
+      "passed": true,
+      "command": "node scripts/build-scratch-web.cjs",
+      "milliseconds": 187548
+    },
+    "packaging": {
+      "passed": true,
+      "command": "node scripts/package-web-assets.cjs"
+    },
+    "browser": {
+      "passed": true,
+      "checks": 10,
+      "report": "research/validation/ml-license-audit-browser.json"
+    },
+    "media": {
+      "reviewedArtwork": 118,
+      "bundledAudio": 0
+    },
+    "interpretation": "Model loading and generated-input smoke checks passed. These checks do not measure camera/audio recognition accuracy."
+  },
+  "preserved": {
+    "branding": "Blocks Orbit",
+    "modelAndRuntimeFiles": 108,
+    "modelWeightsChanged": false,
+    "predictionCodeChanged": false,
+    "removedAudioRestored": false,
+    "recordingsUsed": false,
+    "cameraUsed": false,
+    "microphoneUsed": false,
+    "userProjectsModified": false
+  },
+  "remaining": [
+    "This records publisher license evidence and distribution notices; it is not a legal certification or a review of training-dataset rights.",
+    "Block-Studio application-code ownership/permission remains unconfirmed and is not covered by these dependency licenses.",
+    "A full reconstruction of every native transitive dependency inside precompiled WASM binaries is outside this inventory; upstream supplemental notices are retained.",
+    "User datasets, user-trained model exports and cloud-loaded optional Python packages are outside the bundled-file inventory."
+  ],
+  "nextActions": [
+    "Resolve permission/ownership for the imported Block-Studio application source, or replace the affected implementation.",
+    "If a complete native dependency SBOM is required, audit the exact precompiled WASM build inputs and their transitive notices.",
+    "Publish the matching source and updated notices with the next authorized release. This task did not push or deploy."
+  ]
+}

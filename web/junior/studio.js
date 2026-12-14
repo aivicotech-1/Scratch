@@ -1,6 +1,5 @@
 import {legacyAssets,legacySounds} from './media-compatibility.js';
 import {robotGroups,robotConditions,isRobot,robotSpecs,robotMenus,robotValue} from './robot-blocks.js';
-import {RobotRuntime} from './robot-runtime.js';
 import {robotPicker} from './robot-ui.js';
 import {robotCategoryImage,robotBlockImage} from './robot-art.js';
 import {groups,faceGroup,bodyGroup,definitions,hats,costumes,backgrounds,freshProject,freshScene,freshSprite,clamp,validProject} from './blocks.js';
@@ -32,7 +31,7 @@ const bearUrl=tobiImage('standing');
 const soundLibrary={};
 for(const item of library.sounds)soundLibrary[item.name]=item.asset;
 const assetUrl=asset=>asset?'/internalapi/asset/'+(legacyAssets[asset]||asset)+'/get/':null;
-const costumeUrl=a=>a.image||assetUrl(a.asset)||tobiImage(a.builtin)||(a.icon==='🐻'?bearUrl:null);
+const costumeUrl=a=>a.image||assetUrl(a.asset)||tobiImage(a.builtin)||(['arduino','esp32','microbit'].includes(a.boardCharacter)&&!a.icon?'./art/'+a.boardCharacter+'-board.svg':null)||(a.icon==='🐻'?bearUrl:null);
 
 const $ = id => document.getElementById(id);
 const canvas = $('stage'), ctx = canvas.getContext('2d');
@@ -112,7 +111,7 @@ function stopSound() {
  for (const node of voices) { try {node.stop();} catch {} }
  voices.clear();
 }
-function stop() { robots?.stop().catch(error=>console.warn('Robot stop:',error.message)); generation++; stopSound(); active.clear();executing.clear();highlightExecution();for(const a of actors)a.bubble='';camera.stop(); }
+function stop() { if(robots)boardConnection.halt().catch(error=>console.warn('Robot stop:',error.message)); generation++; stopSound(); active.clear();executing.clear();highlightExecution();for(const a of actors)a.bubble='';camera.stop(); }
 const active = new Map();
 const executing = new Map();
 function highlightExecution(){
@@ -525,7 +524,7 @@ async function start(i,j,restart=false){
  const {op,v}=ops[k],n=clamp(Number(v)||0,-999,999);
  if(op!=='end'){executing.set(id,k);highlightExecution();}
  if(isRobot(op)){
- const result=await robots.execute(op,v,ops[k]);if(!running())return;
+ const result=op.startsWith('h_')?await boardConnection.executeJunior(op,v):await robots.execute(op,v,ops[k]);if(!running())return;
  if(['h_read','h_analog','h_button','h_accel','h_temperature'].includes(op))a.bubble=String(result);
  if(op==='w_grid'||op==='w_draw'){wizbotMode=op==='w_grid'?'grid':'draw';render();}
  if(robotConditions.has(op)){const end=groupEnd(ops,k);if(!result)k=end;else loops.push({start:k,end,count:1});}
@@ -596,7 +595,7 @@ $('open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=JSON.parse(await f.text());if(!validProject(p))throw Error();
  edit(()=>{project=p;normalizeProject();sceneIndex=0;spriteIndex=0;selection=null;},true);}catch{alert('Choose a valid Blocks Orbit Junior project.');}};
 $('save').onclick=()=>download(URL.createObjectURL(new Blob([JSON.stringify(project)],{type:'application/json'})),project.name+'.orbitjr',true);
-$('home').onclick=()=>window.parent.postMessage('orbit-junior-home',location.origin);
+$('home').onclick=()=>{if(parent===window)location.href='/#welcome';else parent.postMessage('orbit-junior-home',location.origin);};
 $('learn').onclick=()=>dialog('Junior Blocks',document.createTextNode('Choose a color, then drag picture blocks onto the dots. Drop beside a block to join it. Tap a number to edit it. Tap a stack to run it, or start with a flag and press the green flag. Double-click a character or scene card to edit it.'));
 function createCharacter(c){edit(()=>{const a=freshSprite(c.name||'Character '+(scene().sprites.length+1),c.icon||'');Object.assign(a,c);scene().sprites.push(a);spriteIndex=scene().sprites.length-1;selection=null;},true);$('dialog').close();}
 function createScene(props){edit(()=>{const s=freshScene('Scene '+(project.scenes.length+1));Object.assign(s,props);project.scenes.push(s);sceneIndex=project.scenes.length-1;spriteIndex=0;selection=null;},true);$('dialog').close();}
@@ -669,7 +668,8 @@ window.addEventListener('pagehide',stop);
 for(const [id,count] of [['xaxis',20],['yaxis',15]])for(let i=0;i<=count;i++){const s=document.createElement('span');s.textContent=id==='xaxis'?i:count-i;$(id).append(s);}
 resetStage();render();
 const boardConnection=installBoardControls($('board'),$('connect'));
- robots=new RobotRuntime(boardConnection);
+ boardConnection.uploadJunior=scripts;
+ robots=boardConnection.runtime;
  let lastBoard,lastCharacter,lastPhase='disconnected';
  function selectBoardCharacter(state){
   const key=boardCharacterKey(state),costume=boardCharacterCostume(key);
@@ -695,7 +695,7 @@ const boardConnection=installBoardControls($('board'),$('connect'));
  if(characterKey!==lastCharacter){wizbotMode='grid';lastCharacter=characterKey;selectBoardCharacter(state);}
  const boardId=state.board?.id??null;
  if(boardId!==lastBoard){
-  robots.speed=100;lastBoard=boardId;
+  lastBoard=boardId;
   const selected=groups[category],prefix=boardId==='quarky'?'Quarky':boardId==='wizbot'?'Wizbot':boardId==='arduino'?'Arduino':boardId==='esp32'?'ESP32':boardId==='microbit'?'micro:bit':null;
   const visible=prefix?robotGroups.filter(g=>prefix==='Wizbot'?g[0]==='Wizbot':g[0].startsWith(prefix)):[];
   groups.splice(0,groups.length,...groups.filter(g=>!robotGroups.includes(g)),...visible);

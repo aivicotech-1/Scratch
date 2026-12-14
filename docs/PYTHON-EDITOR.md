@@ -168,7 +168,7 @@ and model training are not included. Check count() before accessing a detection.
 
 **Board / Connect** selects Quarky, Wizbot or Wizbot Maxx, then USB or Bluetooth.
 Compatible live-mode firmware must already be installed. Junior's command and
-connection implementations are reused; no firmware uploader is added.
+connection implementations are reused. See [Upload mode and firmware](UPLOAD.md) for the standalone program subset.
 
 Enable **Quarky & Wizbot** for Quarky() / Wizbot(). Helpers cover movement/stop,
 colors and selected display, sensor, servo and grid/draw commands.
@@ -342,8 +342,7 @@ References: [nbformat 4](https://nbformat.readthedocs.io/en/latest/format_descri
 
 ## Exclusions and tests
 
-Per request: no accounts, cloud sharing, translations, firmware upload or Upload
-mode. Native desktop drivers/packages remain outside the browser runtime.
+Accounts, cloud sharing and translations remain excluded. Native desktop drivers and compilers run outside the browser.
 See [PYTHON-PARITY.md](PYTHON-PARITY.md) for remaining differences.
 
 Source: web/py-editor. Host routing: web/render-editor.js, web/python-shell.js,

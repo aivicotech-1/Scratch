@@ -47,6 +47,8 @@ Implementation stays outside the pinned upstream source: `web/python-workspace.j
 
 ### Junior robot controls
 
+For standalone board programs, see [Upload mode and firmware](docs/UPLOAD.md).
+
 Open **Junior Blocks**, then select **Board → Quarky** or **Board → Wizbot**.
 For Wizbot, choose **Wizbot Maxx** or **Wizbot** in the model window. The selected model is remembered and shown in the Board and Connect controls.
 The selected board adds its robot palettes: movement, LEDs, buttons/touch,

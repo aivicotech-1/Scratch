@@ -100,7 +100,7 @@ export class BoardConnection{
    this.update({message:'Checking board firmware…'});
    const identity=await this.command(130,[],{reply:true,internal:true,timeout:7000,accept:f=>f.type===4&&typeof f.value==='string'&&f.value.startsWith('FI#')});
    const version=firmware(identity,board.id);if(token!==this.epoch)return;
-   this.update({phase:'connected',message:board.name+' firmware '+version+' ready. Robot blocks can control this board.'});
+   this.update({phase:'connected',firmwareVersion:version,message:board.name+' firmware '+version+' ready. Robot blocks can control this board.'});
   }catch(error){
    if(this.link===link)this.link=null;this.cancelCommands();
    if(link){link.remove();try{await link.close();}catch{}}

@@ -12,7 +12,7 @@ const mime = {
  '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg',
  '.gif':'image/gif', '.wav':'audio/wav', '.mp3':'audio/mpeg', '.ogg':'audio/ogg',
  '.woff':'font/woff', '.woff2':'font/woff2', '.ttf':'font/ttf',
- '.wasm':'application/wasm', '.ico':'image/x-icon'
+ '.zip':'application/zip', '.wasm':'application/wasm', '.ico':'image/x-icon'
 };
 function createServer() {
  return http.createServer(async (req, res) => {
@@ -26,10 +26,11 @@ function createServer() {
    return res.end(req.method === 'HEAD' ? undefined : JSON.stringify({app:'scratch-local-web', port}));
   }
   const match = /^\/internalapi\/asset\/([a-f0-9]{32}\.(?:svg|png|jpg|jpeg|gif|wav|mp3))\/get\/$/i.exec(pathname);
+  // Serve the robot runtime alongside the board modules that import it.
   // Creative workspaces and the Python editor are served from source during
   // local development so UI changes are visible without a full production
   // bundle rebuild. The main Blocks editor continues to use web/dist.
-  const sourceWorkspace = !match && (/^\/creative(?:\/|$)/.test(pathname) || /^\/py-editor(?:\/|$)/.test(pathname) || /^\/boards(?:\/|$)/.test(pathname));
+  const sourceWorkspace = !match && (/^\/junior\/robot-(?:runtime|connection|blocks|protocol)\.js$/.test(pathname) || /^\/(?:creative|py-editor|boards)(?:\/|$)/.test(pathname) || /^\/workspace-nav\.(?:js|css)$/.test(pathname));
   const base = match ? assets : sourceWorkspace ? path.join(root, 'web') : build;
   const file = path.resolve(base, match ? match[1] : '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(base + path.sep)) return fail(400,'Invalid path');

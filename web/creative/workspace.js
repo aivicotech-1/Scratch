@@ -6,6 +6,56 @@ function download(name,value,type='application/json'){const url=URL.createObject
 window.StudioPython={ask,download};
 window.OrbitCreative={navigate,home:()=>navigate('welcome'),async transferArtwork(art){if(!['costume','backdrop'].includes(art.kind)||!/^data:image\/png;base64,/.test(art.data)||art.data.length>5000000)throw Error('Artwork is too large to transfer. Export PNG instead.');const choice=await ask('Use artwork in Blocks Orbit','Choose the workspace that should receive this '+art.kind+'.',undefined,['Blocks','Python Editor','Python Notebook']);if(!choice)return;const workspace={'Blocks':'blocks','Python Editor':'python','Python Notebook':'notebook'}[choice];localStorage.setItem('blocks-orbit.paint-transfer',JSON.stringify({...art,id:crypto.randomUUID(),workspace,created:Date.now()}));navigate(workspace);}};
 function loadScript(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=()=>reject(Error('Could not load '+src));document.head.append(el);});}
-function stylesheet(src){const el=document.createElement('link');el.rel='stylesheet';el.href=src;document.head.append(el);}
-(async()=>{const mode=new URLSearchParams(location.search).get('editor')||'paint';if(!['paint','xr','ml'].includes(mode))throw Error('Unknown workspace.');document.title='Blocks Orbit '+({paint:'Paint',xr:'3D and XR Studio',ml:'Machine Learning'}[mode]);stylesheet(mode==='paint'?'paint-studio.css':mode==='xr'?'xr-studio.css':'ml-studio.css');if(mode==='xr'){await loadScript('xr-content-style.js');await loadScript('xr-paragraph.js');await loadScript('xr-widgets.js');await loadScript('xr-quiz.js');await loadScript('xr-input.js');await loadScript('xr-logic.js');await loadScript('xr-block-program.js');}await loadScript(mode==='paint'?'paint-model.js':mode==='xr'?'xr-model.js':'ml-data.js');if(mode==='paint'){await loadScript('paint-geometry.js');await loadScript('vendor/paper/paper-full.min.js');await loadScript('paint-vector.js');await loadScript('paint-fonts.js');await OrbitPaintFonts.ready;await loadScript('paint-library.js');await loadScript('paint-tool-icons.js');await loadScript('paint-studio.js');}else await import('./'+mode+'-studio.js');const {installBoardButtons}=await import('../boards/panel.js');installBoardButtons(document.querySelector('.paint-header,.xr-header,.ml-header'));document.getElementById('workspace-loading').remove();const backLabel=document.getElementById('ml-back-label');if(backLabel&&backLabel.textContent==='Back to blocks')backLabel.textContent='Back to Blocks Orbit';})().catch(error=>{const loading=document.getElementById('workspace-loading');loading.replaceChildren();const p=document.createElement('p');p.textContent='Could not open workspace: '+error.message;const b=document.createElement('button');b.textContent='Back to Blocks Orbit';b.onclick=()=>navigate('welcome');loading.append(p,b);});
+function stylesheet(src) {
+  return new Promise((resolve,reject)=>{
+    const el=document.createElement('link');
+    el.rel='stylesheet';
+    el.href=src;
+    el.onload=resolve;
+    el.onerror=()=>reject(Error('Could not load '+src));
+    document.head.append(el);
+  });
+}
+async function loadStudio(mode) {
+  if (mode==='xr') {
+    for (const name of ['content-style','paragraph','widgets','quiz','input','logic','block-program']) {
+      await loadScript('xr-'+name+'.js');
+    }
+  }
+  await loadScript(mode==='ml'?'ml-data.js':mode+'-model.js');
+  if (mode==='paint') {
+    await loadScript('paint-geometry.js');
+    await loadScript('vendor/paper/paper-full.min.js');
+    await loadScript('paint-vector.js');
+    await loadScript('paint-fonts.js');
+    await OrbitPaintFonts.ready;
+    await loadScript('paint-library.js');
+    await loadScript('paint-tool-icons.js');
+    await loadScript('paint-studio.js');
+  } else {
+    await import('./'+mode+'-studio.js');
+  }
+}
+const loading=document.getElementById('workspace-loading');
+(async()=>{
+  const mode=new URLSearchParams(location.search).get('editor')||'paint';
+  if (!['paint','xr','ml'].includes(mode)) throw Error('Unknown workspace.');
+  document.title='Blocks Orbit '+({paint:'Paint',xr:'3D and XR Studio',ml:'Machine Learning'}[mode]);
+  // The XR stylesheet also imports its UI rules. Wait for both before the first visible frame.
+  await Promise.all([stylesheet(mode+'-studio.css'),loadStudio(mode)]);
+  const {installBoardButtons}=await import('../boards/panel.js');
+  installBoardButtons(document.querySelector('.paint-header,.xr-header,.ml-header'));
+  const backLabel=document.getElementById('ml-back-label');
+  if (backLabel && backLabel.textContent==='Back to blocks') backLabel.textContent='Back to Blocks Orbit';
+  loading.remove();
+})().catch(error=>{
+  loading.inert=false;
+  loading.removeAttribute('aria-label');
+  const p=document.createElement('p');
+  p.textContent='Could not open workspace: '+error.message;
+  const b=document.createElement('button');
+  b.textContent='Back to Blocks Orbit';
+  b.onclick=()=>navigate('welcome');
+  loading.replaceChildren(p,b);
+});
 })();

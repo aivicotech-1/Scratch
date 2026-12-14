@@ -276,7 +276,7 @@ async function act(a, el) {
     case 'ex': loadEx(i); break;
     case 'help': dlg('Help', '<ul><li>Drag blocks into the scripts area, or click a block to add it.</li><li>Double-click a block, or drag it back to the palette, to delete it. Edit > Restore brings it back.</li><li>Click numbers inside blocks to change them.</li><li>Camera blocks need permission; hover the Stage to simulate a face if the camera is blocked.</li><li>Board and Connect set up the virtual board or a real one.</li></ul>'); break;
     case 'board': boardDlg(); break; case 'bd': setBoard(i); break;
-    case 'connect': conDlg(); break; case 'fw': fwDlg(); break; case 'fwgo': fwGo(); break; case 'bkc': addBackdrop('Colour ' + (BK.length + 1), $('bkc').value); closeDlg(); break; case 'snc': COS.push({ n: 'Snapshot ' + (COS.length + 1), e: '', img: snapU }); cosI = COS.length - 1; showCos(); closeDlg(); aiMsg('snapshot added as a costume'); break; case 'snd': { var bytes = Uint8Array.from(atob(snapU.split(',')[1]), function (c) { return c.charCodeAt(0) }); var imageURL = URL.createObjectURL(new Blob([bytes], { type: 'image/png' })); var sa = document.createElement('a'); sa.href = imageURL; sa.download = 'stage.png'; sa.click(); setTimeout(function () { URL.revokeObjectURL(imageURL) }, 1000) } break;
+    case 'connect': conDlg(); break; case 'fw': window.OrbitPythonRobots.open('firmware').catch(e=>StudioPython.notify(e.message,'error')); break; case 'bkc': addBackdrop('Colour ' + (BK.length + 1), $('bkc').value); closeDlg(); break; case 'snc': COS.push({ n: 'Snapshot ' + (COS.length + 1), e: '', img: snapU }); cosI = COS.length - 1; showCos(); closeDlg(); aiMsg('snapshot added as a costume'); break; case 'snd': { var bytes = Uint8Array.from(atob(snapU.split(',')[1]), function (c) { return c.charCodeAt(0) }); var imageURL = URL.createObjectURL(new Blob([bytes], { type: 'image/png' })); var sa = document.createElement('a'); sa.href = imageURL; sa.download = 'stage.png'; sa.click(); setTimeout(function () { URL.revokeObjectURL(imageURL) }, 1000) } break;
     case 'usb': $('hser').click(); closeDlg(); break; case 'ble': $('hble').click(); closeDlg(); break;
     case 'disc': try { if (wr) wr.releaseLock() } catch (e) { } wr = null; bleChar = null; hwLog('disconnected'); conDlg(); break;
   }
@@ -284,7 +284,7 @@ async function act(a, el) {
 document.querySelector('header').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; act(b.getAttribute('data-a'), b); var d = b.closest('.dd'); if (d) { d.style.display = 'none'; setTimeout(function () { d.style.display = '' }, 400) } });
 $('db').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) act(b.getAttribute('data-a'), b) });
 $('dx').onclick = closeDlg; $('ov').onclick = function (e) { if (e.target === this) closeDlg() }; document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg() });
-$('mUp').onclick = function () { if (!(wr || bleChar)) { conDlg(); return } $('mUp').className = 'on'; $('mStage').className = ''; aiMsg('Upload mode: commands are sent to the connected board') };
+$('mUp').onclick = () => window.OrbitPythonRobots.open('upload').catch(e=>StudioPython.notify(e.message,'error'));
 $('mStage').onclick = function () { $('mStage').className = 'on'; $('mUp').className = '' };
 setInterval(function () { $('cnBtn').className = 'menu' + (wr || bleChar ? ' on' : '') }, 1000);
 var size = 100, cosI = 0, tool = 'brush', cvx = null, pen = null, snapD = null, auds = [], AC = null, vol = 1, pitch = 1, mr = null, chunks = [];
@@ -346,8 +346,6 @@ function tab(n) { ['tB', 'tP', 'tC', 'tS'].forEach(function (id) { $(id).setAttr
 ['tB', 'tP', 'tC', 'tS'].forEach(function (id) { $(id).onclick = function () { tab(id) } });
 $('pymode').addEventListener('click', function () { setTimeout(function () { $('tB').setAttribute('aria-selected', !pyOn); $('tP').setAttribute('aria-selected', pyOn) }, 0) });
 $('stop').addEventListener('click', function () { stopSnd(); cosI = 0; showCos() });
-function fwDlg() { dlg('Upload Firmware', '<p><b>Board:</b> ' + board + '</p><div class=pbar><div id=fwb></div></div><p id=fwm class=mu>Ready to upload.</p><button class=pb data-a=fwgo>Upload</button><p class=mu>Simulated: a web page cannot flash real firmware, but the steps mirror the real process.</p>') }
-function fwGo() { var S = ['Checking board...', 'Erasing...', 'Writing firmware...', 'Verifying...', 'Done. Firmware ready (simulated).'], i = 0, iv = setInterval(function () { if ($('fwb')) $('fwb').style.width = (i + 1) * 20 + '%'; if ($('fwm')) $('fwm').textContent = S[i]; i++; if (i >= S.length) clearInterval(iv) }, 600) }
 Array.prototype.forEach.call(document.querySelectorAll('.stb [data-s]'), function (b) { b.onclick = function () { if (innerWidth > 820) document.documentElement.style.setProperty('--sw', (+b.getAttribute('data-s') + 60) + 'px') } });
 $('sFull').onclick = function () { stage.classList.toggle('fs') };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stage.classList.remove('fs') });
@@ -451,27 +449,6 @@ $('hSet').onclick = function () { dlg('Settings', '<p>Theme</p><button class=pb 
 $('hLang').onclick = function () { dlg('Language', '<p class=mu>Interface translation is not available yet. Blocks stay in English.</p>' + ['English', 'Hindi', 'Urdu', 'Spanish', 'French', 'Chinese'].map(function (l) { return '<button class=pb data-q=lang' + l + '>' + l + '</button>' }).join('')) };
 $('hSign').onclick = function () { dlg('Sign In', '<p>Enter a name for this session.</p><input id=sn type=text placeholder=Name><button class=pb data-q=sign>Continue</button><p class=mu>Local only. There are no accounts in this build.</p>') };
 $('db').addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (!b) return; var q = b.getAttribute('data-q'), R = document.documentElement; if (q === 'thL') R.setAttribute('data-theme', 'light'); else if (q === 'thD') R.setAttribute('data-theme', 'dark'); else if (q === 'thA') R.removeAttribute('data-theme'); else if (q === 'sign') { var n = $('sn').value.trim(); if (n) $('hSign').textContent = '🐻 ' + n; closeDlg() } else if (q.indexOf('lang') === 0) { $('hLang').textContent = '🌐 ' + q.slice(4, 6) + ' ▾'; closeDlg() } });
-function landing() { var l = $('land'); if (!l) { l = document.createElement('div'); l.id = 'land'; document.body.appendChild(l) } l.hidden = false; l.innerHTML = '<div class=lh>Blocks Orbit</div><div class=lm><h1>Learn coding, AI and robotics</h1><p>Block coding, Python, machine learning and hardware, all in one place.</p><div class=lb><button class=lp data-l=new>Create New Project</button><button data-l=open>Open Project</button><button data-l=ex>Examples</button><button data-l=tut>Tutorials</button></div><div class=lc><button data-l=blk><i>🧩</i><b>Block coding</b><span>Drag and drop blocks to build programs.</span></button><button data-l=py><i>🐍</i><b>Python coding</b><span>See your blocks as code.</span></button><button data-l=ai><i>🤖</i><b>AI and ML</b><span>Train models with your camera.</span></button><button data-l=rob><i>🔌</i><b>Robotics</b><span>Pick a board and program it.</span></button></div></div>' }
-document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-l]'); if (!b) return; var k = b.getAttribute('data-l'); $('land').hidden = true; if (k === 'new') doNew(); else if (k === 'open') fi.click(); else if (k === 'ex') act('exs'); else if (k === 'tut') act('tut'); else if (k === 'blk') tab('tB'); else if (k === 'py') tab('tP'); else if (k === 'ai') act('ml'); else if (k === 'rob') boardDlg() });
-function setMode(j) { Array.prototype.forEach.call(cats.children, function (b) { var n = b.dataset && b.dataset.n; b.hidden = j && !(n && ['Motion', 'Looks', 'Sound', 'Events', 'Control'].indexOf(n) > -1) }); document.body.classList.toggle('jr', j) }
-function landing() {
-  var l = $('land'); if (!l) { l = document.createElement('div'); l.id = 'land'; document.body.appendChild(l) } l.hidden = false;
-  l.innerHTML = '<div class=lt><div class=lh>Blocks Orbit</div><div class=hr><button class=hi data-w=tr title=Achievements>🏆</button><button class=hi data-w=set title=Settings>⚙</button><button class=hi data-w=lang>🌐 ▾</button><button class=sign data-w=sign>' + $('hSign').textContent + '</button></div></div>' +
-    '<div class=wc><h2>What would you like to do?</h2>' +
-    '<div class=ws><div class=wg4><h4 class=hs>Block Coding</h4><h4 class=hs>Python Coding</h4>' +
-    '<button class=wd data-w=jr><em>Ages 4+</em><i>🏁</i><b>Junior Blocks</b><span>Code by stacking puzzle-shaped blocks</span></button>' +
-    '<button class=wd data-w=bl><em>Ages 7+</em><i>🧱</i><b>Blocks</b><span>Code with playful puzzle-shaped blocks</span></button>' +
-    '<button class=wd data-w=pe><em>Ages 12+</em><i>🐍</i><b>Py Editor</b><span>Code with text based coding in Python.</span></button>' +
-    '<button class=wd data-w=pn><em>Ages 12+</em><i>📓</i><b>Py Notebook</b><span>Code with text based coding in Notebook interface.</span></button></div></div>' +
-    '<div class=ws><div class=wg2><button class=wd data-w=ml><em>Ages 12+</em><i>🧠</i><b>Machine Learning Environment</b><span>Train ML models for image, object, face, pose (hand and body), sound, NLP, and numbers</span></button>' +
-    '<button class=wd data-w=xr><em>Ages 12+</em><i>📦</i><b>3D and XR Studio</b><span>Create interactive 3D projects in AR/VR with animations, physics, trackers, filters, and much more</span></button></div></div>' +
-    '<div class=ws><h4>More Tools</h4><div class=wg2 style=grid-template-columns:1fr><button class=wd data-w=pt><div class=wp><i>🎨</i><div><b>Paint</b><span>Draw, color, and create designs</span></div></div></button></div></div></div>'
-}
-document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('[data-w]'); if (!b) return; var k = b.getAttribute('data-w'), m = { tr: 'hTr', set: 'hSet', lang: 'hLang', sign: 'hSign' }; if (m[k]) { $(m[k]).click(); return }
-  if (k === 'pn' || k === 'xr') { dlg(k === 'pn' ? 'Py Notebook' : '3D and XR Studio', '<p>This tool is not built in Blocks Orbit yet. Block coding, the Python view, the ML environment and Paint are available.</p>'); return }
-  $('land').hidden = true; setMode(k === 'jr'); if (k === 'pe') tab('tP'); else if (k === 'pt') tab('tC'); else { tab('tB'); if (k === 'ml') act('ml'); else show('Motion') }
-});
 stage.onmousemove = null; stage.onmouseleave = null; setFaces([]);
 var dg = null;
 stage.addEventListener('pointerdown', function (e) { var t = e.target.closest('.sprite'); if (!t) return; var i = SP.findIndex(function (o) { return o.el === t }); if (i < 0) return; if (i !== spi) selSprite(i); var r = stage.getBoundingClientRect(); dg = { dx: ((e.clientX - r.left) / r.width - .5) * 480 - x, dy: (.5 - (e.clientY - r.top) / r.height) * 360 - y }; sp.style.transition = 'none'; try { stage.setPointerCapture(e.pointerId) } catch (_) { } e.preventDefault() });
@@ -576,8 +553,7 @@ function exportBlocks() {
   if (!cats.querySelector('[data-ai]')) { var b = document.createElement('button'); b.dataset.n = 'AI Models'; b.setAttribute('data-ai', 1); b.innerHTML = '<span class=dot style=background:var(--ext)></span>AI Models'; b.onclick = function () { show('AI Models') }; cats.insertBefore(b, $('addExt')) }
 }
 var _act = act; act = function (a, el) { if (a === 'ml') { mlEnv(); return } return _act(a, el) };
-document.querySelector('.logo').onclick = landing;
-show('Motion'); landing();
+
 showCos(); upd();
 stack.oninput = function () { if (pyOn) render() };
 stack.addEventListener('input', queueAutosave);

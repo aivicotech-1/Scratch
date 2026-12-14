@@ -14,8 +14,12 @@ const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..'),{chromium}=
  await page.route('**/junior/studio.js',async route=>{const response=await route.fetch();await route.fulfill({response,body:await response.text()+`\nexport const audit={read:()=>({project:JSON.parse(JSON.stringify(project)),actors:JSON.parse(JSON.stringify(actors)),mode:wizbotMode,active:active.size}),execute:(op,v)=>robots.execute(op,v),disconnect:()=>boardConnection.disconnect()};`});});
  await page.goto('http://localhost:8601/junior/index.html');await page.evaluate(async()=>window.audit=(await import('./studio.js')).audit);
  const b=name=>page.getByRole('button',{name,exact:true}),param=op=>page.locator('#palette [data-op='+op+'] .param');
- const choose=async()=>{await b('Board').click();await page.getByRole('dialog').getByRole('button',{name:'Wizbot',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:model,exact:true}).click();};
- const connect=async()=>{await b('Connect').click();await b('Choose serial port').click();await page.waitForFunction(()=>document.querySelector('#connect').dataset.connected==='true');await b('Close Connect to Port').click();};
+ const toolbar=async name=>{
+  if(!await b(name).isVisible())await page.locator('.orbit-more > summary').click();
+  await b(name).click();
+ };
+ const choose=async()=>{await toolbar('Board');await page.getByRole('dialog').getByRole('button',{name:'Wizbot',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:model,exact:true}).click();};
+ const connect=async()=>{await toolbar('Connect');await b('Choose serial port').click();await page.waitForFunction(()=>document.querySelector('#connect').dataset.connected==='true');await b('Close Connect to Port').click();};
  await choose();assert.equal(await page.locator('#cats .robot-category-icon').count(),1);assert.equal(await page.locator('#palette .piece').count(),9);
  const menus=await page.evaluate(async()=>{const {robotMenus}=await import('./robot-blocks.js');return {w_when:robotMenus.button,w_color:robotMenus.color,w_note:robotMenus.tone};});
  assert.deepEqual(menus.w_when.map(x=>x.value),['1','2','3','5','4','8','6']);assert.equal(menus.w_color.length,9);assert.equal(menus.w_note.length,6);

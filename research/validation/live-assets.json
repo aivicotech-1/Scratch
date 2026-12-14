@@ -1,0 +1,25 @@
+{
+  "origin": "https://scratch-topaz-nine.vercel.app",
+  "date": "2026-12-11",
+  "pass": true,
+  "modelRuntimeFilesAvailable": 108,
+  "sourceFilesMatch": [
+    "web/junior/studio.js",
+    "web/junior/blocks.js",
+    "web/py-editor/python-worker.js",
+    "web/py-editor/python-editor.js",
+    "web/py-editor/notebook.js",
+    "web/creative/paint-studio.js",
+    "web/creative/xr-ui.js",
+    "web/creative/xr-studio.js",
+    "web/creative/ml-studio.js",
+    "web/creative/ml-engine.js",
+    "web/creative/vendor/ml/tf.min.js",
+    "web/ml-licenses/inventory.json",
+    "web/media-library/manifest.json",
+    "web/media-library/sounds.json",
+    "web/sound-library.js",
+    "web/credits.html"
+  ],
+  "personalRecordingsUsed": false
+}

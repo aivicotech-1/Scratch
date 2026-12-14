@@ -7,10 +7,10 @@
 | Quarky | USB or Bluetooth | Existing movement, stop, LEDs/matrix/text, sounds, button and touch controls |
 | Wizbot / Wizbot Maxx | USB or Bluetooth | Existing grid/draw, movement, LEDs, sounds, buttons, motors, IR, servo and line-following commands; Junior retains its simplified palette |
 | Arduino | USB serial / Firmata | Digital input/output, analog input, PWM, servo angle, I²C and SPI when advertised by firmware, reset outputs |
-| ESP32 | USB serial or Wi-Fi through a local bridge / compatible Firmata | Digital input/output, analog input, PWM, I²C and SPI when advertised by firmware |
+| ESP32 | USB serial or Wi-Fi through a local bridge / compatible Firmata | Digital input/output, analog input, PWM, servo angle, I²C and SPI when advertised by firmware |
 | micro:bit | USB MicroPython or Bluetooth services | USB: display, buttons, acceleration and temperature. Bluetooth adds compass/calibration, GPIO/PWM, UART, events, device information and sensor/display settings |
 
-This is live control from the browser. It is not the complete PictoBlox hardware catalogue or standalone firmware compilation/upload.
+These are the live controls. See [Upload mode and firmware](UPLOAD.md) for standalone programs, compatible boards and local helper setup.
 
 ## Where to use boards
 
@@ -22,11 +22,22 @@ This is live control from the browser. It is not the complete PictoBlox hardware
 
 Every new editor session starts with **No board**. Reopening a project preserves board scripts without automatically selecting, requesting or reconnecting hardware. Choose **No board** to disconnect and hide board categories.
 
+## Board settings and live checks
+
+Choose **Board**, select a model, then open the gear next to its name. On narrow screens, open the **•••** menu and choose **Board settings**. Settings are local to this browser and model. Saving or resetting preferences sends no movement commands. To restore the defaults, disconnect, choose **Reset defaults**, then **Save settings**.
+
+- **Motor direction** on Quarky, Wizbot and Wizbot Maxx swaps forward with backward or left with right. Set the default speed in the same panel. Explicit speed commands override the default. Firmware-controlled paths and line following keep their original directions.
+- **Servo calibration** maps input angles of 0°, 90° and 180° to the minimum, center and maximum. The three values must increase from left to right. Reverse direction swaps the endpoints. On Arduino and ESP32, this applies to the chosen servo pin only. On Wizbot and Maxx it applies to the built-in servo command. Use **Try a command** only when ready for movement.
+- **Sensor dashboard** shows incoming robot buttons, IR and touch data when available. For Arduino or ESP32, choose an unused analog channel or digital pin. Starting monitoring puts that pin in input mode. On micro:bit, choose a temperature, button or accelerometer reading. Use **Stop monitoring** to end the session. Closing the panel or switching boards also ends it.
+- **Connection diagnostics** shows browser support, the connection state and available device information. After connecting, choose **Check connection** to request a firmware or sensor reply. A micro:bit without a readable sensor service can report only the Bluetooth link state.
+
+Run `node scripts/test-board-settings.cjs` and `node scripts/test-board-advanced.cjs` with the local site running on port 8601. These tests use browser fixtures. Verify direction, travel limits and sensor accuracy on each physical setup before relying on the settings.
+
 ## Firmware and connection setup
 
 Use a supported browser with Web Serial/Web Bluetooth on localhost or HTTPS. Browser support and available transports are shown by actionable connection errors.
 
-1. Prepare compatible firmware using the board's normal programming software.
+1. For supported Arduino and ESP32 USB boards, [install Live Control in your browser](UPLOAD.md#install-usb-live-control) if needed. After automatic connection, skip to step 5. For other boards, check their firmware requirements below.
 2. Open **Board**, select the board, and read its connection instructions.
 3. Choose USB or Bluetooth as offered, then select the physical device in the browser chooser.
 4. Wait for **Connected**. Selecting a port alone does not establish a valid connection.
@@ -34,16 +45,16 @@ Use a supported browser with Web Serial/Web Bluetooth on localhost or HTTPS. Bro
 6. Use **Stop outputs** or **Disconnect** when finished.
 
 - Quarky/Wizbot retain the existing strict live-mode firmware checks. Maxx uses the Wizbot command family; physical compatibility with each hardware/firmware revision is still unverified.
-- Arduino: install StandardFirmata or ConfigurableFirmata with the required I/O features. The UI defaults to 57600 baud; change it to match your firmware.
-- ESP32: use an ESP32 build of [ConfigurableFirmata](https://github.com/firmata/ConfigurableFirmata), with digital/analog/PWM features enabled as needed. The UI defaults to 115200 baud. Select the correct board configuration in the firmware tool. Servo availability depends on firmware; unsupported modes are rejected.
+- **Arduino** uses StandardFirmata over USB at 57600 baud with the browser installer. A different compatible firmware may require changing this speed.
+- **ESP32** uses Blocks Orbit USB Live Control at 115200 baud. The browser installer supports ESP32, C3 and S3 development modules with standard SPI flash of at least 4 MB. Wi-Fi and advanced peripheral services require separate compatible firmware.
 - Pin numbers, modes and analog-channel mapping come from Firmata's reported capabilities. An analog channel is not necessarily the same number as its physical GPIO. Unsupported pins/modes and missing readings produce errors.
 - micro:bit: prepare a MakeCode Bluetooth program enabling the [LED, Button, Accelerometer and Temperature services](https://makecode.microbit.org/reference/bluetooth). Pair using that program's pairing settings. Missing services produce explicit errors. Text supports up to 20 ASCII characters; patterns use 25 zeros/ones, left to right and top to bottom.
 
-Firmware uploading remains excluded. No cloud relay or automatic hardware connection was added.
+The Wi-Fi bridge handles live controls only. Standalone programs for ESP32, C3 and S3 use [direct browser USB](UPLOAD.md#esp32). The local compiler is an advanced option.
 
 ### micro:bit USB live control
 
-USB requires the micro:bit version of MicroPython already installed. Choose **micro:bit → Connect USB**. The connection interrupts any running MicroPython program, enters the interpreter and verifies the `microbit` module before enabling commands. Commands run in RAM; Blocks Orbit does not write files, flash firmware or install a startup program. Restarting the board returns control to its installed program. The existing MakeCode Bluetooth connection remains a separate option; MakeCode Bluetooth firmware does not provide the USB MicroPython interpreter.
+USB requires the micro:bit version of MicroPython already installed. Choose **micro:bit → Connect USB**. The connection interrupts any running MicroPython program, enters the interpreter and verifies the `microbit` module before enabling commands. Live commands run in RAM. Use Upload mode to install a startup program. Restarting the board returns control to its installed program. The existing MakeCode Bluetooth connection remains a separate option; MakeCode Bluetooth firmware does not provide the USB MicroPython interpreter.
 
 ### Peripheral buses and diagnostics
 
@@ -62,7 +73,7 @@ print(b.i2c_read(60, register=0, count=2))
 print(b.spi_transfer(10, [128, 255], speed=1000000, mode=0))
 ```
 
-Device-specific peripheral drivers and physical hardware verification remain outside these checks. Firmware uploading and Upload mode remain explicitly excluded.
+Device-specific peripheral drivers and physical hardware verification remain outside these checks. See [upload verification](UPLOAD.md#verification) for the separate upload tests.
 
 ### ESP32 Wi-Fi
 

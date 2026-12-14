@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-12",
+  "checks": [
+    {
+      "name": "python: all 28 real recordings preview and stop through the visible sound library"
+    },
+    {
+      "name": "python: add, project export/import, save/reopen and sound names/data preserved"
+    },
+    {
+      "name": "All 28 complete clips decode and render with finite, non-silent, non-clipped samples"
+    },
+    {
+      "name": "notebook: all 28 real recordings preview and stop through the visible sound library"
+    },
+    {
+      "name": "notebook: add, project export/import, save/reopen and sound names/data preserved"
+    },
+    {
+      "name": "Junior/shared HTML audio previews start and stop for all 28 recordings"
+    },
+    {
+      "name": "Junior selection, Back, Escape, outside close, stopped audio and mobile dialog bounds"
+    },
+    {
+      "name": "Junior executes real sound blocks in sequence and restores named sounds after reopen"
+    },
+    {
+      "name": "Sound downloads report failed requests and allow a named-file retry"
+    },
+    {
+      "name": "Closing the library cancels a pending download"
+    },
+    {
+      "name": "paint: branded library, real playback, named WAV download and close cleanup"
+    },
+    {
+      "name": "ml: branded library, real playback, named WAV download and close cleanup"
+    },
+    {
+      "name": "All new sound credits shown; no removed-audio requests, camera, microphone or ML recordings used"
+    }
+  ],
+  "errors": [],
+  "microphoneUsed": false,
+  "cameraUsed": false,
+  "mlRecordingsUsed": false,
+  "fullClipRendering": [
+    {
+      "name": "Birdsong in the Forest",
+      "duration": 12,
+      "frames": 529200,
+      "rms": 0.026859830242561035,
+      "peak": 0.2453993409872055,
+      "invalid": 0
+    },
+    {
+      "name": "Morning Birdsong",
+      "duration": 12,
+      "frames": 529200,
+      "rms": 0.06510885329907279,
+      "peak": 0.8499755859375,
+      "invalid": 0
+    },
+    {
+      "name": "Tawny Owl Hoot",
+      "duration": 7.915578231292517,
+      "frames": 349077,
+      "rms": 0.07999878473948566,
+      "peak": 0.5082552433013916,
+      "invalid": 0
+    },
+    {
+      "name": "Duck Quacks",
+      "duration": 8,
+      "frames": 352800,
+      "rms": 0.06577835410237859,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    },
+    {
+      "name": "Rooster Crow",
+      "duration": 2.27265306122449,
+      "frames": 100224,
+      "rms": 0.07999876905541616,
+      "peak": 0.381927490234375,
+      "invalid": 0
+    },
+    {
+      "name": "Hen Clucking",
+      "duration": 3.2879818594104306,
+      "frames": 145000,
+      "rms": 0.06674040029075776,
+      "peak": 0.8499755859375,
+      "invalid": 0
+    },
+    {
+      "name": "Dog Barking",
+      "duration": 6,
+      "frames": 264600,
+      "rms": 0.04473728835189184,
+      "peak": 0.8499755859375,
+      "invalid": 0
+    },
+    {
+      "name": "Cat Meow",
+      "duration": 2.369387755102041,
+      "frames": 104490,
+      "rms": 0.07999885135435629,
+      "peak": 0.5089266896247864,
+      "invalid": 0
+    },
+    {
+      "name": "Cat Purring",
+      "duration": 8,
+      "frames": 352800,
+      "rms": 0.07994781490918573,
+      "peak": 0.271240234375,
+      "invalid": 0
+    },
+    {
+      "name": "Cow Moo",
+      "duration": 2.5948526077097505,
+      "frames": 114433,
+      "rms": 0.07999899012703914,
+      "peak": 0.45463424921035767,
+      "invalid": 0
+    },
+    {
+      "name": "Sheep Bleat",
+      "duration": 0.8465986394557823,
+      "frames": 37335,
+      "rms": 0.0799988969416889,
+      "peak": 0.5226905345916748,
+      "invalid": 0
+    },
+    {
+      "name": "Goat Bleat",
+      "duration": 1.28,
+      "frames": 56448,
+      "rms": 0.07999880715443483,
+      "peak": 0.6667073369026184,
+      "invalid": 0
+    },
+    {
+      "name": "Horse Neigh",
+      "duration": 3.0884353741496597,
+      "frames": 136200,
+      "rms": 0.07999882757584767,
+      "peak": 0.7926267385482788,
+      "invalid": 0
+    },
+    {
+      "name": "Frog Croaking",
+      "duration": 8,
+      "frames": 352800,
+      "rms": 0.05970110881947203,
+      "peak": 0.8499755859375,
+      "invalid": 0
+    },
+    {
+      "name": "Field Cricket",
+      "duration": 10,
+      "frames": 441000,
+      "rms": 0.07999871863914292,
+      "peak": 0.46336251497268677,
+      "invalid": 0
+    },
+    {
+      "name": "Flowing Stream",
+      "duration": 12,
+      "frames": 529200,
+      "rms": 0.07271757370992792,
+      "peak": 0.83233642578125,
+      "invalid": 0
+    },
+    {
+      "name": "Small Waterfall",
+      "duration": 12,
+      "frames": 529200,
+      "rms": 0.0799164171107666,
+      "peak": 0.708404541015625,
+      "invalid": 0
+    },
+    {
+      "name": "Ocean Waves",
+      "duration": 15,
+      "frames": 661500,
+      "rms": 0.07996194544068161,
+      "peak": 0.6675008535385132,
+      "invalid": 0
+    },
+    {
+      "name": "Water Drips",
+      "duration": 8,
+      "frames": 352800,
+      "rms": 0.052785468854262156,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    },
+    {
+      "name": "Water Bubbles",
+      "duration": 8,
+      "frames": 352800,
+      "rms": 0.04241328631378017,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    },
+    {
+      "name": "Water Splash",
+      "duration": 2.621451247165533,
+      "frames": 115606,
+      "rms": 0.03649285166554806,
+      "peak": 0.8499755859375,
+      "invalid": 0
+    },
+    {
+      "name": "Water Pouring into a Mug",
+      "duration": 6.629546485260771,
+      "frames": 292363,
+      "rms": 0.053674829904597286,
+      "peak": 0.8499755859375,
+      "invalid": 0
+    },
+    {
+      "name": "Rain on a Terrace",
+      "duration": 12,
+      "frames": 529200,
+      "rms": 0.04220348009176365,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    },
+    {
+      "name": "Wind in the Trees",
+      "duration": 12,
+      "frames": 529200,
+      "rms": 0.011609692346810814,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    },
+    {
+      "name": "Crackling Fireplace",
+      "duration": 10,
+      "frames": 441000,
+      "rms": 0.00953229072977563,
+      "peak": 0.5145115256309509,
+      "invalid": 0
+    },
+    {
+      "name": "Door Knock",
+      "duration": 5,
+      "frames": 220500,
+      "rms": 0.022969543289369912,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    },
+    {
+      "name": "Footsteps on Wood",
+      "duration": 8,
+      "frames": 352800,
+      "rms": 0.03820626067045647,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    },
+    {
+      "name": "Small Bell Ring",
+      "duration": 5,
+      "frames": 220500,
+      "rms": 0.045137881631000715,
+      "peak": 0.8500015139579773,
+      "invalid": 0
+    }
+  ],
+  "pass": true,
+  "origin": "https://scratch-topaz-nine.vercel.app",
+  "verificationMode": "Live pages with local web/sound-library.js response override only",
+  "deployed": false,
+  "patchSha256": "287fe8129369522f222ec948c89f0afbf4f10f41c03cd223d21ae7b9a2ebb291"
+}
