@@ -293,6 +293,4 @@ function addNotebook(name,cells,metadata={}){if(busy)throw Error('Stop Python be
   };
   for(const name of Object.keys(files))histories[name]=[files[name]];
   open(active);output('Python terminal · Run your code to get started.','system');
-  // Open the editor directly with ?editor=python; the original landing page is preserved.
-  if(new URLSearchParams(location.search).get('editor')==='python'){$('land').hidden=true;window.tab('tP');}
 })();

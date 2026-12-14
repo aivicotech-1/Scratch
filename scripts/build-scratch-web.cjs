@@ -50,8 +50,13 @@ const fs = require('node:fs');
 const CopyPlugin = require(path.join(root, 'scratch-editor/node_modules/copy-webpack-plugin'));
 config.plugins.push(new CopyPlugin({patterns:[{from:path.join(root,'web/boards'),to:'boards'}]}));
 config.plugins.push(new CopyPlugin({
-    patterns: [{from: path.join(root, 'web/media-library'), to: 'media-library'}, {from:path.join(root,'web/ml-licenses'),to:'ml-licenses'}, {from:path.join(root,'web/credits.html'),to:'credits.html'}, {from:path.join(root,'web/credits-link.js'),to:'credits-link.js'}, {from:path.join(root,'web/audio-library-status.js'),to:'audio-library-status.js'}, {from:path.join(root,'web/sound-library.js'),to:'sound-library.js'}, {from:path.join(root,'web/sound-library.css'),to:'sound-library.css'}, {from: path.join(root, 'web/junior'), to: 'junior',globOptions:{ignore:['**/instruments/**']}}, {from: path.join(root, 'web/py-editor'), to: 'py-editor'}, {from: path.join(root,'web/creative'), to:'creative',globOptions:{ignore:['**/tests/**']}}]
+    patterns: ['workspace-nav.css', 'workspace-nav.js'].map(file => ({from: path.join(root, 'web', file), to: file})).concat([{from: path.join(root, 'web/media-library'), to: 'media-library'}, {from:path.join(root,'web/ml-licenses'),to:'ml-licenses'}, {from:path.join(root,'web/credits.html'),to:'credits.html'}, {from:path.join(root,'web/credits-link.js'),to:'credits-link.js'}, {from:path.join(root,'web/audio-library-status.js'),to:'audio-library-status.js'}, {from:path.join(root,'web/sound-library.js'),to:'sound-library.js'}, {from:path.join(root,'web/sound-library.css'),to:'sound-library.css'}, {from: path.join(root, 'web/junior'), to: 'junior',globOptions:{ignore:['**/instruments/**']}}, {from: path.join(root, 'web/py-editor'), to: 'py-editor'}, {from: path.join(root,'web/creative'), to:'creative',globOptions:{ignore:['**/tests/**']}}])
 }));
+config.plugins.push(new CopyPlugin({patterns:[{
+    from: path.join(root,'scripts/board-upload-helper.mjs'),
+    to: 'blocks-orbit-usb-helper.zip',
+    transform: require('./package-upload-helper.cjs')
+}]}));
 const HtmlWebpackPlugin = require(path.join(root, 'scratch-editor/node_modules/html-webpack-plugin'));
 config.plugins.push(new HtmlWebpackPlugin({
     filename:'junior-paint.html',chunks:['junior-paint'],
@@ -76,6 +81,7 @@ config.plugins.push({
                 const favicon = 'data:image/svg+xml,' + encodeURIComponent(fs.readFileSync(path.join(root, 'web/orbit-icon.svg'), 'utf8'));
                 data.html = data.html.replace(/<title>.*?<\/title>/, '<title>Blocks Orbit</title>')
                     .replace('href="static/favicon.ico"', 'href="' + favicon + '"');
+                data.html = data.html.replace('</head>', '<link rel="stylesheet" href="/workspace-nav.css"><script src="/workspace-nav.js" defer></script></head>');
                 data.html = data.html.replace('</body>', '<script src="/credits-link.js"></script><script src="/audio-library-status.js"></script></body>');
                 return data;
             });

@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "Audited copied bytes absent from source/current build; legacy PNGs and proprietary sign weights removed",
+    "237 original SVGs decoded; six Junior category palettes and mascot chooser opened",
+    "python: original mascot, six poses, exact legacy-image migration preserves names/position, JSON scene roundtrip, real Python movement/costume execution and reload",
+    "notebook: original mascot, six poses, exact legacy-image migration preserves names/position, JSON scene roundtrip, real Python movement/costume execution and reload"
+  ],
+  "pageErrors": [],
+  "failedResponses": [],
+  "limitations": [
+    "Geometric gesture rules have synthetic coverage; real-camera accuracy is not certified.",
+    "Modified or differently rasterized legacy artwork inside user projects is not automatically replaced.",
+    "Block-Studio ownership and Scratch library media rights remain separate audit items."
+  ],
+  "validation": {
+    "localBuild": "webpack completed successfully; static assets packaged",
+    "sourceBuildFilesMatched": 710,
+    "diffCheck": "passed with Windows CRLF handling",
+    "suites": [
+      {
+        "name": "test-original-hand-signs",
+        "result": "3 passed; twelve signs, handedness, rotation, scale, mirroring and unknown poses"
+      },
+      {
+        "name": "test-original-assets",
+        "result": "passed; 237 SVGs, Python/Notebook runtime and exact legacy image migration"
+      },
+      {
+        "name": "test-junior-tobi",
+        "result": "passed; six Orbit poses, carousel, cycling and save/import"
+      },
+      {
+        "name": "test-junior-body",
+        "result": "passed; all menus/branches/tracking, local landmark model loading and camera cleanup with simulated media"
+      },
+      {
+        "name": "test-paint-vector",
+        "result": "11 groups passed, including editable Orbit import"
+      },
+      {
+        "name": "test-junior-board-art",
+        "result": "passed; chooser, submenus and 112 robot images"
+      },
+      {
+        "name": "test-py-editor-starter-art",
+        "result": "passed; legacy emoji starter migration, custom sprite preservation, script execution and visible canvas after reload"
+      }
+    ],
+    "localUrl": "http://localhost:8601/",
+    "preview": ".cache/original-assets/artwork-sheet.png",
+    "backup": ".cache/original-assets/before; verified and ignored by Git/deployment"
+  }
+}

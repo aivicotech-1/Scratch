@@ -1,16 +1,15 @@
 /* Host adaptation for the imported Block-Studio Python workspace. */
 (() => {
-  document.title='Blocks Orbit · Python Editor';
+  const notebook = new URLSearchParams(location.search).get('editor') === 'notebook';
+  document.title = notebook ? 'Blocks Orbit · Python Notebook' : 'Blocks Orbit · Python Editor';
   const logo=document.querySelector('header .logo');
   const home=document.createElement('button');home.type='button';home.className='orbit-python-home';home.setAttribute('aria-label','Back to Blocks Orbit home');
   const image=new Image();image.src='./blocks-orbit-logo.svg';image.alt='Blocks Orbit';home.append(image);const homeLabel=document.createElement('span');homeLabel.className='orbit-python-home-label';homeLabel.textContent='⌂ Home';home.append(homeLabel);logo.replaceWith(home);
-  const label=document.createElement('span');label.className='orbit-python-label';label.textContent='Py Editor';home.after(label);
+  const label=document.createElement('span');label.className='orbit-python-label';label.textContent=notebook?'Py Notebook':'Py Editor';home.after(label);
   function release(){window.StudioPython?.restart();window.camOff?.();window.stopSnd?.();window.speechSynthesis?.cancel();}
   home.onclick=()=>{release();if(parent!==window)parent.postMessage('orbit-python-home',location.origin);else location.href='/#welcome';};
   window.addEventListener('pagehide',release);
-  // Keep the imported scene/costume/sound infrastructure, opening only the Python workspace.
-  document.getElementById('land').hidden=true;
-  window.tab('tP');
+  window.tab(notebook ? 'tN' : 'tP');
   // These source controls are demonstrations or launch the source app's block/ML workspace.
   for(const selector of ['#tB','#pymode','#mStage','#mUp','#hSign','#hTr','#hLang','header .seg','[data-a="fw"]','[data-a="ml"]','[data-a="link"]']){
     document.querySelectorAll(selector).forEach(el=>el.hidden=true);

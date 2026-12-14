@@ -1,0 +1,626 @@
+{
+  "date": "2026-12-12",
+  "origin": "https://scratch-topaz-nine.vercel.app",
+  "sourceCommit": "93ae278476264d158ce5cc0842213b4a9529787e",
+  "mainCommit": "8c259ef442d353802ae1780b886f1ee003cc0810",
+  "sections": [
+    "Blocks",
+    "Junior Blocks",
+    "Python Editor",
+    "Python Notebook",
+    "Paint",
+    "3D/XR Studio",
+    "Machine Learning"
+  ],
+  "summary": {
+    "liveSuitesPassed": 23,
+    "liveSuitesWithConfirmedDefect": 1,
+    "patchedSuitePassed": true,
+    "paintAuditGroupsPassed": 22,
+    "personalMLRecordingsUsed": false,
+    "physicalCameraOrMicrophoneUsed": false,
+    "brandingPreserved": true,
+    "applicationFixDeployed": false
+  },
+  "findings": [
+    {
+      "issue": "Shared sound downloads use hashed asset filenames on Vercel instead of human-readable sound names.",
+      "evidence": "Live Water Splash download suggested 85d243b613a6e2df4757ca4118dcf2f2.wav; HTTP Content-Disposition contained that filename.",
+      "fix": "Download fetched WAV bytes through a temporary blob URL with the sound name; report failures, allow retry and suppress downloads after closing the library.",
+      "file": "web/sound-library.js",
+      "status": "Fixed locally; validated against live pages with only this script response overridden. Requires commit/push and Vercel deployment."
+    }
+  ],
+  "liveSuites": [
+    {
+      "name": "test-scratch-web",
+      "code": 0,
+      "seconds": 51,
+      "summary": [
+        "PASS: SB3 archive saves and reopens with working scripts and assets",
+        "PASS: File menu saves a native SB3 project to disk",
+        "PASS: File menu reopens the saved SB3 project",
+        "PASS: File menu creates a fresh local project without a server account",
+        "  \"pageErrors\": []"
+      ]
+    },
+    {
+      "name": "test-junior-studio",
+      "code": 0,
+      "seconds": 48,
+      "summary": [
+        "PASS: welcome, horizontal drag-and-snap, flag, movement, pen, reset, undo/redo, scenes, characters, project download/import, persistence"
+      ]
+    },
+    {
+      "name": "test-python-view",
+      "code": 0,
+      "seconds": 56,
+      "summary": [
+        "PASS: Deleting and undoing blocks updates the preview",
+        "PASS: Nested scripts, clipboard copy, and mode switching preserve the project",
+        "PASS: Both view is side by side on desktop and stacked on smaller screens",
+        "PASS: Selected sprite and stage each show their own scripts",
+        "PASS: Costume tabs remain separate and green flag still executes blocks in Python view"
+      ]
+    },
+    {
+      "name": "test-junior-connections",
+      "code": 0,
+      "seconds": 19,
+      "summary": [
+        "PASS: face-to-face snap, visible preview, reconnect stacks, Undo/Redo, forgiving Forever edges, nested click insertion, Human Body conditions, zoom, detach child, cancellation and outside drops"
+      ]
+    },
+    {
+      "name": "test-junior-runtime",
+      "code": 0,
+      "seconds": 25,
+      "summary": [
+        "PASS: movement axes/heading/turn/hop/wrap/home/random positions, looks/size/costumes, nested and zero loops, wait/stop, broadcast/key/held-key/tap/collisions, pen operations, instrument selection and unavailable-note message, malformed project trees."
+      ]
+    },
+    {
+      "name": "test-py-editor-files",
+      "code": 0,
+      "seconds": 47,
+      "summary": [
+        "PASS: image import/preview and folder hierarchy import",
+        "PASS: syntax checker does not execute, jumps to error, rechecks corrected source",
+        "PASS: Python reads binary and nested text/module files; generated CSV/image collected",
+        "PASS: export/import/reload preserve assets and generated files; unsafe paths rejected; no browser errors"
+      ]
+    },
+    {
+      "name": "test-py-editor",
+      "code": 0,
+      "seconds": 68,
+      "summary": [
+        "PASS: welcome entry/reload/Home, real bundled Python, print/stdlib, sprite bridge, REPL, input, filename tracebacks, infinite-loop Stop/restart, files/imports, Pen extension, project export/recovery, separate storage, narrow view."
+      ]
+    },
+    {
+      "name": "test-py-editor-costume-tools",
+      "code": 0,
+      "seconds": 27,
+      "summary": [
+        "PASS: forward/backward/front/back layer order",
+        "PASS: reshape points, Curved and Pointed",
+        "PASS: selection move and resize",
+        "PASS: stroke width, gradient stops/swap, transparency and eyedropper interaction",
+        "PASS: text font selection, brush/eraser size and fill interaction"
+      ]
+    },
+    {
+      "name": "test-py-editor-backdrop-tools",
+      "code": 0,
+      "seconds": 29,
+      "summary": [
+        "PASS: vector shapes/brush/text, selection/grouping/clipboard/delete, undo/redo, flips, all gradients, SVG export and save",
+        "PASS: saved SVG survives reload and reopens; bitmap conversion, brush/line/shapes/eraser/fill/zoom and save",
+        "PASS: Cancel, close/Escape, duplicate name validation, CSS gradient opening, narrow layout; no browser errors"
+      ]
+    },
+    {
+      "name": "test-py-notebook",
+      "code": 0,
+      "seconds": 56,
+      "summary": [
+        "PASS shared runtime, expression results, execution counts",
+        "PASS HTML tables, sorting, math, Markdown, PNG and interactive chart",
+        "PASS rich outputs survive reload",
+        "PASS typed errors and Run All stops at failure",
+        "PASS notebook input form"
+      ]
+    },
+    {
+      "name": "test-py-notebook-upgrades",
+      "code": 0,
+      "seconds": 194,
+      "summary": [
+        "PASS slider, dropdown, checkbox and button call Python and move Orbit",
+        "PASS widget snapshots persist and are inert after reload",
+        "PASS heatmap and 3D Plotly outputs",
+        "PASS runtime-aware completion with method arguments",
+        "PASS full project metadata preserves all notebook files"
+      ]
+    },
+    {
+      "name": "test-paint-vector",
+      "code": 0,
+      "seconds": 128,
+      "summary": [
+        "PASS Library Orbit imports as editable grouped paths",
+        "PASS Group rotation, resizing and flips preserve relative artwork",
+        "PASS Curved shapes expose draggable Bezier handles and undo",
+        "PASS SVG upload and export produce a real rendered vector file",
+        "PASS Rotation and multi-selection stay usable at phone width"
+      ]
+    },
+    {
+      "name": "test-paint-bridge",
+      "code": 0,
+      "seconds": 10,
+      "summary": [
+        "PASS: Junior legacy Apply drawing bridge remains compatible"
+      ]
+    },
+    {
+      "name": "test-xr-ui",
+      "code": 0,
+      "seconds": 27,
+      "summary": [
+        "PASS Desktop, tablet and phone reserve space for the canvas and keep navigation outside it",
+        "PASS Compact header keeps Sounds, Credits and Board controls available in More",
+        "PASS Compact panels support keyboard navigation, Escape, backdrop close and selection retention",
+        "PASS Compact content editing, scene settings, playback and code transitions remain usable",
+        "PASS Menus close with Escape and switching projects never copies stale hidden blocks"
+      ]
+    },
+    {
+      "name": "test-xr-logic",
+      "code": 0,
+      "seconds": 104,
+      "summary": [
+        "PASS Variable values drive real object properties and Content; show/hide blocks and numeric-text variables work",
+        "PASS Nested programs, variable definitions and shadow values survive save/reload/export/import without saving runtime scores",
+        "PASS Rename keeps references stable; delete removes variable blocks across scenes and Undo restores them",
+        "PASS Stop cancels delayed branches, concurrent changes do not lose increments and expression failures restore saved values",
+        "PASS Variables, operators and dialogs fit narrow screens, retain branding and keep keyboard typing separate"
+      ]
+    },
+    {
+      "name": "test-xr-workflows",
+      "code": 0,
+      "seconds": 148,
+      "summary": [
+        "PASS Project search, category filters, paging, list view, rename and deletion cancellation",
+        "PASS Playable car keyboard controls move and stop without changing saved transforms",
+        "PASS Ellipse dimensions and point counts create editable closed paths",
+        "PASS Copy/paste shortcuts preserve transforms, support Undo and avoid duplicate names",
+        "PASS Perspective camera fields, preview, animated states and return to editor"
+      ]
+    },
+    {
+      "name": "test-creative-ml-ui",
+      "code": 0,
+      "seconds": 250,
+      "summary": [
+        "PASS numeric model collection, training and prediction through UI",
+        "PASS browser Python selected and trained through UI",
+        "PASS saved model exported into real Scratch blocks and predicts through VM",
+        "PASS open Blocks project retained across workspace navigation",
+        "PASS Paint backdrop transferred into preserved Blocks project"
+      ]
+    },
+    {
+      "name": "test-release-ml-projects",
+      "code": 0,
+      "seconds": 160,
+      "summary": [
+        "PASS hand: create, settings, one Close button, save/reopen, export/import without samples",
+        "PASS audio: create, settings, one Close button, save/reopen, export/import without samples",
+        "PASS text: create, settings, one Close button, save/reopen, export/import without samples",
+        "PASS num: create, settings, one Close button, save/reopen, export/import without samples",
+        "PASS All seven project types survive reload; duplicate/archive/restore/delete and cancellation work"
+      ]
+    },
+    {
+      "name": "test-natural-sounds-storage",
+      "code": 0,
+      "seconds": 159,
+      "summary": [
+        "PASS: Edited audio stays embedded; arbitrary remote and unsafe sound paths remain rejected",
+        "PASS: python: real Python Sprite.playsounduntildone executes and waits for natural audio completion",
+        "PASS: notebook: real Python Sprite.playsounduntildone executes and waits for natural audio completion",
+        "PASS: A failed sound download adds no broken entry and can be retried successfully",
+        "PASS: Mobile sound-library title fits within its header"
+      ]
+    },
+    {
+      "name": "test-py-editor-ml",
+      "code": 0,
+      "seconds": 147,
+      "summary": [
+        "PASS Python picker creates example file without replacing existing code",
+        "PASS Notebook picker, real cell execution, output and retained model variable",
+        "PASS restart and saved model reload",
+        "PASS Stop during prediction loop and fresh execution afterward",
+        "PASS retrained saved artifact replaces cached model"
+      ]
+    },
+    {
+      "name": "test-natural-sounds",
+      "code": 1,
+      "seconds": 136,
+      "summary": [
+        "PASS: notebook: add, project export/import, save/reopen and sound names/data preserved",
+        "PASS: Junior/shared HTML audio previews start and stop for all 28 recordings",
+        "PASS: Junior selection, Back, Escape, outside close, stopped audio and mobile dialog bounds",
+        "PASS: Junior executes real sound blocks in sequence and restores named sounds after reopen",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+      ]
+    },
+    {
+      "name": "test-natural-sounds-blocks-xr",
+      "code": 0,
+      "seconds": 311,
+      "summary": [
+        "PASS: Blocks: all 28 named sound-library previews play; categories and empty-library message are correct",
+        "PASS: Blocks: library selection, actual sound block execution and SB3 save/reopen preserve real audio",
+        "PASS: XR: add recording to scene, play/stop, save/reopen and export preserve the exact WAV",
+        "PASS: XR: closing during a delayed sound download does not add an unwanted scene object"
+      ]
+    },
+    {
+      "name": "test-release-navigation",
+      "code": 0,
+      "seconds": 50,
+      "summary": [
+        "PASS Paint: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "PASS 3D and XR Studio: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "PASS Machine Learning: welcome entry, visible branded logo/Home at 1440/1024/768 px, and Home return",
+        "PASS Blocks logo Home button returns to the workspace chooser",
+        "PASS XR Home protects unsaved edits: Cancel stays, Save and leave persists the scene"
+      ]
+    },
+    {
+      "name": "test-creative-paint",
+      "code": 0,
+      "seconds": 165,
+      "summary": [
+        "PASS PNG and editable export, project name and reload persistence",
+        "PASS Image/project upload, import cancellation and corrupt input rejection",
+        "PASS Camera capture, Cancel and Escape release the test video stream",
+        "PASS Paint sends costume/backdrop artwork to all three target workspaces",
+        "PASS Logo returns to the Blocks Orbit welcome screen"
+      ]
+    }
+  ],
+  "patchVerification": {
+    "date": "2026-12-12",
+    "checks": [
+      {
+        "name": "python: all 28 real recordings preview and stop through the visible sound library"
+      },
+      {
+        "name": "python: add, project export/import, save/reopen and sound names/data preserved"
+      },
+      {
+        "name": "All 28 complete clips decode and render with finite, non-silent, non-clipped samples"
+      },
+      {
+        "name": "notebook: all 28 real recordings preview and stop through the visible sound library"
+      },
+      {
+        "name": "notebook: add, project export/import, save/reopen and sound names/data preserved"
+      },
+      {
+        "name": "Junior/shared HTML audio previews start and stop for all 28 recordings"
+      },
+      {
+        "name": "Junior selection, Back, Escape, outside close, stopped audio and mobile dialog bounds"
+      },
+      {
+        "name": "Junior executes real sound blocks in sequence and restores named sounds after reopen"
+      },
+      {
+        "name": "Sound downloads report failed requests and allow a named-file retry"
+      },
+      {
+        "name": "Closing the library cancels a pending download"
+      },
+      {
+        "name": "paint: branded library, real playback, named WAV download and close cleanup"
+      },
+      {
+        "name": "ml: branded library, real playback, named WAV download and close cleanup"
+      },
+      {
+        "name": "All new sound credits shown; no removed-audio requests, camera, microphone or ML recordings used"
+      }
+    ],
+    "errors": [],
+    "microphoneUsed": false,
+    "cameraUsed": false,
+    "mlRecordingsUsed": false,
+    "fullClipRendering": [
+      {
+        "name": "Birdsong in the Forest",
+        "duration": 12,
+        "frames": 529200,
+        "rms": 0.026859830242561035,
+        "peak": 0.2453993409872055,
+        "invalid": 0
+      },
+      {
+        "name": "Morning Birdsong",
+        "duration": 12,
+        "frames": 529200,
+        "rms": 0.06510885329907279,
+        "peak": 0.8499755859375,
+        "invalid": 0
+      },
+      {
+        "name": "Tawny Owl Hoot",
+        "duration": 7.915578231292517,
+        "frames": 349077,
+        "rms": 0.07999878473948566,
+        "peak": 0.5082552433013916,
+        "invalid": 0
+      },
+      {
+        "name": "Duck Quacks",
+        "duration": 8,
+        "frames": 352800,
+        "rms": 0.06577835410237859,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      },
+      {
+        "name": "Rooster Crow",
+        "duration": 2.27265306122449,
+        "frames": 100224,
+        "rms": 0.07999876905541616,
+        "peak": 0.381927490234375,
+        "invalid": 0
+      },
+      {
+        "name": "Hen Clucking",
+        "duration": 3.2879818594104306,
+        "frames": 145000,
+        "rms": 0.06674040029075776,
+        "peak": 0.8499755859375,
+        "invalid": 0
+      },
+      {
+        "name": "Dog Barking",
+        "duration": 6,
+        "frames": 264600,
+        "rms": 0.04473728835189184,
+        "peak": 0.8499755859375,
+        "invalid": 0
+      },
+      {
+        "name": "Cat Meow",
+        "duration": 2.369387755102041,
+        "frames": 104490,
+        "rms": 0.07999885135435629,
+        "peak": 0.5089266896247864,
+        "invalid": 0
+      },
+      {
+        "name": "Cat Purring",
+        "duration": 8,
+        "frames": 352800,
+        "rms": 0.07994781490918573,
+        "peak": 0.271240234375,
+        "invalid": 0
+      },
+      {
+        "name": "Cow Moo",
+        "duration": 2.5948526077097505,
+        "frames": 114433,
+        "rms": 0.07999899012703914,
+        "peak": 0.45463424921035767,
+        "invalid": 0
+      },
+      {
+        "name": "Sheep Bleat",
+        "duration": 0.8465986394557823,
+        "frames": 37335,
+        "rms": 0.0799988969416889,
+        "peak": 0.5226905345916748,
+        "invalid": 0
+      },
+      {
+        "name": "Goat Bleat",
+        "duration": 1.28,
+        "frames": 56448,
+        "rms": 0.07999880715443483,
+        "peak": 0.6667073369026184,
+        "invalid": 0
+      },
+      {
+        "name": "Horse Neigh",
+        "duration": 3.0884353741496597,
+        "frames": 136200,
+        "rms": 0.07999882757584767,
+        "peak": 0.7926267385482788,
+        "invalid": 0
+      },
+      {
+        "name": "Frog Croaking",
+        "duration": 8,
+        "frames": 352800,
+        "rms": 0.05970110881947203,
+        "peak": 0.8499755859375,
+        "invalid": 0
+      },
+      {
+        "name": "Field Cricket",
+        "duration": 10,
+        "frames": 441000,
+        "rms": 0.07999871863914292,
+        "peak": 0.46336251497268677,
+        "invalid": 0
+      },
+      {
+        "name": "Flowing Stream",
+        "duration": 12,
+        "frames": 529200,
+        "rms": 0.07271757370992792,
+        "peak": 0.83233642578125,
+        "invalid": 0
+      },
+      {
+        "name": "Small Waterfall",
+        "duration": 12,
+        "frames": 529200,
+        "rms": 0.0799164171107666,
+        "peak": 0.708404541015625,
+        "invalid": 0
+      },
+      {
+        "name": "Ocean Waves",
+        "duration": 15,
+        "frames": 661500,
+        "rms": 0.07996194544068161,
+        "peak": 0.6675008535385132,
+        "invalid": 0
+      },
+      {
+        "name": "Water Drips",
+        "duration": 8,
+        "frames": 352800,
+        "rms": 0.052785468854262156,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      },
+      {
+        "name": "Water Bubbles",
+        "duration": 8,
+        "frames": 352800,
+        "rms": 0.04241328631378017,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      },
+      {
+        "name": "Water Splash",
+        "duration": 2.621451247165533,
+        "frames": 115606,
+        "rms": 0.03649285166554806,
+        "peak": 0.8499755859375,
+        "invalid": 0
+      },
+      {
+        "name": "Water Pouring into a Mug",
+        "duration": 6.629546485260771,
+        "frames": 292363,
+        "rms": 0.053674829904597286,
+        "peak": 0.8499755859375,
+        "invalid": 0
+      },
+      {
+        "name": "Rain on a Terrace",
+        "duration": 12,
+        "frames": 529200,
+        "rms": 0.04220348009176365,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      },
+      {
+        "name": "Wind in the Trees",
+        "duration": 12,
+        "frames": 529200,
+        "rms": 0.011609692346810814,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      },
+      {
+        "name": "Crackling Fireplace",
+        "duration": 10,
+        "frames": 441000,
+        "rms": 0.00953229072977563,
+        "peak": 0.5145115256309509,
+        "invalid": 0
+      },
+      {
+        "name": "Door Knock",
+        "duration": 5,
+        "frames": 220500,
+        "rms": 0.022969543289369912,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      },
+      {
+        "name": "Footsteps on Wood",
+        "duration": 8,
+        "frames": 352800,
+        "rms": 0.03820626067045647,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      },
+      {
+        "name": "Small Bell Ring",
+        "duration": 5,
+        "frames": 220500,
+        "rms": 0.045137881631000715,
+        "peak": 0.8500015139579773,
+        "invalid": 0
+      }
+    ],
+    "pass": true,
+    "origin": "https://scratch-topaz-nine.vercel.app",
+    "verificationMode": "Live pages with local web/sound-library.js response override only",
+    "deployed": false,
+    "patchSha256": "287fe8129369522f222ec948c89f0afbf4f10f41c03cd223d21ae7b9a2ebb291"
+  },
+  "assetAvailability": {
+    "origin": "https://scratch-topaz-nine.vercel.app",
+    "date": "2026-12-11",
+    "pass": true,
+    "modelRuntimeFilesAvailable": 108,
+    "sourceFilesMatch": [
+      "web/junior/studio.js",
+      "web/junior/blocks.js",
+      "web/py-editor/python-worker.js",
+      "web/py-editor/python-editor.js",
+      "web/py-editor/notebook.js",
+      "web/creative/paint-studio.js",
+      "web/creative/xr-ui.js",
+      "web/creative/xr-studio.js",
+      "web/creative/ml-studio.js",
+      "web/creative/ml-engine.js",
+      "web/creative/vendor/ml/tf.min.js",
+      "web/ml-licenses/inventory.json",
+      "web/media-library/manifest.json",
+      "web/media-library/sounds.json",
+      "web/sound-library.js",
+      "web/credits.html"
+    ],
+    "personalRecordingsUsed": false
+  },
+  "approvedSoundFiles": {
+    "date": "2026-12-12",
+    "pass": true,
+    "verifiedSounds": 28,
+    "personalRecordingsUsed": false
+  },
+  "testCorrections": [
+    "Wait for Junior category buttons before Home interaction.",
+    "Wait for logo and artwork image decoding before checking natural dimensions.",
+    "Observe recorded audio start events so brief sounds are not missed.",
+    "Allow for live-site network download times."
+  ],
+  "limitations": [
+    "No physical board connection, firmware or hardware operation tested.",
+    "No new real-world ML accuracy or personal camera/microphone recording tests performed. ML workflow tests used generated/non-personal inputs and empty projects.",
+    "This is targeted browser regression coverage, not a guarantee that every possible workflow is defect-free.",
+    "The download fix is not yet on the live deployment."
+  ],
+  "checks": {
+    "syntaxCheck": true,
+    "gitDiffCheck": true
+  }
+}

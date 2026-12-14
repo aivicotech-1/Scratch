@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "paint board selection, connection, pin command and disconnect",
+    "ml board selection, connection, pin command and disconnect",
+    "xr board selection, connection, pin command and disconnect",
+    "python real Python commands reach serial transport and return readings",
+    "python switches to micro:bit, closes USB and writes LED text",
+    "notebook real Python commands reach serial transport and return readings",
+    "notebook switches to micro:bit, closes USB and writes LED text",
+    "Junior shows selected Arduino blocks and runs pin write",
+    "Junior reload starts without a selected board",
+    "Main Blocks shows only the selected board category for all six choices",
+    "Main Blocks green flag executes Arduino write through the real VM",
+    "Board scripts survive SB3 reload without automatically selecting or connecting hardware",
+    "Board panel fits narrow viewport"
+  ],
+  "pageErrors": [],
+  "hardware": "Simulated serial and Bluetooth devices; no physical hardware validation."
+}

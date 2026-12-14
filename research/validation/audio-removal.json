@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Replacement audio removed from source, catalogs, starter projects and distribution; artwork retained",
+    "Junior: no bundled sound choices, clear instrument status, own recording still plays",
+    "python: empty starter/library, user audio playback and archive roundtrip",
+    "notebook: empty starter/library, user audio playback and archive roundtrip",
+    "Blocks: Orbit starter/artwork, empty sound library, unavailable music samples and SB3 roundtrip",
+    "Artwork credits and Blocks Orbit branding retained"
+  ],
+  "removedFiles": 357,
+  "remainingArtwork": 118,
+  "pageErrors": [],
+  "scope": "Bundled replacements removed. Own uploads/recordings and embedded saved project audio retained. No ML changes or tests."
+}

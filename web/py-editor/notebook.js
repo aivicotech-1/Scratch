@@ -92,7 +92,6 @@ document.addEventListener('studio:python-event',({detail:d})=>{
 });
 const previousTab=window.tab;window.tab=n=>{previousTab(n==='tN'?'tP':n);document.body.classList.toggle('notebook-mode',n==='tN');notebook.hidden=n!=='tN';if(n==='tN'){$('python-workspace').hidden=true;$('tP').setAttribute('aria-selected','false');render();}$('tN').setAttribute('aria-selected',n==='tN');};
 const previousGo=$('go').onclick;$('go').onclick=()=>document.body.classList.contains('notebook-mode')?runAll():previousGo();$('pf-notebook').onclick=()=>window.tab('tN');
-document.addEventListener('click',event=>{if(event.target.closest('[data-w="pn"]')){event.preventDefault();event.stopImmediatePropagation();$('land').hidden=true;window.tab('tN');}},true);
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('notebook-mode')||!(e.ctrlKey||e.metaKey)||e.key!=='Enter')return;e.preventDefault();if(e.shiftKey)runAll();else{const cell=e.target.closest('[data-cell]');if(cell)runCell(cell.dataset.cell);}});
 document.addEventListener('studio:storage',({detail})=>{$('notebook-storage').hidden=detail.saved;});
 document.addEventListener('studio:configuration',render);const controls={render,runAll,runCell,select,selected:()=>selected,busy:()=>running,insert,changeType,cellAction,remove:()=>cellAction('Delete'),undo,redo,canUndo:()=>undoStack.length>0,canRedo:()=>redoStack.length>0,clearHistory:()=>{undoStack=[];redoStack=[];}};window.OrbitNotebookUI=controls;return controls;

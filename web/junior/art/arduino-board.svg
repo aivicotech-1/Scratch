@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <title>Arduino board</title>
+  <g stroke="#163d50" stroke-width="3" stroke-linejoin="round">
+    <path fill="#16afa9" d="M17 21h88l10 10v18l5 5v47l-6 6H17z"/>
+    <path fill="#dcebf0" d="M6 33h31v24H6z"/><path stroke="#85a9b8" d="M12 36v18"/>
+    <rect fill="#233f52" x="7" y="78" width="29" height="20" rx="4"/>
+    <path d="M44 29h57M43 99h65" stroke-width="10"/>
+    <path d="M45 29h56M44 99h64" stroke="#ffd370" stroke-dasharray="3 4"/>
+    <path d="M54 68v23m7-23v23m7-23v23m7-23v23m7-23v23m7-23v23m7-23v23m7-23v23" stroke="#e6f3ff"/>
+    <rect fill="#244756" x="49" y="71" width="59" height="16" rx="2"/>
+    <rect fill="#e1edef" x="48" y="43" width="14" height="14" rx="3"/><circle cx="55" cy="50" r="4" fill="#f27364" stroke="none"/>
+    <path d="M75 45h9m-9 9h9" stroke="#fef190" stroke-width="5"/>
+    <circle cx="102" cy="50" r="6" fill="#eaf6fd"/>
+  </g>
+</svg>

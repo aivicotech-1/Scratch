@@ -1,3 +1,4 @@
+import {splitGroups,imageReferences,decideImage} from './ml-image.js';
 import {captureAudioSample} from './ml-media.js';
 import {preprocessingFor,transformFeatures,fitObjectSupport,withinObjectSupport,acousticSummary} from './ml-features.js';
 const D=window.StudioMLData;
@@ -36,10 +37,14 @@ export async function captureAudioFeatures(onState){
 }
 const to64=buffer=>{const a=new Uint8Array(buffer);let text='';for(let i=0;i<a.length;i+=8192)text+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(text);};
 const from64=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0)).buffer;
-export async function train(project,onEpoch=()=>{},cancel=()=>false){const tf=await tensorFlow();if(project.kind!=='num'&&project.classes.some(c=>c.samples.length<2))throw Error('Every class needs at least two examples before training.');let entries,regression=project.kind==='num'&&project.mode==='reg';if(project.kind==='num')entries=D.rows(project.csv,regression,project.header);else entries=project.classes.flatMap(c=>c.samples.map(s=>({features:s.features,target:c.name})));if(entries.length<4)throw Error('Add at least four examples before training.');const labels=regression?[]:[...new Set(entries.map(e=>e.target))];if(!regression&&(labels.length<2||labels.some(label=>entries.filter(e=>e.target===label).length<2)))throw Error('Each of at least two classes needs two examples.');if(labels.length>20)throw Error('Limit: 20 target classes.');const groups=regression?[entries]:labels.map(label=>entries.filter(e=>e.target===label));const training=[],validation=[];
- let shuffleSeed=42;const shuffle=values=>{for(let i=values.length-1;i>0;i--){shuffleSeed=(1664525*shuffleSeed+1013904223)>>>0;const j=Math.floor(shuffleSeed/4294967296*(i+1));[values[i],values[j]]=[values[j],values[i]];}};for(const group of groups){const shuffled=[...group];shuffle(shuffled);const n=shuffled.length>=5?Math.max(1,Math.floor(shuffled.length*.2)):0;validation.push(...shuffled.slice(0,n));training.push(...shuffled.slice(n));}
+export async function train(project,onEpoch=()=>{},cancel=()=>false){const tf=await tensorFlow();if(project.kind!=='num'&&project.classes.some(c=>c.samples.length<2))throw Error('Every class needs at least two examples before training.');let entries,regression=project.kind==='num'&&project.mode==='reg';if(project.kind==='num')entries=D.rows(project.csv,regression,project.header);else entries=project.classes.flatMap(c=>c.samples.map(s=>({features:s.features,target:c.name})));if(entries.length<4)throw Error('Add at least four examples before training.');const labels=regression?[]:[...new Set(entries.map(e=>e.target))];if(!regression&&(labels.length<2||labels.some(label=>entries.filter(e=>e.target===label).length<2)))throw Error('Each of at least two classes needs two examples.');if(labels.length>20)throw Error('Limit: 20 target classes.');const groups=regression?[entries]:labels.map(label=>entries.filter(e=>e.target===label));const {training,validation}=splitGroups(groups);
  const preprocessing=preprocessingFor(project.kind,training[0].features.length);for(const entry of [...training,...validation])entry.features=transformFeatures(entry.features,preprocessing);
  const stats=preprocessing?{mean:Array(training[0].features.length).fill(0),sd:Array(training[0].features.length).fill(1)}:D.stats(training.map(e=>e.features)),targetStats=regression?D.stats(training.map(e=>[e.target])):null;
+ // Pose coordinates are scaled to a unit body radius. Short camera bursts
+ // can have almost no variation in depth or in extrapolated feet. Limit
+ // scaling to 10x so a tiny shift cannot swamp actual joint movement.
+ // Store this in the model's existing stats to keep older models unchanged.
+ if(project.kind==='pose'&&stats.sd.length===99)stats.sd=stats.sd.map(s=>Math.max(.1,s));
  const xs=tf.tensor2d(training.map(e=>D.standardize(e.features,stats))),ys=regression?tf.tensor2d(training.map(e=>[(e.target-targetStats.mean[0])/targetStats.sd[0]])):tf.tidy(()=>tf.oneHot(tf.tensor1d(training.map(e=>labels.indexOf(e.target)),'int32'),labels.length));
  const model=tf.sequential();if(!preprocessing)model.add(tf.layers.dense({inputShape:[stats.mean.length],units:Math.min(64,Math.max(8,stats.mean.length)),activation:'relu',kernelInitializer:tf.initializers.glorotUniform({seed:42})}));model.add(tf.layers.dense({...(preprocessing?{inputShape:[stats.mean.length],kernelRegularizer:tf.regularizers.l2({l2:.001})}:{}),units:regression?1:labels.length,activation:regression?'linear':'softmax',kernelInitializer:tf.initializers.glorotUniform({seed:43})}));const optimizer=tf.train.adam(project.rate);model.compile({optimizer,loss:regression?'meanSquaredError':'categoricalCrossentropy',metrics:regression?['mse']:['accuracy']});const disposeModel=model.dispose.bind(model);let disposed=false;model.dispose=()=>{if(disposed)return;disposed=true;optimizer.dispose();return disposeModel();};
  // Compute balancing from the training split only; held-out examples stay untouched.
@@ -47,6 +52,33 @@ export async function train(project,onEpoch=()=>{},cancel=()=>false){const tf=aw
  try{await model.fit(xs,ys,{...(classWeight?{classWeight}:{}),epochs:project.epochs,yieldEvery:'never',batchSize:Math.min(project.batchSize||16,training.length),shuffle:true,callbacks:{onEpochEnd:async(epoch,logs)=>{onEpoch(epoch+1,logs);if(cancel())model.stopTraining=true;await yieldToUI();}}});if(cancel())throw Error('Training cancelled. Your previous model is retained.');let metric=0;const evaluation=validation.length?validation:training;for(const e of evaluation){const input=tf.tensor2d([D.standardize(e.features,stats)]),out=model.predict(input),values=await out.data();if(regression){const prediction=values[0]*targetStats.sd[0]+targetStats.mean[0];metric+=(prediction-e.target)**2;}else if(labels[values.indexOf(Math.max(...values))]===e.target)metric++;input.dispose();out.dispose();}metric=regression?Math.sqrt(metric/evaluation.length):metric/evaluation.length;let artifacts;await model.save(tf.io.withSaveHandler(async data=>{artifacts={topology:data.modelTopology,specs:data.weightSpecs,weights:to64(data.weightData),stats,targetStats,labels,regression,...(preprocessing?{preprocessing}:{}),...(project.kind==='obj'?{support:fitObjectSupport(training,labels)}:{}),metric,metricName:regression?'RMSE':'accuracy',evaluation:validation.length?'held-out':'training only',trainCount:training.length,testCount:validation.length};return {modelArtifactsInfo:{dateSaved:new Date(),modelTopologyType:'JSON'}};}));return {model,artifacts};}catch(e){model.dispose();throw e;}finally{xs.dispose();ys.dispose();}}
 export async function restore(trained){const tf=await tensorFlow();return bounded(tf.loadLayersModel(tf.io.fromMemory({modelTopology:trained.topology,weightSpecs:trained.specs,weightData:from64(trained.weights)})),'Restoring model');}
 export async function predict(model,trained,features){if(!trained.preprocessing&&trained.stats.mean.length===2000&&features.length===2032)features=features.slice(0,2000);features=transformFeatures(features,trained.preprocessing);const tf=await tensorFlow(),x=tf.tensor2d([D.standardize(features,trained.stats)]),y=model.predict(x);try{const values=Array.from(await y.data());if(trained.regression)return {value:values[0]*trained.targetStats.sd[0]+trained.targetStats.mean[0]};const scores=trained.labels.map((label,i)=>({label,score:values[i]})).sort((a,b)=>b.score-a.score);return {scores,...(trained.support?{recognized:withinObjectSupport(features,scores[0].label,trained.support)}:{})};}finally{x.dispose();y.dispose();}}
+const imageIndices=new WeakMap();
+export async function predictImage(model,project,source,check=()=>{}){
+ if(!imageIndices.has(model))imageIndices.set(model,imageReferences(project));
+ const index=imageIndices.get(model);
+ // Snapshot live video once so a retry cannot see the next object.
+ let frame=source;
+ if(source.videoWidth){
+  frame=document.createElement('canvas');frame.width=source.videoWidth;frame.height=source.videoHeight;
+  frame.getContext('2d').drawImage(source,0,0);
+ }
+ const evaluate=async input=>{
+  check();
+  const features=await visualFeatures('image',input);
+  check();
+  const {scores}=await predict(model,project.trained,features);
+  check();
+  return {features,scores};
+ };
+ const first=await evaluate(frame);
+ return decideImage(index,first,async()=>{
+  await yieldToUI();check();
+  const crop=document.createElement('canvas');crop.width=crop.height=224;
+  const w=frame.naturalWidth||frame.width,h=frame.naturalHeight||frame.height;
+  crop.getContext('2d').drawImage(frame,w*.1,h*.1,w*.8,h*.8,0,0,224,224);
+  return evaluate(crop);
+ });
+}
 export async function detect(source,customModel,trained,threshold=.65,{check=()=>{},onProgress=()=>{}}={}){
  // CPU inference is synchronous inside each network call. Yield between calls
  // so camera controls and cancellation can run before starting another region.

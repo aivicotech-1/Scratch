@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "Legacy image references use reviewed alternatives",
+    "Unavailable legacy sounds explain how to choose a new recording without substituted playback",
+    "Visible closable replacement notice",
+    "Saved original references preserved",
+    "Embedded media preserved without unnecessary notice"
+  ],
+  "errors": []
+}

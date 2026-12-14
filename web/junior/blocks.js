@@ -50,7 +50,7 @@ export function validProject(p) {
  return p?.format === 'blocks-orbit-junior' && p.version === 1 && string(p.name) && media(p.recording,'data:audio/') && p.scenes?.length > 0 &&
  (p.recordings==null||list(p.recordings,50,recording)) &&
  list(p.scenes,100,s => string(s.name) && asset(s.asset) && image(s.image) && /^#[0-9a-f]{6}$/i.test(s.color) && s.sprites?.length > 0 &&
- list(s.sprites,100,a => (a.boardCharacter==null||['quarky','wizbot','maxx'].includes(a.boardCharacter)) && string(a.name) && string(a.icon) && builtin(a.builtin) && asset(a.asset) && image(a.image) &&
+ list(s.sprites,100,a => (a.boardCharacter==null||['quarky','wizbot','maxx','arduino','esp32','microbit'].includes(a.boardCharacter)) && string(a.name) && string(a.icon) && builtin(a.builtin) && asset(a.asset) && image(a.image) &&
  (a.costumes==null||list(a.costumes,100,costume)) && point(a) && list(a.scripts,300,t =>
  point(t) && t.blocks?.length > 0 && list(t.blocks,500,b => definitions.has(b.op) &&
  (b.v == null || Number.isFinite(b.v) || string(b.v)) && (b.color==null||/^#[0-9a-f]{6}$/i.test(b.color)) && (b.delay==null||Number.isFinite(b.delay)&&b.delay>=0&&b.delay<=65)))));

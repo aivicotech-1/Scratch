@@ -29,8 +29,9 @@ try{
   await library.getByLabel('Sound category',{exact:true}).selectOption('');
   for(const sound of sounds){
    await library.getByLabel('Search sounds',{exact:true}).fill(sound.name);
+   const started=await p.evaluate(()=>__starts.length);
    await library.getByRole('button',{name:'Preview '+sound.name,exact:true}).click();
-   await p.waitForFunction(()=>OrbitSounds.playing>0);
+   await p.waitForFunction(n=>__starts.length>n,started);
    await library.locator('[data-stop]').click();assert.equal(await p.evaluate(()=>OrbitSounds.playing),0);
   }
   pass(mode+': all 28 real recordings preview and stop through the visible sound library');
@@ -96,7 +97,24 @@ try{
   await p.waitForFunction(()=>__media.some(m=>!m.paused&&m.readyState>=2));
   const pending=p.waitForEvent('download');await library.getByRole('link',{name:'Download Water Splash',exact:true}).click();const download=await pending;
   assert.equal(download.suggestedFilename(),'Water Splash.wav');assert(fs.readFileSync(await download.path()).equals(fs.readFileSync(path.join(root,'web/media-library/assets',sounds.find(s=>s.name==='Water Splash').md5ext))));
-  await library.locator('[data-close]').click();assert(await p.evaluate(()=>__media.every(m=>m.paused)));
+  if(mode==='paint'){
+   const asset='**/library-assets/'+sounds.find(s=>s.name==='Water Splash').md5ext;
+   let failed=false;
+   await p.route(asset,route=>{if(!failed){failed=true;return route.fulfill({status:503,body:'Temporarily unavailable'});}return route.continue();});
+   await library.getByRole('link',{name:'Download Water Splash',exact:true}).click();
+   await library.getByRole('status').filter({hasText:'Could not download Water Splash. Try again.'}).waitFor();
+   const retry=p.waitForEvent('download');await library.getByRole('link',{name:'Download Water Splash',exact:true}).click();
+   assert.equal((await retry).suggestedFilename(),'Water Splash.wav');await p.unroute(asset);
+   pass('Sound downloads report failed requests and allow a named-file retry');
+   let release,entered;const waiting=new Promise(r=>entered=r),held=new Promise(r=>release=r);
+   await p.route(asset,async route=>{entered();await held;await route.fulfill({contentType:'audio/wav',body:fs.readFileSync(path.join(root,'web/media-library/assets',sounds.find(s=>s.name==='Water Splash').md5ext))});});
+   let lateDownloads=0;const onDownload=()=>lateDownloads++;p.on('download',onDownload);
+   await library.getByRole('link',{name:'Download Water Splash',exact:true}).click();await waiting;
+   await library.locator('[data-close]').click();release();await p.waitForTimeout(500);
+   assert.equal(lateDownloads,0);p.off('download',onDownload);await p.unroute(asset);
+   pass('Closing the library cancels a pending download');
+  }else await library.locator('[data-close]').click();
+  assert(await p.evaluate(()=>__media.every(m=>m.paused)));
   assert.equal(await p.evaluate(()=>__deviceRequests),0);
   pass(mode+': branded library, real playback, named WAV download and close cleanup');
  }

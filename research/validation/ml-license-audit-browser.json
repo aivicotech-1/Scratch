@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-11",
+  "scope": "Credits, license links, branding and model loading; no accuracy assessment or personal media.",
+  "checks": [
+    {
+      "name": "Credits, 118 artwork records and all 33 local notice links",
+      "pass": true
+    },
+    {
+      "name": "Search, empty results and mobile page width",
+      "pass": true
+    },
+    {
+      "name": "TensorFlow.js",
+      "version": "4.22.0",
+      "pass": true
+    },
+    {
+      "name": "MobileNet image feature extraction on a blank canvas",
+      "length": 1024,
+      "pass": true
+    },
+    {
+      "name": "Universal Sentence Encoder on generated text",
+      "length": 512,
+      "pass": true
+    },
+    {
+      "name": "COCO model load and blank canvas inference",
+      "pass": true,
+      "boxes": 0
+    },
+    {
+      "name": "hand model load and blank canvas inference",
+      "pass": true,
+      "landmarks": 0
+    },
+    {
+      "name": "pose model load and blank canvas inference",
+      "pass": true,
+      "landmarks": 0
+    },
+    {
+      "name": "Speech Commands weights and labels load only",
+      "pass": true,
+      "labels": 20,
+      "audioInputUsed": false
+    },
+    {
+      "name": "Camera and microphone were never requested",
+      "pass": true,
+      "calls": 0
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

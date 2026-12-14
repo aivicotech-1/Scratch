@@ -1,0 +1,6 @@
+{
+  "version": "158.0.8127.37",
+  "denied": "blocked",
+  "granted": "connected",
+  "hardware": "Simulated TCP ESP32; real loopback bridge; isolated test browser permissions"
+}

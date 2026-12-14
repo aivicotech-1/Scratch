@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "All 28 library recordings save/reopen within browser storage limits",
+    "Full collection exports to portable JSON/SB3, imports and restores exact names without duplicate audio",
+    "Edited audio stays embedded; arbitrary remote and unsafe sound paths remain rejected",
+    "python: real Python Sprite.playsounduntildone executes and waits for natural audio completion",
+    "notebook: real Python Sprite.playsounduntildone executes and waits for natural audio completion",
+    "A failed sound download adds no broken entry and can be retried successfully",
+    "Mobile sound-library title fits within its header"
+  ],
+  "errors": [],
+  "personalMediaUsed": false,
+  "storageBytes": {
+    "python": 161676,
+    "scene": 163991
+  },
+  "portableJSON": 24142079,
+  "archiveBytes": 28237577,
+  "pass": true
+}

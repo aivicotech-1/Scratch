@@ -63,6 +63,8 @@
     "test:xr-input": "node scripts/test-xr-input.cjs",
     "test:xr-logic": "node scripts/test-xr-logic.cjs",
     "test:xr-ui": "node scripts/test-xr-ui.cjs",
+    "boards:upload": "node scripts/board-upload-helper.mjs",
+    "test:upload": "node --test scripts/test-upload.cjs scripts/test-avr-usb.cjs scripts/test-esp-usb.cjs scripts/test-live-firmware.cjs",
     "boards:wifi": "node scripts/board-wifi-bridge.cjs"
   }
 }

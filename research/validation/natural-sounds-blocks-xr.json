@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "Blocks: all 28 named sound-library previews play; categories and empty-library message are correct",
+    "Blocks: library selection, actual sound block execution and SB3 save/reopen preserve real audio",
+    "XR: add recording to scene, play/stop, save/reopen and export preserve the exact WAV",
+    "XR: closing during a delayed sound download does not add an unwanted scene object"
+  ],
+  "errors": [],
+  "mlRecordingsUsed": false,
+  "pass": true
+}

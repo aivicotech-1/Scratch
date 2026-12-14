@@ -10,9 +10,9 @@ export class MicrobitUSB {
  async until(predicate,token){const end=Date.now()+this.timeout;while(true){this.check(token);if(predicate(this.buffer))return;if(Date.now()>end)throw Error('No MicroPython response. Check that micro:bit MicroPython firmware is installed and reconnect.');await pause(10);}}
  async enter(token){this.buffer='';await this.write('\r\x03\x03\x02\x01',token);await this.until(s=>s.includes('raw REPL; CTRL-B to exit\r\n>'),token);this.buffer='';}
  async raw(code,token){this.buffer='';await this.write(code+'\x04',token);await this.until(s=>s.startsWith('OK')&&s.endsWith('\x04\x04>')||s.startsWith('OK')&&s.split('\x04').length>=3&&s.endsWith('>'),token);const parts=this.buffer.slice(2).split('\x04');this.buffer='';if(parts[1].trim())throw Error('micro:bit: '+parts[1].trim());return parts[0].trim();}
- async connect(){
+ async connect(options){
   if(!this.platform.serial)throw Error('USB serial needs desktop Chrome or Edge.');const token=++this.epoch;let port;
-  try{port=await this.platform.serial.requestPort();if(token!==this.epoch)throw cancelled();await port.open({baudRate:115200});if(token!==this.epoch){await port.close();throw cancelled();}this.port=port;this.reader=port.readable.getReader();this.writer=port.writable.getWriter();const reader=this.reader,decoder=new TextDecoder();
+  try{port=await this.platform.serial.requestPort(options);if(token!==this.epoch)throw cancelled();await port.open({baudRate:115200});if(token!==this.epoch){await port.close();throw cancelled();}this.port=port;this.reader=port.readable.getReader();this.writer=port.writable.getWriter();const reader=this.reader,decoder=new TextDecoder();
    this.reading=(async()=>{try{while(this.reader===reader){const {value,done}=await reader.read();if(done)break;this.buffer+=decoder.decode(value,{stream:true});if(this.buffer.length>65536)throw Error('MicroPython response is too large.');}}catch(e){this.readError=e;}finally{reader.releaseLock();if(this.reader===reader){this.reader=null;this.close().finally(()=>this.onLost());}}})();
    await this.enter(token);const result=await this.raw("import microbit as _orbit_mb\nprint('ORBIT_MICROBIT')",token);if(result!=='ORBIT_MICROBIT')throw Error('The selected device is not a compatible micro:bit MicroPython interpreter.');
   }catch(e){await this.close();throw e;}
