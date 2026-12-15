@@ -1,5 +1,17 @@
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
 const root=process.env.ORBIT_TEST_ROOT||path.resolve(__dirname,'..'),mod=name=>import(pathToFileURL(path.join(root,'web/boards',name+'.js')));
+test('Stop clears all used digital ports, then resets before the next script',async()=>{
+ const {Firmata}=await mod('firmata'),f=new Firmata({});
+ const writes=[];
+ f.capabilities=Array.from({length:16},()=>({1:1}));
+ f.writer={write:bytes=>writes.push([...bytes])};
+ await f.digitalWrite(13,1);
+ await f.digitalWrite(15,1);
+ await f.digitalWrite(2,1);
+ writes.length=0;
+ await Promise.all([f.stop(),f.digitalWrite(12,1)]);
+ assert.deepEqual(writes,[[0x91,0,0],[0x90,0,0],[0xff],[0xf4,12,1],[0x91,16,0]]);
+});
 function serialPlatform({respond=true}={}){const writes=[];let controller;const caps=Array.from({length:24},(_,i)=>i===0?[127]:[0,1,1,1,2,10,3,8,4,14,127]).flat();const mapping=Array.from({length:24},(_,i)=>i>=14&&i<20?i-14:127);
  const port={async open(){this.readable=new ReadableStream({start(c){controller=c;}});this.writable=new WritableStream({write(bytes){writes.push([...bytes]);if(!respond)return;if(bytes[0]===0xf9){controller.enqueue(Uint8Array.from([0xf9,2]));controller.enqueue(Uint8Array.from([8,0xf0,0x6c,...caps,0xf7,0xf0,0x6a,...mapping,0xf7]));}const report=Array.from(bytes).find(x=>(x&0xf0)===0xc0||(x&0xf0)===0xd0);if(report!==undefined)controller.enqueue(Uint8Array.from([(report&0xf0)===0xc0?0xe0|(report&15):0x90|(report&15),5,4]));}});},async close(){this.closed=true;}};
  return {serial:{requestPort:async()=>port},port,writes};
