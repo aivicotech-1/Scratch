@@ -39,6 +39,22 @@ export class Firmata {
   };
  }
  async read(pin,analog=false){const token=this.epoch;let key,values;if(analog){key=integer(pin,0,15,'Analog channel');pin=this.mapping?.indexOf(key);if(pin===undefined||pin<0)throw Error('This firmware does not report that analog channel.');this.pin(pin,2);values=this.analog;values.delete(key);await this.send([0xf4,pin,2,0xc0|key,1]);}else{pin=this.pin(pin,0);key=pin>>3;values=this.digital;values.delete(key);await this.send([0xf4,pin,0,0xd0|key,1]);}const end=Date.now()+2500;while(!values.has(key)){if(token!==this.epoch)throw Error('Board operation cancelled.');if(Date.now()>end)throw Error('No sensor reading received from the board.');await pause(20);}return analog?values.get(key):(values.get(key)>>(pin&7))&1;}
- async stop(){this.monitor=null;++this.epoch;this.peripherals.reset();if(this.writer)await this.send([0xff]);this.outputs.clear();this.digital.clear();this.analog.clear();}
+ async stop(){
+  this.monitor=null;
+  ++this.epoch;
+  this.peripherals.reset();
+  if(this.writer){
+   // StandardFirmata can keep digital outputs HIGH across SYSTEM_RESET.
+   // Queue LOW for each port we used, including any pending pin writes,
+   // before the reset and before a newly started script can send commands.
+   const writes=[];
+   for(const port of this.outputs.keys())writes.push(this.send([0x90|port,0,0]));
+   writes.push(this.send([0xff]));
+   await Promise.all(writes);
+  }
+  this.outputs.clear();
+  this.digital.clear();
+  this.analog.clear();
+ }
  async close(){++this.epoch;this.peripherals.reset();const reader=this.reader,writer=this.writer,port=this.port;this.reader=this.writer=this.port=null;try{if(reader)await reader.cancel().catch(()=>{});await this.reading;if(writer){await writer.abort().catch(()=>{});writer.releaseLock();}if(port)await port.close();}finally{this.clear();}}
 }

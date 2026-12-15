@@ -41,6 +41,15 @@ for(const model of ['uno','nano','mega'])test('Execute packaged '+model+' firmwa
  assert.equal(cpu.data[0x25]&led,led);
  await client.digitalWrite(13,0);
  assert.equal(cpu.data[0x25]&led,0);
+ // The user may press Stop during the ON half of a blink cycle.
+ await client.digitalWrite(13,1);
+ assert.equal(cpu.data[0x25]&led,led);
+ await client.stop();
+ assert.equal(cpu.data[0x25]&led,0,'Stop must turn off the built-in LED');
+ await client.digitalWrite(13,1);
+ assert.equal(cpu.data[0x25]&led,led,'The board must still work after Stop');
+ await client.stop();
+ assert.equal(cpu.data[0x25]&led,0);
 });
 
 // Execute the same portable C parser on a simulated CPU. Only the GPIO, ADC
