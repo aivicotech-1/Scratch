@@ -79,3 +79,4 @@
 .orbit-upload .orbit-direct-ready{font-size:14px;color:#183d4c}
 .orbit-upload button.orbit-upload-alternative{border:0;background:transparent;font-weight:400;font-size:12px;text-decoration:underline}
 .orbit-upload .orbit-upload-method[hidden],.orbit-upload .orbit-upload-alternative[hidden]{display:none!important}
+.orbit-board-panel output.orbit-board-error:not(:empty) {box-sizing:border-box;padding:8px 10px;background:#fff0eb;color:#8a2618;border-left:3px solid #b6402b;border-radius:6px;scroll-margin-block:10px}

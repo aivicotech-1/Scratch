@@ -43,6 +43,30 @@ const mocks=require('./board-browser-mocks.cjs');
   await label('Reverse servo direction').check();await save();assert.equal((await writes()).length,0);
   await open('Sensor dashboard');assert(await byName('Start monitoring').isDisabled());
   await connect();await probe(/Firmata replied/);
+  // Restrict the generic fixture to the PWM outputs advertised by an Uno R3.
+  await p.evaluate(async()=>{
+   const {getBoardHub}=await import('/boards/hub.js');
+   getBoardHub().generic.capabilities.forEach((modes,pin)=>{
+    if(![3,5,6,9,10,11].includes(pin))delete modes[3];
+   });
+  });
+  await label('Board command').selectOption('pwmWrite');
+  await label('Pin or analog channel').fill('13');
+  await label('Command value').fill('128');
+  const before=await writes();
+  await byName('Run command').click();
+  const output=panel.locator('output');
+  await output.filter({hasText:'Pin 13 does not support PWM'}).waitFor({timeout:5000});
+  assert.match(await output.innerText(),/PWM pins: 3, 5, 6, 9, 10, 11/);
+  assert(await output.evaluate(el=>el.getBoundingClientRect().bottom<=el.closest('dialog').getBoundingClientRect().bottom));
+  assert.deepEqual(await writes(),before);
+  await label('Pin or analog channel').fill('3');
+  assert.equal(await output.textContent(),'');
+  await byName('Run command').click();
+  await output.filter({hasText:'Command sent.'}).waitFor({timeout:5000});
+  assert(!(await output.evaluate(el=>el.classList.contains('orbit-board-error'))));
+  assert((await writes()).some(bytes=>bytes.join()==='240,111,3,0,1,247'));
+  console.log('PASS unsupported PWM pin shows inline feedback without a write and a valid retry works');
   await label('Board command').selectOption('servoWrite');
   assert.equal(await label('Pin or analog channel').inputValue(),'9');
   await label('Command value').fill('0');await byName('Run command').click();
