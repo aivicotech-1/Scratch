@@ -82,7 +82,34 @@ export function openBoardPanel(hub=getBoardHub(),view='boards'){
  if(command.selectedOptions[0]?.disabled){command.selectedIndex=0;command.onchange?.();}
  }
  const unsubscribe=hub.subscribe(render);
- command.onchange=()=>{const defaults={text:'Hello!',matrix:'0000001010000001000101110',button:'A',acceleration:'x',servoWrite:'90',servo:'90',color:'#00ffff',forward:'1',speed:'2'};if(command.value==='servoWrite')pin.value=hub.preferences.servoPin;const definition=hub.id==='microbit'?microAdvanced.find(row=>row[0]===command.value):null;value.value=command.value==='scrollDelay'?hub.preferences.scrollDelay:definition?.[3].VALUE?.defaultValue??defaults[command.value]??'1';if(definition)for(const [key,arg]of Object.entries(definition[3])){if(key==='PIN')pin.value=arg.defaultValue;if(fields[key])fields[key].input.value=arg.defaultValue;}refreshFields();};run.onclick=()=>invoke(async()=>{dashboard.stop();const op=hub.generic?command.value:(hub.id==='quarky'?'q_':'w_')+command.value;const r=await hub.execute(hub.id,op,{PIN:pin.value,VALUE:value.value,...Object.fromEntries(Object.entries(fields).map(([key,f])=>[key,f.input.value]))});result.textContent=Array.isArray(r)?(r.some(Array.isArray)?`Events: ${JSON.stringify(r)}`:`Bytes: ${r.join(', ')}`):(r===true&&command.value!=='button')||(r===''&&command.value!=='uartRead')?'Command sent.':`Result: ${r}`;});
+ command.onchange=()=>{const defaults={text:'Hello!',matrix:'0000001010000001000101110',button:'A',acceleration:'x',servoWrite:'90',servo:'90',color:'#00ffff',forward:'1',speed:'2'};if(command.value==='servoWrite')pin.value=hub.preferences.servoPin;const definition=hub.id==='microbit'?microAdvanced.find(row=>row[0]===command.value):null;value.value=command.value==='scrollDelay'?hub.preferences.scrollDelay:definition?.[3].VALUE?.defaultValue??defaults[command.value]??'1';if(definition)for(const [key,arg]of Object.entries(definition[3])){if(key==='PIN')pin.value=arg.defaultValue;if(fields[key])fields[key].input.value=arg.defaultValue;}refreshFields();};
+ function clearResult(){
+  result.classList.remove('orbit-board-error');
+  result.textContent='';
+ }
+ controls.addEventListener('input',clearResult);
+ run.onclick=async()=>{
+  clearResult();
+  dashboard.stop();
+  const op=hub.generic?command.value:(hub.id==='quarky'?'q_':'w_')+command.value;
+  const args={PIN:pin.value,VALUE:value.value,...Object.fromEntries(Object.entries(fields).map(([key,f])=>[key,f.input.value]))};
+  try{
+   const r=await hub.execute(hub.id,op,args);
+   if(Array.isArray(r))result.textContent=r.some(Array.isArray)?'Events: '+JSON.stringify(r):'Bytes: '+r.join(', ');
+   else if((r===true&&command.value!=='button')||(r===''&&command.value!=='uartRead'))result.textContent='Command sent.';
+   else result.textContent='Result: '+r;
+  }catch(e){
+   let message=e.message;
+   const caps=hub.generic?.capabilities;
+   if(op==='pwmWrite'&&caps&&caps[args.PIN]?.[3]===undefined){
+    const pins=caps.flatMap((modes,index)=>modes[3]===undefined?[]:[index]);
+    if(pins.length)message+=' PWM pins: '+pins.join(', ')+'.';
+   }
+   result.classList.add('orbit-board-error');
+   result.textContent=message;
+  }
+  result.scrollIntoView({block:'nearest',inline:'nearest'});
+ };
  const note=element('small','Live control needs the browser. Upload mode replaces the stored program on supported boards.');current.append(header,select,grid,upload.tabs,change,upload.body,settings.root,network,actions,status,dashboard.sensors,dashboard.diagnostics,help,controls,details,note);current.addEventListener('close',()=>{unsubscribe();dashboard.destroy();if(hub.state.phase==='connecting')hub.disconnect().catch(()=>{});current.remove();if(dialog===current)dialog=null;},{once:true});document.body.append(current);current.showModal();
 }
 export function installBoardButtons(host,{hub=getBoardHub()}={}){if(!document.querySelector('link[data-orbit-boards]')){const css=element('link','',{rel:'stylesheet',href:new URL('/boards/panel.css',location.href).href});css.dataset.orbitBoards='';document.head.append(css);}const board=element('button','Board',{type:'button'}),connect=element('button','Connect',{type:'button'});board.className=connect.className='orbit-board-nav';board.onclick=()=>openBoardPanel(hub);connect.onclick=()=>openBoardPanel(hub,'connect');host.append(board,connect);const removeSettings=installBoardSettings(board,hub);const unsubscribe=hub.subscribe(s=>{board.textContent=s.board?hub.name:'Board';board.setAttribute('aria-label','Select board');connect.textContent=s.phase==='connected'?'Connected':s.phase==='connecting'?'Connecting…':'Connect';connect.setAttribute('aria-label','Connect board');});return()=>{unsubscribe();removeSettings();board.remove();connect.remove();hub.disconnect().catch(()=>{});};}
