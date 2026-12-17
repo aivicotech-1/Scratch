@@ -29,6 +29,36 @@ test('unfamiliar image stays unknown even with high softmax confidence',async()=
  assert.deepEqual(prediction,{recognized:false,label:'Unknown object',confidence:0,scores:[]});
 });
 
+test('a partial likeness to a tightly grouped class is not a match',async()=>{
+ const {imageReferences,decideImage}=await matcher;
+ const index=imageReferences(project());
+ // The closest class has cosine similarity 0.72 but its training views
+ // all agree with one another. A confident classifier alone is insufficient.
+ const unfamiliar=result([.72,0,Math.sqrt(1-.72**2)],.99);
+ const rejected=await decideImage(index,unfamiliar,()=>unfamiliar);
+ assert.deepEqual(rejected,{recognized:false,label:'Unknown object',confidence:0,scores:[]});
+ const centered=await decideImage(index,unfamiliar,()=>result([1,0,0],.99));
+ assert.equal(centered.scores[0].label,'A');
+});
+
+test('a common background cannot decide a close match between two classes',async()=>{
+ const {imageReferences,decideImage}=await matcher;
+ const p=project();
+ // Nearly identical background, small distinguishing object in each class.
+ for(const [i,c] of p.classes.entries())for(const sample of c.samples){
+  sample.features=[Math.sqrt(.9),i?0:Math.sqrt(.1),i?Math.sqrt(.1):0,0];
+ }
+ p.trained.stats.mean=[0,0,0,0];
+ const index=imageReferences(p);
+ const weak=result([.88,.09,0,Math.sqrt(1-.88**2-.09**2)],.98);
+ assert.equal((await decideImage(index,weak,()=>weak)).recognized,false);
+ for(const [i,c] of p.classes.entries()){
+  const known=result(c.samples[0].features,i?.02:.98);
+  const prediction=await decideImage(index,known);
+  assert.equal(prediction.scores[0].label,c.name);
+ }
+});
+
 test('retry an ambiguous view once and reject unresolved or conflicting views',async()=>{
  const {imageReferences,decideImage}=await matcher;
  const index=imageReferences(project()),tie=result([1,1,0],.5);

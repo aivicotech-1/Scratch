@@ -97,7 +97,14 @@ export async function detect(source,customModel,trained,threshold=.65,{check=()=
   const result=await predict(customModel,trained,features),best=result.scores[0];check();
   if(result.recognized!==false&&best.score>=threshold&&!/^(background|none|_background_noise_)$/i.test(best.label))boxes.push({...best,bbox});
  }
- await checkpoint();return D.suppress(boxes);
+ await checkpoint();
+ if(proposals.length)return D.suppress(boxes);
+ // Prefer localized matches to the broad fallback windows. A broad crop
+ // covers 100% of the nearest quadrant, 70% of either adjoining quadrant
+ // and 49% of the opposite one. Never merge two distinct quadrants.
+ const localized=boxes.filter(b=>b.bbox[2]===w*.5);
+ return D.suppress(boxes.filter(b=>b.bbox[2]===w*.5||!localized.some(s=>
+  s.label===b.label&&D.iou(s.bbox,b.bbox)>.2)));
 }
 
 export async function importPythonModel(result){

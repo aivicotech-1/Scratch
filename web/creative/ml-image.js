@@ -59,7 +59,9 @@ export function imageReferences(project){
   // Allow variation for lighting and resize artifacts, but keep an absolute
   // minimum for classes with noisy or inconsistent examples.
   const matches=views.map(x=>nearby(x,views)).sort((a,b)=>a-b);
-  const floor=Math.max(.55,Math.min(.68,matches[Math.floor(.1*size)]-.15));
+  // A class trained from very similar views should require a closer
+  // match than a class covering many angles. Keep some room for motion.
+  const floor=Math.max(.72,Math.min(.82,matches[Math.floor(.1*size)]-.15));
   return {label:labels[k],views,floor};
  });
 }
@@ -72,7 +74,9 @@ function assess(index,features,scores){
  const input=unitVector(features);
  const distances=index.map(group=>({...group,match:nearby(input,group.views)})).sort((a,b)=>b.match-a.match);
  const best=distances[0],gap=best.match-distances[1].match;
- if(best.match<best.floor)return {unfamiliar:true,clear:false};
+ // A partial match can still be rescued by a stronger centered view.
+ // Avoid retrying a frame that bears little resemblance to any class.
+ if(best.match<.68)return {unfamiliar:true,clear:false};
  // Mix class probabilities with relative visual similarity. These are
  // ranking scores, not a calibrated probability that an object is known.
  const votes=distances.map(d=>Math.exp((d.match-best.match)/.04));
@@ -80,7 +84,11 @@ function assess(index,features,scores){
  const combined=distances.map(({label},i)=>({
   label,score:.45*scores.find(s=>s.label===label).score+.55*votes[i]/sum
  })).sort((a,b)=>b.score-a.score);
- const clear=combined[0].label===best.label && gap>=.02 &&
+ // When several classes share the same background, a small fixed gap
+ // alone can give the nearest class an undeserved win. Require the next
+ // class to be at least 30% farther away in cosine distance.
+ const clear=best.match>=best.floor && combined[0].label===best.label &&
+  gap>=Math.max(.02,.3*(1-best.match)) &&
   combined[0].score>=.51 && combined[0].score-combined[1].score>=.09;
  return {scores:combined,clear,unfamiliar:false,best:best.label,gap};
 }
