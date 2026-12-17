@@ -2,6 +2,10 @@ const path=require('node:path'),root=process.env.ORBIT_TEST_ROOT||path.resolve(_
 const {chromium}=require(path.join(root,'scratch-editor/node_modules/playwright'));
 (async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
 const page=await browser.newPage();page.on('pageerror',e=>console.log('PAGE ERROR',e.message));page.on('console',m=>{if(m.text().startsWith('AUDIT '))console.log(m.text());});
+await page.addInitScript(()=>{
+ window.captureAttempts=0;
+ navigator.mediaDevices.getUserMedia=async()=>{window.captureAttempts++;throw Error('Capture disabled in ML tests');};
+});
 await page.goto('http://localhost:8601/py-editor/index.html?editor=python');await page.locator('#pf-ml-models').waitFor();
 const report=await page.evaluate(async requestedKinds=>{
  const R=await import('../creative/ml-runtime.js'),E=await import('../creative/ml-engine.js'),D=window.StudioMLData; await R.listModels();
@@ -23,7 +27,13 @@ const report=await page.evaluate(async requestedKinds=>{
    else{
     let a,b;
     if(kind==='image'||kind==='obj'){const c=document.createElement('canvas');c.width=c.height=224;const g=c.getContext('2d');g.fillStyle='red';g.fillRect(0,0,224,224);a=await E.visualFeatures(kind,c);file=await fileForCanvas(c);g.fillStyle='blue';g.fillRect(0,0,224,224);b=await E.visualFeatures(kind,c);}
-    else if(kind==='pose'||kind==='hand'){file=await getFile(kind+'.jpg','image/jpeg');const im=await image(file),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(im,0,0);a=await E.visualFeatures(kind,im);b=await E.visualFeatures(kind,c);}
+    else if(kind==='hand'){
+     // A reflected palm is still a palm. Use a distinct public fist example.
+     file=await getFile('hand.jpg','image/jpeg');
+     a=await E.visualFeatures(kind,await image(file));
+     b=(await (await fetch('../creative/tests/ml-fixtures/fist-landmarks.json')).json()).training[0];
+    }
+    else if(kind==='pose'){file=await getFile(kind+'.jpg','image/jpeg');const im=await image(file),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(im,0,0);a=await E.visualFeatures(kind,im);b=await E.visualFeatures(kind,c);}
     else{file=await getFile('tone.wav','audio/wav');a=await E.audioFeatures(await file.arrayBuffer());b=await E.audioFeatures(await(await getFile('tone-high.wav','audio/wav')).arrayBuffer());}
     for(let i=0;i<5;i++){p.classes[0].samples.push({features:a});p.classes[1].samples.push({features:b});}
    }
@@ -42,6 +52,13 @@ const report=await page.evaluate(async requestedKinds=>{
     await OrbitPythonML.open();document.querySelector('.orbit-ml-dialog [data-action=clear]').click();document.querySelector('.orbit-ml-dialog').close();
     await StudioPython.request('run',{entries:['<input errors>'],code:'from orbit_ml import MLModel\nm=MLModel('+JSON.stringify(p.id)+')\nfor test in [lambda: m.predict(), lambda: m.predict_file("missing.png")]:\n    try:\n        test()\n    except Exception:\n        assert m.result is None\n    else:\n        raise AssertionError("Expected an input error")',repl:true});
    }
+   if(kind==='image'||kind==='audio'){
+    const wrong=kind==='image'?await getFile('tone.wav','audio/wav'):await getFile('hand.jpg','image/jpeg');
+    await R.setInputFile(wrong);
+    const error=await R.predict(p.id).then(()=>'',e=>e.message);
+    assert(error.includes('requires an '+kind+' file'),'Incorrect media error: '+error);
+    assert(window.captureAttempts===0,'Wrong file type requested a device');
+   }
    R.clearInput();if(file)await R.setInputFile(file);
    const prediction=await R.predict(p.id,text);assert(prediction.label===expected,'Existing Blocks runtime regression: '+prediction.label);
    let note='Python predict_file, real trained model restore, confidence and existing Blocks runtime';
@@ -53,6 +70,6 @@ const report=await page.evaluate(async requestedKinds=>{
    outcomes.push({kind,pass:true,note});console.log('AUDIT PASS '+kind+': '+note);
   }catch(e){outcomes.push({kind,pass:false,error:e.message});console.log('AUDIT FAIL '+kind+': '+e.message);}finally{model?.dispose();}
  }
- R.clearInput();db.close();return outcomes;
+ R.clearInput();db.close();assert(window.captureAttempts===0,'Unexpected capture request');return outcomes;
 },(process.env.ORBIT_ML_KINDS||'image,obj,pose,hand,audio,text,num').split(','));console.log(JSON.stringify(report,null,2));if(report.some(r=>!r.pass))process.exitCode=1;
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -63,11 +63,13 @@ async function perform(id,text,options){
         if(project.kind==='audio'){
             if(!features){
                 if(options)throw Error('Choose an audio input file.');
+                if(input&&!input.audio)throw Error('This model requires an audio file. Choose an audio file or switch to the microphone.');
                 features=input?.audio||await E.captureAudioFeatures();
             }
         }else{
             if(!frame){
                 if(options)throw Error('Choose an image input or use the stage.');
+                if(input&&!input.image)throw Error('This model requires an image file. Choose an image file or switch to the camera.');
                 frame=input?.image||await cameraFrame();
             }
             if(project.kind==='obj'){
