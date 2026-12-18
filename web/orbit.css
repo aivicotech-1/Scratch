@@ -113,3 +113,22 @@ body.blocks-orbit .orbit-workspace-nav button {white-space:nowrap}
  body.blocks-orbit [class*="gui_body-wrapper_"] {height:calc(100% - 104px)}
  body.blocks-orbit [class*="gui_body-wrapper-without-menu-bar_"] {height:100%}
 }
+
+.orbit-blocks-loading {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    color: var(--orbit-ink);
+    background: var(--orbit-surface);
+}
+.orbit-blocks-loading button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    background: var(--orbit-teal);
+    color: white;
+    padding: 10px 18px;
+}

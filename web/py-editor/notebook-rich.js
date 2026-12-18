@@ -6,17 +6,42 @@ const widgetMime='application/vnd.blocks-orbit.widget+json';
 const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;};
 document.addEventListener('studio:python-event',({detail:d})=>{const value=d.output?.data?.[widgetMime];if(d.type==='notebook-output'&&value?.id)live.add(value.id);});
 document.addEventListener('studio:python-reset',()=>{kernel++;live.clear();for(const control of document.querySelectorAll('.nb-widget input,.nb-widget select,.nb-widget button'))control.disabled=true;for(const text of document.querySelectorAll('.nb-widget-status'))text.textContent='Run this cell to reconnect its Python controls.';});
+// Most notebooks have no interactive plots. Share one download across
+// concurrent cells and let a later run retry after a failed request.
+let plotLibrary;
+function loadPlotLibrary(){
+ if(window.Plotly)return Promise.resolve(window.Plotly);
+ if(!plotLibrary)plotLibrary=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='vendor/plotly/plotly.min.js';
+  const fail=()=>{script.remove();plotLibrary=null;reject(Error('Could not load charts. Check your connection and run the cell again.'));};
+  script.onload=()=>window.Plotly?resolve(window.Plotly):fail();
+  script.onerror=fail;
+  document.head.append(script);
+ });
+ return plotLibrary;
+}
 function plot(target,spec){
- if(!window.Plotly||!spec||!Array.isArray(spec.data))return false;
+ if(!spec||!Array.isArray(spec.data))return false;
  const allowed=new Set(['scatter','scattergl','bar','pie','histogram','box','violin','heatmap','contour','surface','scatter3d','histogram2d']);
  const clean=value=>{if(Array.isArray(value))return value.map(clean);if(value&&typeof value==='object'){const result={};for(const [key,v]of Object.entries(value)){if(['images','source','href','url','mapbox','map','geo','template','__proto__','constructor'].includes(key))continue;result[key]=clean(v);}return result;}return value;};
  const traces=clean(spec.data.filter(t=>allowed.has(t.type||'scatter')).slice(0,30));if(!traces.length)return false;
  const wrap=document.createElement('section');wrap.className='nb-chart nb-plotly-chart';const graph=document.createElement('div');graph.className='nb-plotly-canvas';graph.setAttribute('aria-label','Interactive Plotly chart');
  const controls=document.createElement('div');controls.className='nb-chart-controls';const selection=document.createElement('p');selection.className='nb-chart-values';selection.setAttribute('role','status');selection.textContent='Use the chart toolbar to zoom, pan, select points or download an image.';
  controls.append(button('Reset chart',()=>Plotly.relayout(graph,{'xaxis.autorange':true,'yaxis.autorange':true,'scene.camera':null})),button('Download PNG',()=>Plotly.downloadImage(graph,{format:'png',filename:'blocks-orbit-chart',width:1000,height:650})));
+ const hint=selection.textContent;
+ selection.textContent='Loading chart…';
+ controls.hidden=true;
+ for(const control of controls.children)control.disabled=true;
  wrap.append(controls,graph,selection);target.append(wrap);
- queueMicrotask(async()=>{if(!graph.isConnected)return;try{const layout={showlegend:true,...clean(spec.layout||{}),autosize:true,height:360,margin:{l:55,r:25,t:45,b:55},paper_bgcolor:'#fff',font:{family:'Arial',color:'#34534e'}};await Plotly.newPlot(graph,traces,layout,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['sendChartToCloud','sendDataToCloud'],scrollZoom:true,toImageButtonOptions:{filename:'blocks-orbit-chart'},showLink:false});
+ queueMicrotask(async()=>{if(!graph.isConnected)return;try{
+ const Plotly=await loadPlotLibrary();
+ if(!graph.isConnected)return;
+ const layout={showlegend:true,...clean(spec.layout||{}),autosize:true,height:360,margin:{l:55,r:25,t:45,b:55},paper_bgcolor:'#fff',font:{family:'Arial',color:'#34534e'}};await Plotly.newPlot(graph,traces,layout,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['sendChartToCloud','sendDataToCloud'],scrollZoom:true,toImageButtonOptions:{filename:'blocks-orbit-chart'},showLink:false});
  if(!graph.isConnected){Plotly.purge(graph);return;}graph.dataset.ready='true';
+ selection.textContent=hint;
+ for(const control of controls.children)control.disabled=false;
+ controls.hidden=false;
  graph.on('plotly_selected',event=>{selection.textContent=(event?.points?.length||0)+' points selected.';});graph.on('plotly_click',event=>{const p=event.points?.[0];if(p)selection.textContent='Point: '+String(p.x??p.label)+', '+String(p.y??p.value)+(p.z===undefined?'':', '+p.z);});
  const observer=new ResizeObserver(()=>{if(graph.isConnected)Plotly.Plots.resize(graph).catch(()=>{});});observer.observe(graph);plots.add({graph,observer});
  }catch(error){selection.textContent='Chart could not render: '+error.message;}});return true;

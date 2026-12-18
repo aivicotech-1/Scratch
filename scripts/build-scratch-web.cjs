@@ -8,7 +8,7 @@ process.env.CI = '1';
 const webpack = require(path.join(root, 'scratch-editor/node_modules/webpack'));
 process.chdir(path.join(root, 'scratch-editor/packages/scratch-gui'));
 const config = require(path.join(process.cwd(), 'webpack.config.js'));
-config.entry = {gui: config.entry.gui, 'junior-paint':path.join(root,'web/junior-paint.jsx')};
+config.entry = {gui: path.join(root,'web/render-editor.js'), 'junior-paint':path.join(root,'web/junior-paint.jsx')};
 config.resolveLoader = {...config.resolveLoader, modules: ['node_modules', path.join(root, 'scratch-editor/node_modules')]};
 config.output.path = path.join(root, 'web/dist');
 config.output.clean = true;
@@ -16,8 +16,8 @@ if (process.env.NODE_ENV === 'production') config.devtool = false;
 config.resolve.modules = [...(config.resolve.modules || ['node_modules']), path.join(root, 'scratch-editor/node_modules')];
 config.plugins = config.plugins.filter(plugin =>
     plugin.constructor.name !== 'HtmlWebpackPlugin' || plugin.userOptions.chunks?.includes('gui'));
-config.plugins.push(new webpack.NormalModuleReplacementPlugin(
-    /^\.\/render-gui\.jsx$/, path.join(root, 'web/render-editor.js')));
+// Keep the delayed editor bundle tied to this version of the launcher.
+config.output.chunkFilename = '[name].[contenthash:12].js';
 // Replace only the GUI's block-container import; keep upstream sources untouched.
 config.plugins.push(new webpack.NormalModuleReplacementPlugin(
     /^\.\.\/\.\.\/containers\/blocks\.jsx$/, resource => {
