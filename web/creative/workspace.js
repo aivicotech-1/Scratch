@@ -5,7 +5,7 @@ function ask(title,message,value,choices=['Continue']){return new Promise(resolv
 function download(name,value,type='application/json'){const url=URL.createObjectURL(value instanceof Blob?value:new Blob([value],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 window.StudioPython={ask,download};
 window.OrbitCreative={navigate,home:()=>navigate('welcome'),async transferArtwork(art){if(!['costume','backdrop'].includes(art.kind)||!/^data:image\/png;base64,/.test(art.data)||art.data.length>5000000)throw Error('Artwork is too large to transfer. Export PNG instead.');const choice=await ask('Use artwork in Blocks Orbit','Choose the workspace that should receive this '+art.kind+'.',undefined,['Blocks','Python Editor','Python Notebook']);if(!choice)return;const workspace={'Blocks':'blocks','Python Editor':'python','Python Notebook':'notebook'}[choice];localStorage.setItem('blocks-orbit.paint-transfer',JSON.stringify({...art,id:crypto.randomUUID(),workspace,created:Date.now()}));navigate(workspace);}};
-function loadScript(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=()=>reject(Error('Could not load '+src));document.head.append(el);});}
+function loadScript(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.async=false;el.src=src;el.onload=resolve;el.onerror=()=>reject(Error('Could not load '+src));document.head.append(el);});}
 function stylesheet(src) {
   return new Promise((resolve,reject)=>{
     const el=document.createElement('link');
@@ -17,24 +17,22 @@ function stylesheet(src) {
   });
 }
 async function loadStudio(mode) {
-  if (mode==='xr') {
-    for (const name of ['content-style','paragraph','widgets','quiz','input','logic','block-program']) {
-      await loadScript('xr-'+name+'.js');
-    }
-  }
-  await loadScript(mode==='ml'?'ml-data.js':mode+'-model.js');
+  // Fetch classic scripts together. async=false preserves dependency order.
   if (mode==='paint') {
-    await loadScript('paint-geometry.js');
-    await loadScript('vendor/paper/paper-full.min.js');
-    await loadScript('paint-vector.js');
-    await loadScript('paint-fonts.js');
+    const dependencies=['paint-model','paint-geometry','vendor/paper/paper-full.min',
+      'paint-vector','paint-fonts','paint-library','paint-tool-icons'];
+    await Promise.all(dependencies.map(name=>loadScript(name+'.js')));
     await OrbitPaintFonts.ready;
-    await loadScript('paint-library.js');
-    await loadScript('paint-tool-icons.js');
     await loadScript('paint-studio.js');
-  } else {
-    await import('./'+mode+'-studio.js');
+    return;
   }
+  if (mode==='xr') {
+    const dependencies=['content-style','paragraph','widgets','quiz','input','logic','block-program','model'];
+    await Promise.all(dependencies.map(name=>loadScript('xr-'+name+'.js')));
+  } else {
+    await loadScript('ml-data.js');
+  }
+  await import('./'+mode+'-studio.js');
 }
 const loading=document.getElementById('workspace-loading');
 (async()=>{
@@ -42,8 +40,9 @@ const loading=document.getElementById('workspace-loading');
   if (!['paint','xr','ml'].includes(mode)) throw Error('Unknown workspace.');
   document.title='Blocks Orbit '+({paint:'Paint',xr:'3D and XR Studio',ml:'Machine Learning'}[mode]);
   // The XR stylesheet also imports its UI rules. Wait for both before the first visible frame.
-  await Promise.all([stylesheet(mode+'-studio.css'),loadStudio(mode)]);
-  const {installBoardButtons}=await import('../boards/panel.js');
+  const [{installBoardButtons}]=await Promise.all([
+    import('../boards/panel.js'), stylesheet(mode+'-studio.css'), loadStudio(mode)
+  ]);
   installBoardButtons(document.querySelector('.paint-header,.xr-header,.ml-header'));
   const backLabel=document.getElementById('ml-back-label');
   if (backLabel && backLabel.textContent==='Back to blocks') backLabel.textContent='Back to Blocks Orbit';

@@ -65,8 +65,29 @@ function addNotebook(name,cells,metadata={}){if(busy)throw Error('Stop Python be
   }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(project())); $('pe-save').textContent = 'Saved locally'; document.dispatchEvent(new CustomEvent('studio:storage',{detail:{saved:true}})); } catch (_) { $('pe-save').textContent = 'Storage unavailable — export project'; document.dispatchEvent(new CustomEvent('studio:storage',{detail:{saved:false}})); } }
   function download(name, text, type='text/plain') { const a = document.createElement('a'); const url=URL.createObjectURL(new Blob([text],{type})); a.href=url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url),60000); }
-  function output(message, type='stdout') { const pre = $('pt-output'); const line = document.createElement('span'); line.className = 'output-' + type; line.textContent = message + '\n'; pre.append(line); while (pre.childNodes.length > 1500) pre.firstChild.remove(); pre.scrollTop = pre.scrollHeight; }
-  function log(text) { $('pt-events').textContent += new Date().toLocaleTimeString() + '  ' + text + '\n'; }
+  // Keep terminal history bounded and avoid forcing a layout on every print.
+  const outputLimit = 1500;
+  let scrollPending = false;
+  function appendLine(pre, line) {
+    pre.append(line);
+    while (pre.childNodes.length > outputLimit) pre.firstChild.remove();
+  }
+  function output(message, type='stdout') {
+    const pre = $('pt-output');
+    const line = document.createElement('span');
+    line.className = 'output-' + type;
+    line.textContent = message + '\n';
+    appendLine(pre, line);
+    if (scrollPending) return;
+    scrollPending = true;
+    requestAnimationFrame(() => {
+      scrollPending = false;
+      pre.scrollTop = pre.scrollHeight;
+    });
+  }
+  function log(text) {
+    appendLine($('pt-events'), document.createTextNode(new Date().toLocaleTimeString() + '  ' + text + '\n'));
+  }
   function position() { const before = input.value.slice(0,input.selectionStart).split('\n'); $('pe-position').textContent = `Ln ${before.length}, Col ${before.at(-1).length+1}`; }
   function escape(text) { return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function highlight() {
